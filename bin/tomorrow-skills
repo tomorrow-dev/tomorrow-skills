@@ -12,6 +12,8 @@ export SELF LIB
 . "$LIB/check.sh"
 # shellcheck source=lib/build.sh
 . "$LIB/build.sh"
+# shellcheck source=lib/docs.sh
+. "$LIB/docs.sh"
 # shellcheck source=lib/install.sh
 . "$LIB/install.sh"
 # shellcheck source=lib/guard.sh
@@ -56,7 +58,7 @@ tomorrow-skills <command>
   install opencode|codex [--project]
                                   link the Tomorrow Skills skills, agents and commands into that harness
   migrate                         move a repository set up under senior-mode (.senior-mode/, git hooks)
-  build [--check]                 (tomorrow-skills repository) generate the harness packages from src/
+  build [--check]                 (tomorrow-skills repository) generate the harness packages and docs/reference
   version                         print the version
 EOF
 }
