@@ -225,3 +225,12 @@ sandbox proof #157), 0.5.0 (board #176-#181).
 1. v1.0: Claude logged in on sya-dev-01 (#132, a human), a week of the daemon on senior-mode (#158),
    evals green (#159), then the human releases 1.0 on the marketplace (#160).
 2. Later, no milestone, deferred by the owner: #169 (spec/code drift), #175 (agent identity).
+
+## Écarts relevés par la doc (2026-12-05)
+
+- [ ] `frame` renvoie à `triage`, `grill`, `spec`, qui sont explicites (`disable-model-invocation`) : le modèle ne peut pas les appeler dans Claude Code ni Tomorrow Code.
+- [ ] Le hook git laisse tout passer quand le chemin de la CLI enregistré par `setup` disparaît après une mise à jour du plugin.
+- [ ] `guard bash` sans `jq` laisse passer la commande.
+- [ ] Le paquet Codex n'a ni AGENTS.md ni hook (ADR 0035 point 5).
+- [ ] `check` ne lance pas l'audit des dépendances (lot 9).
+- [ ] Portabilité macOS : bash 4 (`${x,,}`) et `sed -i` GNU dans `migrate`.
