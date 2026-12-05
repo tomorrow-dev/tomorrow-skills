@@ -1,7 +1,7 @@
 # Tomorrow Skills
 
 v2 is being rebuilt: framing and plan in `docs/adr/0035-*.md`, `docs/adr/0036-*.md`, work in `docs/backlog.md`
-(top section). Named senior-mode until 2.0.0 (ADR 0037): the old name stays only in history.
+(top section). Named senior-mode until 2.0.0 (ADR 0037): the old name stays only in history and in `migrate`.
 v1 lives at the tag `senior-mode--v0.9.0`; ADR 0001-0034 and `docs/specs/` are its history.
 
 ## Commands
@@ -22,6 +22,7 @@ v1 lives at the tag `senior-mode--v0.9.0`; ADR 0001-0034 and `docs/specs/` are i
   opencode or codex). `security.sh`: `audit` (dependency auditors), `protected` (`.tomorrow-skills/protected`).
   `devops.sh`: `devops plan|apply` (CI, CODEOWNERS, release-please, ruleset). `legacy.sh`: `hotspots`, `ratchet`.
   `ui.sh`: `shots` (Playwright CLI). `org.sh`: `org` (the repositories of `.tomorrow-skills/product`).
+  `migrate.sh`: `migrate` (a repository set up under senior-mode), `migrate_needed` (refuses the old folder).
   `build.sh`: `build` (src/ to every harness package, `--check` for drift). `install.sh`: `install`
   (symlinks of `dist/` into opencode or Codex).
 - `src/<plugin>/` (style: `docs/skill-writing.md`): the one source: `plugin.json`, `skills/<name>/SKILL.md` (frontmatter `invocation: auto|explicit`),

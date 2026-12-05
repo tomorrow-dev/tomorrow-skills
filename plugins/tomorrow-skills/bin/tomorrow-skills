@@ -30,6 +30,8 @@ export SELF LIB
 . "$LIB/ui.sh"
 # shellcheck source=lib/org.sh
 . "$LIB/org.sh"
+# shellcheck source=lib/migrate.sh
+. "$LIB/migrate.sh"
 
 usage() {
   cat <<'EOF'
@@ -53,10 +55,15 @@ tomorrow-skills <command>
   guard bash [--command <cmd>]    refuse a shell command that breaks a guard (exit 2); for harness hooks
   install opencode|codex [--project]
                                   link the Tomorrow Skills skills, agents and commands into that harness
+  migrate                         move a repository set up under senior-mode (.senior-mode/, git hooks)
   build [--check]                 (tomorrow-skills repository) generate the harness packages from src/
   version                         print the version
 EOF
 }
+
+case "${1:-}" in
+  check | ticket | devops | ratchet | org | protected) migrate_needed ;;
+esac
 
 case "${1:-}" in
   check) shift; check_run "$@" ;;
@@ -73,8 +80,9 @@ case "${1:-}" in
   setup) shift; setup_run "$@" ;;
   hook) shift; hook_run "$@" ;;
   guard) shift; guard_run "$@" ;;
+  migrate) shift; migrate_run "$@" ;;
   build) shift; build_run "$@" ;;
   version | --version) echo "$VERSION" ;;
   help | -h | --help) usage ;;
-  *) die "usage: tomorrow-skills check|ticket|review|devops|hotspots|ratchet|shots|org|audit|protected|setup|hook|guard|install|build|version|help" ;;
+  *) die "usage: tomorrow-skills check|ticket|review|devops|hotspots|ratchet|shots|org|audit|protected|setup|hook|guard|install|migrate|build|version|help" ;;
 esac
