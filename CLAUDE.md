@@ -1,8 +1,11 @@
 # Tomorrow Skills
 
-v2 is being rebuilt: framing and plan in `docs/adr/0035-*.md`, `docs/adr/0036-*.md`, work in `docs/backlog.md`
-(top section). Named senior-mode until 2.0.0 (ADR 0037): the old name stays only in history and in `migrate`.
-v1 lives at the tag `senior-mode--v0.9.0`; ADR 0001-0034 and `docs/specs/` are its history.
+v2 is being rebuilt: framing and plan in `docs/internal/adr/0035-*.md` and `0036-*.md`, work in `docs/backlog.md`
+(top section; `tomorrow-skills ticket` reads it there). Named senior-mode until 2.0.0 (ADR 0037): the old name stays
+only in history and in `migrate`. v1 lives at the tag `senior-mode--v0.9.0`; ADR 0001-0034 and
+`docs/internal/specs/` are its history.
+Docs: the public ones are English, in `README.md` and `docs/`, every claim checked in the code. The maintainers'
+notes (ADRs, specs, vision, skill style) live in `docs/internal/`; a new ADR goes to `docs/internal/adr/`.
 
 ## Commands
 
@@ -25,7 +28,7 @@ v1 lives at the tag `senior-mode--v0.9.0`; ADR 0001-0034 and `docs/specs/` are i
   `migrate.sh`: `migrate` (a repository set up under senior-mode), `migrate_needed` (refuses the old folder).
   `build.sh`: `build` (src/ to every harness package, `--check` for drift). `install.sh`: `install`
   (symlinks of `dist/` into opencode or Codex).
-- `src/<plugin>/` (style: `docs/skill-writing.md`): the one source: `plugin.json`, `skills/<name>/SKILL.md` (frontmatter `invocation: auto|explicit`),
+- `src/<plugin>/` (style: `docs/internal/skill-writing.md`): the one source: `plugin.json`, `skills/<name>/SKILL.md` (frontmatter `invocation: auto|explicit`),
   `agents/<name>.md` (frontmatter `access: read|write`), `hooks/hooks.json` (Claude Code, tmrw),
   `opencode/<name>.ts` (opencode plugins).
 - Generated, never edited by hand: `plugins/` and `.claude-plugin/marketplace.json` (Claude Code, also read by
