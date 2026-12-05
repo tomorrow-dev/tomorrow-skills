@@ -1,9 +1,9 @@
-# Writing a senior-mode skill
+# Writing a Tomorrow Skills skill
 
 The house style of every v2 skill and agent (ADR 0035 point 12). It borrows from Matt Pocock's skills
 (principles with their why, completion criteria, progressive disclosure) and from Superpowers (a few
 iron laws, held without exception). It copies neither. The worked example is
-[`src/senior-mode/skills/verify/SKILL.md`](../src/senior-mode/skills/verify/SKILL.md).
+[`src/tomorrow-skills/skills/verify/SKILL.md`](../src/tomorrow-skills/skills/verify/SKILL.md).
 
 ## Trust the model
 
@@ -43,13 +43,13 @@ The git hooks hold the third mechanically; the first two are judgment, so the sk
 - **Under about 100 lines.** Push reference material (examples, catalogues, edge cases) into sibling
   files the body points to, with the condition for reading them.
 - **Harness-neutral words.** "A subagent in a fresh context", not a tool name; "the tracker", not GitHub
-  Projects; `senior-mode <command>` for the CLI. The build adapts the package to each harness.
+  Projects; `tomorrow-skills <command>` for the CLI. The build adapts the package to each harness.
 
 ## Fresh context
 
 Review and security need eyes that did not write the code. A skill asks for a subagent with a fresh
 context where the harness has one. Otherwise it runs the same agent in a new headless session
-(`senior-mode review` does that). It never reviews its own diff in the same context and calls it
+(`tomorrow-skills review` does that). It never reviews its own diff in the same context and calls it
 independent.
 
 ## Before merging a skill
@@ -57,4 +57,4 @@ independent.
 - It reads well to someone who has never seen v1.
 - Its description triggers on the cases it handles and on nothing else.
 - Every step has a completion criterion.
-- `bin/senior-mode build` ran, and the generated packages are committed with it.
+- `bin/tomorrow-skills build` ran, and the generated packages are committed with it.

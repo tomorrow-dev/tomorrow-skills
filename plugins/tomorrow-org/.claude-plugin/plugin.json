@@ -1,0 +1,13 @@
+{
+  "name": "tomorrow-org",
+  "version": "1.4.0",
+  "description": "Organizations for Tomorrow Skills: a product across several repositories, framed, ticketed, checked and released as one.",
+  "author": {
+    "name": "tomorrow-dev"
+  },
+  "repository": "https://github.com/tomorrow-dev/tomorrow-skills",
+  "license": "MIT",
+  "network": {
+    "hosts": []
+  }
+}

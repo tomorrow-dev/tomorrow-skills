@@ -29,7 +29,7 @@ echo "aws = $key" >config.txt && git add config.txt
 expect "a staged secret fails" 1 "$SM" hook pre-commit
 contains "it names file, line and kind" "secret: config.txt:1: AWS access key"
 if printf '%s' "$OUT" | grep -qF "$key"; then echo "FAIL  the value is printed"; FAILS=$((FAILS + 1)); else echo "ok    the value is never printed"; fi
-echo "aws = $key # senior-mode: allow-secret" >config.txt && git add config.txt
+echo "aws = $key # tomorrow-skills: allow-secret" >config.txt && git add config.txt
 expect "the allow marker lifts it" 0 "$SM" hook pre-commit
 echo "nothing secret" >config.txt && git add config.txt
 expect "a clean commit passes" 0 "$SM" hook pre-commit

@@ -1,0 +1,11 @@
+{
+  "name": "tomorrow-devops",
+  "version": "1.4.0",
+  "description": "DevOps for Tomorrow Skills: a CI that runs the project's checks, CODEOWNERS, release-please and a ruleset on the default branch.",
+  "author": {
+    "name": "tomorrow-dev"
+  },
+  "repository": "https://github.com/tomorrow-dev/tomorrow-skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

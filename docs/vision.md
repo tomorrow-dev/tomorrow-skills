@@ -3,7 +3,7 @@
 Status: accepted (owner, 2026-12-02), from ADR 0035 and ADR 0036. It replaces the v1 vision, which
 described an autonomous delivery daemon.
 
-senior-mode is the rigor of a senior engineering team, packaged for AI coding agents: how a change is
+Tomorrow Skills is the rigor of a seasoned engineering team, packaged for AI coding agents: how a change is
 framed, sized, specified, tested, committed, reviewed, secured and released. It does not run agents;
 the harness does.
 
@@ -19,17 +19,17 @@ the harness does.
 - G4: Work in any harness that reads Agent Skills, and use each one to the full: Claude Code, opencode
   and Tomorrow Code, from one source (a Codex CLI package is generated, unproven).
 - G5: Trust the model: skills explain why and leave the judgment; answers are free in form.
-- G6: Stay small: a core and optional modules (`senior-security` first; devops, legacy, UI and
+- G6: Stay small: a core and optional modules (`tomorrow-security` first; devops, legacy, UI and
   organizations later), each installed only when a project needs it.
 
 ## Non-goals
 
 - Running agents: no daemon, scheduler, supervision, sandbox, budget, decision inbox or model routing.
-  That is the harness's job (Tomorrow Code's ADR 0008 and 0009); senior-mode declares what needs a human
+  That is the harness's job (Tomorrow Code's ADR 0008 and 0009); Tomorrow Skills declares what needs a human
   and what proves a change, the harness enforces it.
 - A tracker of its own: tickets live in `docs/backlog.md` by default or in a GitHub Project, never in a
-  database of senior-mode.
-- Process levers, profiles and custom roles: a project adds checks in `.senior-mode/check` and rules in
+  database of Tomorrow Skills.
+- Process levers, profiles and custom roles: a project adds checks in `.tomorrow-skills/check` and rules in
   its own instruction file.
 - Lowering a guard: no flag lifts the secret scan, the commit format or the default-branch rule; a human
   can still `git push --no-verify`, an agent cannot.
@@ -37,5 +37,5 @@ the harness does.
 ## Constraints
 
 - The core names no client, stack or regulation.
-- A repository that does nothing keeps working: every guard starts with `senior-mode setup`, and every
+- A repository that does nothing keeps working: every guard starts with `tomorrow-skills setup`, and every
   skill waits to be called, except `commit` and `verify`.

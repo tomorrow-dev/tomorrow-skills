@@ -1,0 +1,11 @@
+{
+  "name": "tomorrow-ui",
+  "version": "1.4.0",
+  "description": "User interfaces for Tomorrow Skills: journeys as end-to-end tests, screenshots at every width and theme, accessibility, and a browser agent.",
+  "author": {
+    "name": "tomorrow-dev"
+  },
+  "repository": "https://github.com/tomorrow-dev/tomorrow-skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

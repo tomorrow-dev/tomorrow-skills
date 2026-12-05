@@ -3,71 +3,72 @@
   "release-type": "simple",
   "bump-minor-pre-major": true,
   "tag-separator": "--",
+  "bootstrap-sha": "65dc0f4b0735b6afe1041d2502ee0d5367655a37",
   "packages": {
     ".": {
-      "component": "senior-mode",
+      "component": "tomorrow-skills",
       "include-component-in-tag": true,
       "extra-files": [
         "bin/lib/common.sh",
-        "plugins/senior-mode/bin/lib/common.sh",
+        "plugins/tomorrow-skills/bin/lib/common.sh",
         {
           "type": "json",
-          "path": "plugins/senior-mode/.claude-plugin/plugin.json",
+          "path": "plugins/tomorrow-skills/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "dist/codex/senior-mode/.codex-plugin/plugin.json",
+          "path": "dist/codex/tomorrow-skills/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "plugins/senior-security/.claude-plugin/plugin.json",
+          "path": "plugins/tomorrow-security/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "dist/codex/senior-security/.codex-plugin/plugin.json",
+          "path": "dist/codex/tomorrow-security/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "plugins/senior-devops/.claude-plugin/plugin.json",
+          "path": "plugins/tomorrow-devops/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "dist/codex/senior-devops/.codex-plugin/plugin.json",
+          "path": "dist/codex/tomorrow-devops/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "plugins/senior-legacy/.claude-plugin/plugin.json",
+          "path": "plugins/tomorrow-legacy/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "dist/codex/senior-legacy/.codex-plugin/plugin.json",
+          "path": "dist/codex/tomorrow-legacy/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "plugins/senior-ui/.claude-plugin/plugin.json",
+          "path": "plugins/tomorrow-ui/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "dist/codex/senior-ui/.codex-plugin/plugin.json",
+          "path": "dist/codex/tomorrow-ui/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "plugins/senior-org/.claude-plugin/plugin.json",
+          "path": "plugins/tomorrow-org/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
           "type": "json",
-          "path": "dist/codex/senior-org/.codex-plugin/plugin.json",
+          "path": "dist/codex/tomorrow-org/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
         }
       ]

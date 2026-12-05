@@ -1,0 +1,11 @@
+{
+  "name": "tomorrow-security",
+  "version": "1.4.0",
+  "description": "Security for Tomorrow Skills: a security review in a fresh context, the dependency audit and protected zones that need a human.",
+  "author": {
+    "name": "tomorrow-dev"
+  },
+  "repository": "https://github.com/tomorrow-dev/tomorrow-skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

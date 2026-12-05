@@ -14,8 +14,8 @@
 #   dist/opencode/<plugin>/{skills,agent,command,plugins}/  opencode
 #   dist/codex/<plugin>/                                    Codex CLI plugin (.codex-plugin, skills)
 
-BUILD_OWNER=sycatle
-BUILD_REPO=https://github.com/Sycatle/senior-mode
+BUILD_OWNER=tomorrow-dev
+BUILD_REPO=https://github.com/tomorrow-dev/tomorrow-skills
 
 # fm_get <file> <key>: the value of a frontmatter key.
 fm_get() {
@@ -115,7 +115,7 @@ build_plugin() {
   jq --slurpfile s "$src/plugin.json" '. + {network: {hosts: []}} + ($s[0] | if .tomorrow then {tomorrow} else {} end)' \
     <<<"$meta" >"$out/plugins/$p/.claude-plugin/plugin.json"
   jq '. + {skills: "./skills/"}' <<<"$meta" >"$out/dist/codex/$p/.codex-plugin/plugin.json"
-  [ "$p" = senior-mode ] && mkdir -p "$out/plugins/$p/bin" && cp -R "$root/bin/." "$out/plugins/$p/bin/"
+  [ "$p" = tomorrow-skills ] && mkdir -p "$out/plugins/$p/bin" && cp -R "$root/bin/." "$out/plugins/$p/bin/"
 
   for s in "$src"/skills/*/; do
     [ -f "$s/SKILL.md" ] || continue
@@ -154,7 +154,7 @@ build_into() {
   for p in "${plugins[@]}"; do
     jq -c --arg n "$p" '{name: $n, source: ("./plugins/" + $n), description: .description}' "$root/src/$p/plugin.json"
   done | jq -s --arg o "$BUILD_OWNER" \
-    '{name: "senior-mode", owner: {name: $o}, description: "senior-mode and its modules.", plugins: .}' \
+    '{name: "tomorrow-skills", owner: {name: $o}, description: "Tomorrow Skills and its modules.", plugins: .}' \
     >"$out/.claude-plugin/marketplace.json"
 }
 
@@ -166,10 +166,10 @@ build_run() {
   case "${1:-}" in
     "") ;;
     --check) mode=check ;;
-    *) die "usage: senior-mode build [--check]" ;;
+    *) die "usage: tomorrow-skills build [--check]" ;;
   esac
   root=$(cd "$LIB/../.." && pwd)
-  [ -d "$root/src" ] || die "build: no src/ next to $SELF: build runs from the senior-mode repository"
+  [ -d "$root/src" ] || die "build: no src/ next to $SELF: build runs from the tomorrow-skills repository"
   tmp=$(mktemp -d)
   # shellcheck disable=SC2064 # expand now: $tmp is local
   trap "rm -rf '$tmp'" RETURN
@@ -177,7 +177,7 @@ build_run() {
   if [ "$mode" = check ]; then
     local drift=0
     for p in "${BUILD_PATHS[@]}"; do
-      diff -r "$root/$p" "$tmp/$p" >/dev/null 2>&1 || { echo "drift: $p differs from src/ (run senior-mode build)"; drift=1; }
+      diff -r "$root/$p" "$tmp/$p" >/dev/null 2>&1 || { echo "drift: $p differs from src/ (run tomorrow-skills build)"; drift=1; }
     done
     return "$drift"
   fi

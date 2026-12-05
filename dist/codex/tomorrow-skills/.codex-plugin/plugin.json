@@ -1,0 +1,11 @@
+{
+  "name": "tomorrow-skills",
+  "version": "1.4.0",
+  "description": "The rigor of a seasoned engineering team: framing, tickets, specs and ADRs, TDD, commits, verification and review.",
+  "author": {
+    "name": "tomorrow-dev"
+  },
+  "repository": "https://github.com/tomorrow-dev/tomorrow-skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

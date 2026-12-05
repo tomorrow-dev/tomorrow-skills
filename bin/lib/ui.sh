@@ -1,7 +1,7 @@
 # shellcheck shell=bash
-# The mechanical side of senior-ui (ADR 0035 point 8): screenshots of a page at the widths and themes a review
+# The mechanical side of tomorrow-ui (ADR 0035 point 8): screenshots of a page at the widths and themes a review
 # needs, through the Playwright CLI (the project's own when installed, else npx fetches it). Its skill and its
-# browser agent live in src/senior-ui.
+# browser agent live in src/tomorrow-ui.
 
 UI_WIDTHS="390x844 768x1024 1440x900"
 
@@ -12,11 +12,11 @@ shots_run() {
     case $1 in
       --out) out=${2:?--out needs a directory}; shift 2 ;;
       --full-page) full=(--full-page); shift ;;
-      -*) die "usage: senior-mode shots <url> [--out <dir>] [--full-page]" ;;
-      *) [ -z "$url" ] || die "usage: senior-mode shots <url> [--out <dir>] [--full-page]"; url=$1; shift ;;
+      -*) die "usage: tomorrow-skills shots <url> [--out <dir>] [--full-page]" ;;
+      *) [ -z "$url" ] || die "usage: tomorrow-skills shots <url> [--out <dir>] [--full-page]"; url=$1; shift ;;
     esac
   done
-  [ -n "$url" ] || die "usage: senior-mode shots <url> [--out <dir>] [--full-page]"
+  [ -n "$url" ] || die "usage: tomorrow-skills shots <url> [--out <dir>] [--full-page]"
   command -v npx >/dev/null || die "shots: npx is needed (Node.js), for the Playwright CLI"
   mkdir -p "$out"
   for size in $UI_WIDTHS; do

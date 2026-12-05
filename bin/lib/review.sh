@@ -48,12 +48,12 @@ review_run() {
     case "$1" in
       --harness) harness=${2:-}; shift 2 ;;
       --agent) agent=${2:-}; shift 2 ;;
-      -*) die "usage: senior-mode review [<base>] [--harness claude|opencode|codex] [--agent <name>]" ;;
+      -*) die "usage: tomorrow-skills review [<base>] [--harness claude|opencode|codex] [--agent <name>]" ;;
       *) base=$1; shift ;;
     esac
   done
   [ -n "$base" ] || base=$(git merge-base HEAD "origin/$(default_branch)" 2>/dev/null) ||
-    base=$(git merge-base HEAD "$(default_branch)" 2>/dev/null) || die "no base: name one (senior-mode review <base>)"
+    base=$(git merge-base HEAD "$(default_branch)" 2>/dev/null) || die "no base: name one (tomorrow-skills review <base>)"
   git rev-parse --verify --quiet "$base^{commit}" >/dev/null || die "unknown base: $base"
   [ -n "$(git diff "$base"...HEAD)" ] || die "nothing to review between $base and HEAD"
   harness=$(headless_harness "$harness")

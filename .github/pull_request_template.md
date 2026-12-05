@@ -4,4 +4,4 @@
 
 ## Proof
 
-<!-- `bin/senior-mode check` is green. Anything else you ran to see it work. -->
+<!-- `bin/tomorrow-skills check` is green. Anything else you ran to see it work. -->

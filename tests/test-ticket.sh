@@ -42,8 +42,8 @@ expect "it exists" 0 test -f docs/backlog.md
 
 # A GitHub Project, through a fake gh that logs its calls.
 sandbox
-mkdir -p .senior-mode fake
-echo "github-project acme 7" >.senior-mode/tracker
+mkdir -p .tomorrow-skills fake
+echo "github-project acme 7" >.tomorrow-skills/tracker
 cat >fake/gh <<'SH'
 #!/usr/bin/env bash
 echo "$*" >>"$GH_LOG"
