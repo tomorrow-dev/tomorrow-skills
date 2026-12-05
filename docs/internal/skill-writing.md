@@ -3,7 +3,7 @@
 The house style of every v2 skill and agent (ADR 0035 point 12). It borrows from Matt Pocock's skills
 (principles with their why, completion criteria, progressive disclosure) and from Superpowers (a few
 iron laws, held without exception). It copies neither. The worked example is
-[`src/tomorrow-skills/skills/verify/SKILL.md`](../src/tomorrow-skills/skills/verify/SKILL.md).
+[`src/tomorrow-skills/skills/verify/SKILL.md`](../../src/tomorrow-skills/skills/verify/SKILL.md).
 
 ## Trust the model
 

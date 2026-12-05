@@ -22,7 +22,7 @@ uses each one to the full: Claude Code, opencode and [Tomorrow Code](https://git
 A Codex CLI package is generated too, but not yet proven in a real session.
 
 Tomorrow Skills does not run your agents: autonomy belongs to the harness
-([ADR 0035](docs/adr/0035-v2-rigor-core-and-modules.md), [vision](docs/vision.md)).
+([ADR 0035](docs/internal/adr/0035-v2-rigor-core-and-modules.md), [vision](docs/internal/vision.md)).
 
 ## Install
 
@@ -75,7 +75,7 @@ Everything works on a free account. Two limits, which `tomorrow-skills devops` s
 
 ## Migrating from senior-mode
 
-Tomorrow Skills 2.0.0 is senior-mode 1.4.0 under a new name ([ADR 0037](docs/adr/0037-tomorrow-skills.md)),
+Tomorrow Skills 2.0.0 is senior-mode 1.4.0 under a new name ([ADR 0037](docs/internal/adr/0037-tomorrow-skills.md)),
 plus a `migrate` command. The old names no longer work.
 
 1. Remove the old plugins and marketplace:

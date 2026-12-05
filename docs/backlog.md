@@ -32,7 +32,7 @@ Everything below this section is v1 history. One batch = one pull request, merge
   scan). Harness hooks generated where they exist (Claude `PreToolUse`, opencode `tool.execute.before`,
   `tmrw`), calling the same CLI. Nothing else blocks: v1's brief-guard, frame-guard, proof and
   self-protect are not ported.
-- [x] Batch 4a: `docs/skill-writing.md`, the house style of every v2 skill (ADR 0035 point 12), with one
+- [x] Batch 4a: `docs/internal/skill-writing.md`, the house style of every v2 skill (ADR 0035 point 12), with one
   skill rewritten as its worked example.
 - [x] Batch 4: tracker. `senior-mode ticket list|next|add|move|done` over two adapters: `docs/backlog.md`
   (default) and GitHub Projects (optional, reads v1 boards). States and sizes are tool-neutral.
@@ -54,7 +54,7 @@ Everything below this section is v1 history. One batch = one pull request, merge
   protected zones fed to the decision boundary, wider secret patterns (assignments, credentialed URLs). The
   token secret scan is in the core since batch 3: it is one of the iron laws. (`senior-mode protected` is ready;
   feeding it to the decision boundary waits for batch 8.)
-- [x] Batch 10: release 1.0.0 (tag `senior-mode--v1.0.0`, 2026-12-02). Done so far: `docs/vision.md` rewritten (#975); real sessions on the sandbox
+- [x] Batch 10: release 1.0.0 (tag `senior-mode--v1.0.0`, 2026-12-02). Done so far: `docs/internal/vision.md` rewritten (#975); real sessions on the sandbox
   (2026-12-02, local branches `proof/claude` and `proof/opencode`, ticket `clamp`): Claude Code 2.1 (11 turns,
   0.51 USD) and opencode each delivered it test-first (5 tests seen failing), with commits the hooks accepted,
   `senior-mode check` green and the ticket marked done. Both put the tests in their own commit, following the
@@ -64,7 +64,7 @@ Everything below this section is v1 history. One batch = one pull request, merge
   Claude Code on 1.4.0 (branch `proof/claude-2`, traced): `commit` loaded on its own, tests and code in one
   commit, `check` green; settled. Codex is not installed: its package stays unproven (ADR 0036). Release prep: `release-as`
   1.0.0 (#979). Left: merging sandbox #65 (its v1 ruleset), then the 1.0.0 release on the owner's go. One real session per harness on `senior-mode-sandbox` (frame a toy ticket,
-  deliver it, review it), recorded in the release pull request; `docs/vision.md` rewritten; marketplace
+  deliver it, review it), recorded in the release pull request; `docs/internal/vision.md` rewritten; marketplace
   published.
 
 ### 1.x: modules, one per release
