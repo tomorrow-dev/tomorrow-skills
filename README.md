@@ -7,104 +7,116 @@
 </p>
 
 <p align="center">
-  The engineering discipline of a seasoned team, packaged as skills for AI coding agents.
+  <strong>Make your coding agent ship like a senior engineering team: framed, tested, reviewed, every time.</strong><br>
+  Agent Skills for Claude Code, Tomorrow Code, opencode and Codex CLI · open source, MIT
 </p>
 
 <p align="center">
-  <a href="https://github.com/tomorrow-dev/tomorrow-skills/releases"><img alt="Release" src="https://img.shields.io/github/v/release/tomorrow-dev/tomorrow-skills"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/tomorrow-dev/tomorrow-skills"></a>
-  <img alt="Harnesses: Claude Code, opencode, Tomorrow Code" src="https://img.shields.io/badge/harnesses-Claude%20Code%20%C2%B7%20opencode%20%C2%B7%20Tomorrow%20Code-555">
+  <a href="https://github.com/tomorrow-dev/tomorrow-skills/releases"><img alt="Release" src="https://img.shields.io/github/v/release/tomorrow-dev/tomorrow-skills?sort=date&label=release&color=09090b"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-09090b"></a>
+  <img alt="Harnesses: Claude Code, Tomorrow Code, opencode, Codex CLI" src="https://img.shields.io/badge/harnesses-Claude%20Code%20%C2%B7%20Tomorrow%20Code%20%C2%B7%20opencode%20%C2%B7%20Codex-09090b">
 </p>
 
-Tomorrow Skills teaches your coding agent how a change should be framed, ticketed, specified, tested,
-committed, verified, reviewed, secured and shipped. It works in any harness that reads Agent Skills and
-uses each one to the full: Claude Code, opencode and [Tomorrow Code](https://github.com/tomorrow-dev/tomorrow-code).
-A Codex CLI package is generated too, but not yet proven in a real session.
+<p align="center">
+  <a href="docs/getting-started.md">Get started</a> ·
+  <a href="docs/reference/skills.md">Skills catalog</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="https://github.com/orgs/tomorrow-dev/discussions">Discussions</a>
+</p>
 
-Tomorrow Skills does not run your agents: autonomy belongs to the harness
-([ADR 0035](docs/internal/adr/0035-v2-rigor-core-and-modules.md), [vision](docs/internal/vision.md)).
+---
+
+## Why Tomorrow Skills
+
+Coding agents are fast at the part that was never the bottleneck. Left alone, they start coding on a guess, call a
+change done because it compiles, and commit a week of work in one go. Every skipped test and review is cheap for the
+agent and expensive for you: the rework, the regression a customer finds, the pull request nobody can follow.
+
+Tomorrow Skills gives your agent the habits of a seasoned team, and holds the few rules that cannot bend.
+
+**Decide before coding.** The agent sizes each change by its risk, asks you only what you alone can answer, with a
+recommended answer each time, and writes the decisions down: specs with testable acceptance criteria, ADRs for the
+choices that are hard to reverse, tickets sliced so each one can ship on its own.
+
+**Prove it, every time.** Test-first delivery, where every test is seen failing before it passes. No "done" until
+the project's checks ran after the last edit and said so. No fix without a root cause.
+
+**A history you can read.** Small Conventional Commits that each build and say why, so reviews, bisects and release
+notes work.
+
+**A second pair of eyes.** Reviews run in a fresh context that never saw the reasoning, against the spec and your
+standards. A security review reads the change the way an attacker would.
+
+**Rules that hold.** Git hooks and harness hooks refuse a committed secret, a commit subject that breaks the format,
+a direct push to the default branch, and an agent's `--no-verify`. Your team's standards, applied by every agent, in
+every session.
+
+**Light by default.** Only two short skills load on their own, `commit` and `verify`. Everything else waits for
+you to call it, so a one-line fix stays a one-line fix.
 
 ## Install
 
-Claude Code (Tomorrow Code reads the same plugins):
+In Claude Code:
 
 ```sh
 claude plugin marketplace add tomorrow-dev/tomorrow-skills
 claude plugin install tomorrow-skills@tomorrow-skills
-claude plugin install tomorrow-security@tomorrow-skills   # optional modules
-claude plugin install tomorrow-devops@tomorrow-skills
-claude plugin install tomorrow-legacy@tomorrow-skills
-claude plugin install tomorrow-ui@tomorrow-skills
-claude plugin install tomorrow-org@tomorrow-skills
 ```
 
-opencode or Codex CLI, from a clone: `bin/tomorrow-skills install opencode` (or `codex`; add `--project`
-to install into the current repository only). It also links the `tomorrow-skills` CLI into `~/.local/bin`.
-
-Then, in each repository, `tomorrow-skills setup` installs the git hooks.
+Then ask the agent, in each repository, to run `tomorrow-skills setup`: it installs the git hooks. Your first
+framed change takes a few minutes: [Getting started](docs/getting-started.md).
 
 ## What you get
 
-- **Core** (`tomorrow-skills`): skills to frame (`frame`, `grill`, `spec`, `adr`, `triage`, `ready`,
-  `to-tickets`), deliver (`tdd`, `commit`, `verify`, `review`, `debug`, `design`) and follow up
-  (`status`, `docs`, `retro`); a reviewer that works in a fresh context; the guards (Conventional
-  Commits, secret scan, no direct push to the default branch) in git and in the harness;
-  `tomorrow-skills check` and `tomorrow-skills ticket` over `docs/backlog.md` or a GitHub Project.
-- **`tomorrow-security`**: a security review from an attacker's point of view, `tomorrow-skills audit`
-  (dependency auditors) and `tomorrow-skills protected` (zones that need a human).
-- **`tomorrow-devops`**: `tomorrow-skills devops plan|apply [--local]` sets up a CI that runs
-  `tomorrow-skills check`, CODEOWNERS, release-please and a ruleset requiring a pull request.
-- **`tomorrow-legacy`**: take over an existing codebase with `tomorrow-skills hotspots`, characterization
-  tests, debt as tickets, and `tomorrow-skills ratchet` for metrics that may only get better.
-- **`tomorrow-ui`**: check an interface the way a user meets it: journeys as end-to-end tests,
-  `tomorrow-skills shots` at three widths in light and dark, accessibility, and a browser agent.
-- **`tomorrow-org`**: one product across several repositories: `.tomorrow-skills/product`,
-  `tomorrow-skills org tickets|check` over all of them, cross-repository framing, contracts and release
-  order.
+- **The core**, `tomorrow-skills`: skills to frame (`frame`, `triage`, `grill`, `spec`, `adr`, `to-tickets`,
+  `ready`), deliver (`tdd`, `commit`, `verify`, `debug`, `design`, `review`) and follow up (`status`, `docs`,
+  `retro`); a reviewer agent; the guards; `tomorrow-skills check` to prove a change, and `tomorrow-skills ticket`
+  over `docs/backlog.md` or a GitHub Project.
+- **Five modules**, each a plugin you add when a project needs it:
 
-Every skill waits to be called, except `commit` and `verify`. `tomorrow-skills help` lists the commands.
+| Module | For |
+| --- | --- |
+| `tomorrow-security` | A security review from an attacker's point of view, the dependency audit, zones that need a person |
+| `tomorrow-devops` | A CI that runs the checks, CODEOWNERS, release-please, a ruleset requiring a pull request |
+| `tomorrow-legacy` | Taking over a codebase: hotspots, characterization tests, debt as tickets, metrics that only improve |
+| `tomorrow-ui` | Journeys as end-to-end tests, screenshots at three widths in light and dark, accessibility, a browser agent |
+| `tomorrow-org` | One product across several repositories: shared tickets and checks, contracts, release order |
 
-### On GitHub Free
+Every skill, agent and command is in the [generated catalog](docs/reference/skills.md), built from the sources so it
+cannot drift from them.
 
-Everything works on a free account. Two limits, which `tomorrow-skills devops` states when it meets them:
+## Harnesses
 
-- A **private** repository has no ruleset or branch protection: the git hooks are then the guard against
-  a direct push, and `devops apply` installs them.
-- Actions on a private repository spends the account's minutes. Without Actions, `--local` keeps the
-  guard in `tomorrow-skills check` before each merge, and no required status blocks the pull requests.
+| Harness | Install | What it uses | Status |
+| --- | --- | --- | --- |
+| [Claude Code](docs/guides/claude-code.md) | Marketplace | Skills, agents, the guard hook, the CLI on the agent's `PATH` | Proven in real sessions |
+| [Tomorrow Code](docs/guides/tomorrow-code.md) | Same marketplace | All of the above, plus the `tomorrow.*` fields: method, proofs, decision boundary, reviewers before delivery | Proven in a real session |
+| [opencode](docs/guides/opencode.md) | `tomorrow-skills install opencode`, from a clone | Skills, a command per explicit skill, agents, a guard plugin | Proven in a real session |
+| [Codex CLI](docs/guides/codex.md) | `tomorrow-skills install codex`, from a clone | Skills; the git hooks are the only guard | Generated, not yet proven |
 
-## Migrating from senior-mode
+## Documentation
 
-Tomorrow Skills 2.0.0 is senior-mode 1.4.0 under a new name ([ADR 0037](docs/internal/adr/0037-tomorrow-skills.md)),
-plus a `migrate` command. The old names no longer work.
+- [Getting started](docs/getting-started.md): install, guard a repository, a first change from idea to review.
+- [The rigor model](docs/concepts/the-rigor-model.md): every step of a change, and why it is there.
+- [Guards](docs/concepts/guards.md): what blocks, and what is left to judgment.
+- [Modules](docs/guides/modules.md): what each module adds, and when to install it.
+- [All guides, concepts and the reference](docs/README.md).
 
-1. Remove the old plugins and marketplace:
-
-   ```sh
-   claude plugin uninstall senior-mode@senior-mode   # and each senior-* module you installed
-   claude plugin marketplace remove senior-mode
-   ```
-
-   For opencode or Codex, delete the `senior-mode` links the old `install` created (skills, agents,
-   commands, plugins, and `~/.local/bin/senior-mode`).
-2. Install Tomorrow Skills as above.
-3. In each repository, run `tomorrow-skills migrate`. It renames `.senior-mode/` to `.tomorrow-skills/`
-   (with `git mv` when tracked), rewrites the git hooks the old `setup` installed, and renames the
-   `senior-mode: allow-secret` markers. If `devops apply` had written `.github/workflows/senior-mode.yml`,
-   run `tomorrow-skills devops apply`, then delete the old workflow and the `senior-mode` ruleset.
-   Commit the result.
-
-Until a repository is migrated, `check`, `ticket`, `devops`, `ratchet`, `org` and `protected` refuse to run
-there rather than silently ignore its settings. senior-mode v1, the autonomous daemon, stays at the tag
-`senior-mode--v0.9.0`.
+Coming from senior-mode? Tomorrow Skills is its new name: [Migrating from senior-mode](docs/migrating-from-senior-mode.md).
 
 ## Tomorrow Code
 
-Tomorrow Skills is the sister project of [Tomorrow Code](https://github.com/tomorrow-dev/tomorrow-code)
-(`tmrw`), an agent harness compatible with Claude Code. `tmrw` runs the agents; Tomorrow Skills tells
-them how the work is done, and declares through its `tomorrow.*` fields which command proves a change and
-what needs a human.
+Tomorrow Skills is the sister project of [Tomorrow Code](https://github.com/tomorrow-dev/tomorrow-code) (`tmrw`), a
+coding agent you run on your own machine, compatible with Claude Code. Tomorrow Code runs the agents, on their own
+when you want; Tomorrow Skills tells them how the work is done. Through its `tomorrow.*` fields, it declares which
+command proves a change and what needs a person, and Tomorrow Code enforces both while its agents work.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Questions go to the
+[tomorrow-dev discussions](https://github.com/orgs/tomorrow-dev/discussions), vulnerabilities through
+[SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Changes: [CHANGELOG.md](CHANGELOG.md).
+Tomorrow Skills is open source under the [MIT license](LICENSE). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
