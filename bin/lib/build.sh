@@ -13,6 +13,7 @@
 #   .claude-plugin/marketplace.json and plugins/<plugin>/   Claude Code (tmrw reads the same package)
 #   dist/opencode/<plugin>/{skills,agent,command,plugins}/  opencode
 #   dist/codex/<plugin>/                                    Codex CLI plugin (.codex-plugin, skills)
+#   docs/reference/                                         the skill, agent and CLI reference (docs.sh)
 
 BUILD_OWNER=tomorrow-dev
 BUILD_REPO=https://github.com/tomorrow-dev/tomorrow-skills
@@ -159,7 +160,7 @@ build_into() {
 }
 
 # The generated paths of a root: what build owns.
-BUILD_PATHS=(plugins dist .claude-plugin/marketplace.json)
+BUILD_PATHS=(plugins dist .claude-plugin/marketplace.json docs/reference)
 
 build_run() {
   local root tmp p mode=write
@@ -174,6 +175,7 @@ build_run() {
   # shellcheck disable=SC2064 # expand now: $tmp is local
   trap "rm -rf '$tmp'" RETURN
   build_into "$root" "$tmp"
+  docs_into "$root" "$tmp"
   if [ "$mode" = check ]; then
     local drift=0
     for p in "${BUILD_PATHS[@]}"; do
@@ -181,8 +183,8 @@ build_run() {
     done
     return "$drift"
   fi
-  rm -rf "$root/plugins" "$root/dist"
   for p in "${BUILD_PATHS[@]}"; do
+    rm -rf "${root:?}/$p"
     mkdir -p "$(dirname "$root/$p")"
     cp -R "$tmp/$p" "$root/$p"
   done

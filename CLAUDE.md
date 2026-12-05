@@ -26,13 +26,14 @@ notes (ADRs, specs, vision, skill style) live in `docs/internal/`; a new ADR goe
   `devops.sh`: `devops plan|apply` (CI, CODEOWNERS, release-please, ruleset). `legacy.sh`: `hotspots`, `ratchet`.
   `ui.sh`: `shots` (Playwright CLI). `org.sh`: `org` (the repositories of `.tomorrow-skills/product`).
   `migrate.sh`: `migrate` (a repository set up under senior-mode), `migrate_needed` (refuses the old folder).
-  `build.sh`: `build` (src/ to every harness package, `--check` for drift). `install.sh`: `install`
+  `build.sh`: `build` (src/ to every harness package, `--check` for drift). `docs.sh`: the generated
+  `docs/reference/` (skills, agents, CLI), written by `build`. `install.sh`: `install`
   (symlinks of `dist/` into opencode or Codex).
 - `src/<plugin>/` (style: `docs/internal/skill-writing.md`): the one source: `plugin.json`, `skills/<name>/SKILL.md` (frontmatter `invocation: auto|explicit`),
   `agents/<name>.md` (frontmatter `access: read|write`), `hooks/hooks.json` (Claude Code, tmrw),
   `opencode/<name>.ts` (opencode plugins).
 - Generated, never edited by hand: `plugins/` and `.claude-plugin/marketplace.json` (Claude Code, also read by
-  tmrw), `dist/opencode/`, `dist/codex/`.
+  tmrw), `dist/opencode/`, `dist/codex/`, `docs/reference/`.
 - `tests/lib.sh`: `sandbox` (a throwaway git repository), `expect`, `contains`.
 
 ## Pitfalls
