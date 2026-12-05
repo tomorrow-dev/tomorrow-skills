@@ -2,17 +2,17 @@
 # check: run the project's checks. The proof a change works is their exit codes (ADR 0035).
 #
 # The checks come from, in order:
-#   1. `.senior-mode/check`, an executable the project owns: when present, it replaces detection;
+#   1. `.tomorrow-skills/check`, an executable the project owns: when present, it replaces detection;
 #   2. detection: package.json scripts (lint, typecheck, test), Cargo, Go, a Makefile `check` target;
-# plus `senior-mode ratchet check` when the project declares metrics in `.senior-mode/ratchet`.
+# plus `tomorrow-skills ratchet check` when the project declares metrics in `.tomorrow-skills/ratchet`.
 # No check found is a failure: nothing would prove the change.
 
 # One check per line: "<name>\t<command>".
 check_detect() {
   local root=$1 pm=npm
-  [ -f "$root/.senior-mode/ratchet" ] && printf 'ratchet\t"%s" ratchet check\n' "$SELF"
-  if [ -x "$root/.senior-mode/check" ]; then
-    printf 'project\t%s\n' "./.senior-mode/check"
+  [ -f "$root/.tomorrow-skills/ratchet" ] && printf 'ratchet\t"%s" ratchet check\n' "$SELF"
+  if [ -x "$root/.tomorrow-skills/check" ]; then
+    printf 'project\t%s\n' "./.tomorrow-skills/check"
     return
   fi
   if [ -f "$root/package.json" ]; then
@@ -41,11 +41,11 @@ check_detect() {
 }
 
 check_run() {
-  [ $# -eq 0 ] || die "usage: senior-mode check"
+  [ $# -eq 0 ] || die "usage: tomorrow-skills check"
   local root checks name cmd log failed=0
   root=$(repo_root)
   checks=$(check_detect "$root")
-  [ -n "$checks" ] || die "no check found in $root: add an executable .senior-mode/check"
+  [ -n "$checks" ] || die "no check found in $root: add an executable .tomorrow-skills/check"
   log=$(mktemp)
   # shellcheck disable=SC2064 # expand now: $log is local
   trap "rm -f '$log'" RETURN

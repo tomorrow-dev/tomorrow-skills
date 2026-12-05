@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # Test helpers, sourced by tests/test-*.sh.
 
-SM=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/bin/senior-mode
+SM=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/bin/tomorrow-skills
 FAILS=0
 DIRS=()
 trap 'rm -rf "${DIRS[@]}"' EXIT

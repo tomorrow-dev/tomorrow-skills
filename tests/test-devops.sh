@@ -9,7 +9,7 @@ for t in git jq awk sed grep cat mkdir dirname basename printf sort cut head tr 
   ln -s "$(command -v $t)" "nogh/$t"
 done
 expect "plan without gh" 0 env PATH="$PWD/nogh" "$SM" devops plan
-contains "plans the workflow" "create  .github/workflows/senior-mode.yml"
+contains "plans the workflow" "create  .github/workflows/tomorrow-skills.yml"
 contains "skips CODEOWNERS" "skip    CODEOWNERS"
 contains "plans release-please" "create  release-please-config.json"
 contains "skips the ruleset" "skip    ruleset"
@@ -31,7 +31,7 @@ case "$*" in
       echo "gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)" >&2
       exit 1
     fi
-    if [ -f "$GH_LOG.has" ]; then echo '[{"id": 42, "name": "senior-mode"}]'; else echo '[]'; fi ;;
+    if [ -f "$GH_LOG.has" ]; then echo '[{"id": 42, "name": "tomorrow-skills"}]'; else echo '[]'; fi ;;
   *"--input -") cat >>"$GH_LOG.body" ;;
 esac
 SH
@@ -41,10 +41,10 @@ echo '{"name": "app", "version": "1.2.0"}' >package.json
 expect "plan names the missing hooks" 0 "$SM" devops plan
 contains "and offers them" "create  git hooks"
 expect "apply succeeds" 0 "$SM" devops apply
-expect "apply installs the hooks" 0 grep -q '^# senior-mode hook' .git/hooks/pre-push
-OUT=$(cat .github/workflows/senior-mode.yml)
-contains "the workflow runs check" '/bin/senior-mode" check'
-contains "pinned to this version" "senior-mode--v$("$SM" version)"
+expect "apply installs the hooks" 0 grep -q '^# tomorrow-skills hook' .git/hooks/pre-push
+OUT=$(cat .github/workflows/tomorrow-skills.yml)
+contains "the workflow runs check" '/bin/tomorrow-skills" check'
+contains "pinned to this version" "tomorrow-skills--v$("$SM" version)"
 OUT=$(cat .github/CODEOWNERS)
 contains "CODEOWNERS names the user" "* @octo"
 OUT=$(jq -c . release-please-config.json .release-please-manifest.json)
@@ -78,7 +78,7 @@ contains "warns about Actions minutes" "note    private repository"
 contains "skips the ruleset and says why" "skip    ruleset: GitHub Free"
 expect "apply on a free private repository" 0 "$SM" devops apply --local
 contains "still skips it" "skip    ruleset: GitHub Free"
-expect "still installs the hooks" 0 grep -q '^# senior-mode hook' .git/hooks/pre-push
+expect "still installs the hooks" 0 grep -q '^# tomorrow-skills hook' .git/hooks/pre-push
 rm "$GH_LOG.private" "$GH_LOG.free"
 
 sandbox

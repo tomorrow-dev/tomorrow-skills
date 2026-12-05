@@ -21,8 +21,8 @@ contains "and says which" "cargo is not installed"
 # protected zones
 sandbox
 git config user.email t@t && git config user.name t
-mkdir -p .senior-mode src/auth src/ui
-printf '# zones\nsrc/auth/*\n.github/*\n' >.senior-mode/protected
+mkdir -p .tomorrow-skills src/auth src/ui
+printf '# zones\nsrc/auth/*\n.github/*\n' >.tomorrow-skills/protected
 git add -A && git commit -q -m "chore: base"
 base=$(git rev-parse HEAD)
 echo x >src/ui/button.ts && git add -A && git commit -q -m "feat: button"
@@ -33,7 +33,7 @@ expect "inside a zone fails" 1 "$SM" protected "$base"
 contains "naming the file and the glob" "src/auth/session/token.ts (src/auth/*)"
 echo y >.github/ci.yml
 expect "uncommitted changes count without a base" 1 bash -c "git add -A && '$SM' protected"
-rm .senior-mode/protected
+rm .tomorrow-skills/protected
 expect "no zones: nothing protected" 0 "$SM" protected "$base"
 
 # the wider secret scan

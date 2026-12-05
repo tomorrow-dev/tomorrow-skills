@@ -1,13 +1,13 @@
 # shellcheck shell=bash
-# The mechanical side of senior-devops (ADR 0035 point 8, framed 2026-12-02): a CI that runs `senior-mode check`,
+# The mechanical side of tomorrow-devops (ADR 0035 point 8, framed 2026-12-02): a CI that runs `tomorrow-skills check`,
 # CODEOWNERS, a release tool, and a ruleset on the default branch. `plan` says what `apply` would do; `apply`
 # writes the files (left uncommitted), installs the git hooks, and creates or updates the ruleset. On GitHub Free a
 # private repository has no ruleset (HTTP 403): the git hooks are then the only guard, and devops says so.
-# Its skill lives in src/senior-devops.
+# Its skill lives in src/tomorrow-devops.
 
-DEVOPS_WORKFLOW=.github/workflows/senior-mode.yml
-DEVOPS_CHECK="senior-mode check"
-DEVOPS_RULESET=senior-mode
+DEVOPS_WORKFLOW=.github/workflows/tomorrow-skills.yml
+DEVOPS_CHECK="tomorrow-skills check"
+DEVOPS_RULESET=tomorrow-skills
 
 # devops_repo: owner/name of the GitHub repository, empty without gh or a GitHub remote.
 devops_repo() {
@@ -36,7 +36,7 @@ devops_toml_version() {
 devops_workflow() {
   cat <<EOF
 # Runs the project's checks on every pull request: the status "$DEVOPS_CHECK" the ruleset requires.
-name: senior-mode
+name: tomorrow-skills
 on:
   pull_request:
   push:
@@ -50,9 +50,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # The project's toolchain and dependencies go here (setup-node and install, Rust, Go...).
-      - name: senior-mode
-        run: git clone -q --depth 1 --branch senior-mode--v$VERSION https://github.com/Sycatle/senior-mode "\$RUNNER_TEMP/senior-mode"
-      - run: '"\$RUNNER_TEMP/senior-mode/bin/senior-mode" check'
+      - name: tomorrow-skills
+        run: git clone -q --depth 1 --branch tomorrow-skills--v$VERSION https://github.com/tomorrow-dev/tomorrow-skills "\$RUNNER_TEMP/tomorrow-skills"
+      - run: '"\$RUNNER_TEMP/tomorrow-skills/bin/tomorrow-skills" check'
 EOF
 }
 
@@ -73,21 +73,21 @@ devops_ruleset() {
 # without Actions.
 devops_run() {
   local mode=${1:-} local=0 root repo branch tool owner type version id list ci=true
-  case "$mode" in plan | apply) shift ;; *) die "usage: senior-mode devops plan|apply [--local]" ;; esac
-  case "${1:-}" in --local) local=1 ci=false ;; "") ;; *) die "usage: senior-mode devops plan|apply [--local]" ;; esac
+  case "$mode" in plan | apply) shift ;; *) die "usage: tomorrow-skills devops plan|apply [--local]" ;; esac
+  case "${1:-}" in --local) local=1 ci=false ;; "") ;; *) die "usage: tomorrow-skills devops plan|apply [--local]" ;; esac
   root=$(repo_root)
   branch=$(default_branch)
   repo=$(devops_repo)
 
-  if grep -q '^# senior-mode hook' "$(git -C "$root" rev-parse --git-path hooks)/pre-push" 2>/dev/null; then
+  if grep -q '^# tomorrow-skills hook' "$(git -C "$root" rev-parse --git-path hooks)/pre-push" 2>/dev/null; then
     echo "keep    git hooks"
   else
-    echo "create  git hooks (senior-mode setup): commit format, secret scan, no direct push to $branch"
+    echo "create  git hooks (tomorrow-skills setup): commit format, secret scan, no direct push to $branch"
     [ "$mode" = apply ] && (cd "$root" && setup_hooks >/dev/null)
   fi
 
   if [ "$local" -eq 1 ]; then
-    echo "skip    CI: the guard stays local (senior-mode check before each merge)"
+    echo "skip    CI: the guard stays local (tomorrow-skills check before each merge)"
   elif [ -f "$root/$DEVOPS_WORKFLOW" ]; then
     echo "keep    $DEVOPS_WORKFLOW"
   else

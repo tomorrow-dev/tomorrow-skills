@@ -29,7 +29,7 @@ hook_commit_msg() {
   subject=$(grep -v '^#' "$1" | grep -m1 -v '^[[:space:]]*$') || subject=
   commit_subject_ok "$subject" && return 0
   cat >&2 <<EOF
-senior-mode: the commit subject is not a Conventional Commit:
+tomorrow-skills: the commit subject is not a Conventional Commit:
   $subject
 Write it as <type>(<scope>)?: <what>, with a type among ${COMMIT_TYPES//|/, }.
 The body says why.
@@ -44,7 +44,7 @@ hook_pre_push() {
   while read -r _lref lsha rref _rsha; do
     [ "$rref" = "refs/heads/$default" ] || continue
     [[ $lsha =~ ^0+$ ]] && continue
-    echo "senior-mode: no direct push to $default; push a branch and open a pull request." >&2
+    echo "tomorrow-skills: no direct push to $default; push a branch and open a pull request." >&2
     return 1
   done
   return 0
@@ -57,7 +57,7 @@ secret_scan_staged() {
   added=$(git -c core.quotePath=false diff --cached -U0 --no-color --no-ext-diff --no-renames --no-prefix |
     awk '/^diff / { h = 1; next } h && /^\+\+\+ / { f = substr($0, 5); next }
       /^@@ / { h = 0; if (match($0, /\+[0-9]+/)) n = substr($0, RSTART + 1, RLENGTH - 1) + 0; next }
-      !h && /^\+/ { print f ":" n ":" substr($0, 2); n++ }' | grep -v 'senior-mode: allow-secret') || true
+      !h && /^\+/ { print f ":" n ":" substr($0, 2); n++ }' | grep -v 'tomorrow-skills: allow-secret') || true
   [ -n "$added" ] || return 0
   while IFS=$'\t' read -r kind mode re; do
     case $kind in "" | "#"*) continue ;; esac
@@ -72,7 +72,7 @@ secret_scan_staged() {
     done < <(grep "$flags" -- "^[^:]*:[0-9]+:.*$re" <<<"$added" || true)
   done <"$LIB/secret-patterns"
   [ "$found" -eq 0 ] && return 0
-  echo "senior-mode: the commit adds a secret. Move it to the environment or a secret store; a false positive takes \`senior-mode: allow-secret\` on its line." >&2
+  echo "tomorrow-skills: the commit adds a secret. Move it to the environment or a secret store; a false positive takes \`tomorrow-skills: allow-secret\` on its line." >&2
   return 1
 }
 
@@ -109,7 +109,7 @@ hook_run() {
     commit-msg) hook_commit_msg "$@" ;;
     pre-push) hook_pre_push "$@" ;;
     pre-commit) secret_scan_staged ;;
-    *) die "usage: senior-mode hook commit-msg|pre-commit|pre-push" ;;
+    *) die "usage: tomorrow-skills hook commit-msg|pre-commit|pre-push" ;;
   esac
 }
 
@@ -127,7 +127,7 @@ guard_command() {
       "git commit"* | "git push"* | "git merge"* | "git rebase"*)
         for arg in "${words[@]:$((i + 2))}"; do
           if [ "$arg" = --no-verify ] || { [ "${words[$((i + 1))]}" = commit ] && [ "$arg" = -n ]; }; then
-            echo "senior-mode: --no-verify skips the guards (secrets, commit format, default branch). Fix what they report instead." >&2
+            echo "tomorrow-skills: --no-verify skips the guards (secrets, commit format, default branch). Fix what they report instead." >&2
             return 2
           fi
         done
@@ -148,7 +148,7 @@ guard_command() {
       done
       [ "$hit" -eq 1 ] || continue
     fi
-    echo "senior-mode: no direct push to $default; push a branch and open a pull request." >&2
+    echo "tomorrow-skills: no direct push to $default; push a branch and open a pull request." >&2
     return 2
   done < <(sed -E 's/(\&\&|\|\||;|\|)/\n/g' <<<"$cmd")
   return 0
@@ -158,7 +158,7 @@ guard_command() {
 # PreToolUse payload on stdin (tool_input.command). Exit 2 blocks, as Claude Code expects.
 guard_run() {
   local cmd
-  [ "${1:-}" = bash ] || die "usage: senior-mode guard bash [--command <command>]"
+  [ "${1:-}" = bash ] || die "usage: tomorrow-skills guard bash [--command <command>]"
   if [ "${2:-}" = --command ]; then
     cmd=${3:-}
   else
@@ -176,15 +176,15 @@ setup_hooks() {
   mkdir -p "$dir"
   for name in commit-msg pre-commit pre-push; do
     file=$dir/$name
-    if [ -e "$file" ] && ! grep -q '^# senior-mode hook' "$file"; then
-      echo "skip  $file (a hook that is not senior-mode's; call \`senior-mode hook $name\` from it)"
+    if [ -e "$file" ] && ! grep -q '^# tomorrow-skills hook' "$file"; then
+      echo "skip  $file (a hook that is not tomorrow-skills's; call \`tomorrow-skills hook $name\` from it)"
       continue
     fi
     cat >"$file" <<EOF
 #!/bin/sh
-# senior-mode hook, written by \`senior-mode setup\`.
+# tomorrow-skills hook, written by \`tomorrow-skills setup\`.
 sm='$SELF'
-[ -x "\$sm" ] || sm=\$(command -v senior-mode) || { echo "senior-mode not found: the $name guard did not run" >&2; exit 0; }
+[ -x "\$sm" ] || sm=\$(command -v tomorrow-skills) || { echo "tomorrow-skills not found: the $name guard did not run" >&2; exit 0; }
 exec "\$sm" hook $name "\$@"
 EOF
     chmod +x "$file"
@@ -193,6 +193,6 @@ EOF
 }
 
 setup_run() {
-  [ $# -eq 0 ] || die "usage: senior-mode setup"
+  [ $# -eq 0 ] || die "usage: tomorrow-skills setup"
   setup_hooks
 }

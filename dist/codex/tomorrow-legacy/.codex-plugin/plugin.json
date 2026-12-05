@@ -1,0 +1,11 @@
+{
+  "name": "tomorrow-legacy",
+  "version": "1.4.0",
+  "description": "Legacy code for Tomorrow Skills: survey an inherited codebase, pin its behaviour before changing it, and ratchet its debt down.",
+  "author": {
+    "name": "tomorrow-dev"
+  },
+  "repository": "https://github.com/tomorrow-dev/tomorrow-skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

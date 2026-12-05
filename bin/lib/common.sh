@@ -4,7 +4,7 @@
 VERSION=1.4.0 # x-release-please-version
 
 die() {
-  echo "senior-mode: $*" >&2
+  echo "tomorrow-skills: $*" >&2
   exit 1
 }
 

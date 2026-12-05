@@ -1,6 +1,6 @@
 # Security policy
 
-senior-mode runs inside your coding agent's harness with your permissions: its hooks and its CLI
+Tomorrow Skills runs inside your coding agent's harness with your permissions: its hooks and its CLI
 execute shell commands and may call the GitHub API with your `gh` token. A flaw that lets a prompt,
 a file or a pull request bypass its guards is a security issue.
 
@@ -11,7 +11,7 @@ Only the latest release receives fixes.
 ## Reporting a vulnerability
 
 Report it privately through GitHub:
-[Security → Report a vulnerability](https://github.com/Sycatle/senior-mode/security/advisories/new).
+[Security → Report a vulnerability](https://github.com/tomorrow-dev/tomorrow-skills/security/advisories/new).
 Do not open a public issue.
 
 Include what an attacker can do, the steps to reproduce, and the version or commit. You will get an

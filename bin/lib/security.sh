@@ -1,11 +1,11 @@
 # shellcheck shell=bash
-# The mechanical side of senior-security (ADR 0035 point 8): the dependency audit and the protected zones.
-# Its skill and agent live in src/senior-security.
+# The mechanical side of tomorrow-security (ADR 0035 point 8): the dependency audit and the protected zones.
+# Its skill and agent live in src/tomorrow-security.
 
 # audit_run: the known vulnerabilities of the project's dependencies, high and critical, with the auditor of
 # each ecosystem found. Exit 1 when one is found, or when an ecosystem has no auditor installed.
 audit_run() {
-  [ $# -eq 0 ] || die "usage: senior-mode audit"
+  [ $# -eq 0 ] || die "usage: tomorrow-skills audit"
   local root ran=0 failed=0
   root=$(repo_root)
   # audit_one <name> <command...>
@@ -39,12 +39,12 @@ audit_run() {
 }
 
 # protected_paths [base]: the changed files (base...HEAD, else the staged and unstaged ones) that match a
-# glob of .senior-mode/protected. A change there needs a human (the decision boundary).
+# glob of .tomorrow-skills/protected. A change there needs a human (the decision boundary).
 protected_run() {
   local root base=${1:-} globs changed f g hit=0
   root=$(repo_root)
-  [ -f "$root/.senior-mode/protected" ] || return 0
-  globs=$(grep -v '^[[:space:]]*\(#\|$\)' "$root/.senior-mode/protected") || return 0
+  [ -f "$root/.tomorrow-skills/protected" ] || return 0
+  globs=$(grep -v '^[[:space:]]*\(#\|$\)' "$root/.tomorrow-skills/protected") || return 0
   if [ -n "$base" ]; then
     changed=$(git -C "$root" diff --name-only "$base"...HEAD) || die "unknown base: $base"
   else

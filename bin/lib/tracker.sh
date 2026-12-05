@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # ticket: one tool-neutral view of the tracker (ADR 0035 point 6). States: todo, doing, done. Sizes: S, M, L.
 #
-# The tracker is named by `.senior-mode/tracker`, one line; without it, docs/backlog.md:
+# The tracker is named by `.tomorrow-skills/tracker`, one line; without it, docs/backlog.md:
 #   backlog <path>                      a Markdown file (the default)
 #   github-project <owner> <number>     a GitHub Project (v2) through gh
 #
@@ -10,14 +10,14 @@
 # among the tickets of the file; order is priority. In a GitHub Project the id is the issue number, the
 # state comes from the Status field (Done; In progress or In review; anything else is todo).
 
-TICKET_USAGE="usage: senior-mode ticket list [todo|doing|done|open|all] | next | add <S|M|L> <title> | move <id> <todo|doing|done>"
+TICKET_USAGE="usage: tomorrow-skills ticket list [todo|doing|done|open|all] | next | add <S|M|L> <title> | move <id> <todo|doing|done>"
 
 # tracker_kind: "backlog <path>" or "github-project <owner> <number>".
 tracker_kind() {
   local root line
   root=$(repo_root)
-  if [ -f "$root/.senior-mode/tracker" ]; then
-    line=$(grep -m1 -v '^[[:space:]]*\(#\|$\)' "$root/.senior-mode/tracker") || die "empty .senior-mode/tracker"
+  if [ -f "$root/.tomorrow-skills/tracker" ]; then
+    line=$(grep -m1 -v '^[[:space:]]*\(#\|$\)' "$root/.tomorrow-skills/tracker") || die "empty .tomorrow-skills/tracker"
     echo "$line"
   else
     echo "backlog docs/backlog.md"
@@ -90,7 +90,7 @@ ticket_run() {
   case "$kind" in
     backlog) path=$(repo_root)/$path ;;
     github-project) owner=$path ;;
-    *) die "unknown tracker '$kind' in .senior-mode/tracker" ;;
+    *) die "unknown tracker '$kind' in .tomorrow-skills/tracker" ;;
   esac
   if [ "$kind" = backlog ]; then
     tickets=$(backlog_tickets "$path")
