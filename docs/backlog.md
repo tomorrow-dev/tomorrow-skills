@@ -80,6 +80,13 @@ Everything below this section is v1 history. One batch = one pull request, merge
 - [ ] Frame devops and infra (IaC review, runbooks, rollback, post-deploy check), once the core is in
   daily use.
 
+### 2.0.0: Tomorrow Skills (ADR 0037)
+
+- [x] Rename senior-mode to Tomorrow Skills: marketplace, plugins, CLI, `.tomorrow-skills/`, docs, an
+  English-only README; `tomorrow-skills migrate` for repositories set up under the old name.
+- [ ] Transfer the repository to `tomorrow-dev/tomorrow-skills` (maintainer), upload the new social preview,
+  then cut 2.0.0 with release-please (`bootstrap-sha` in its config can go once 2.0.0 is tagged).
+
 ## Principles (re-framing)
 
 - **Lifecycle + roles, few skills.** Every skill is a step of the lifecycle and a role of the team:
