@@ -1,13 +1,11 @@
 name: Bug report
-description: Something does not work as the docs or the spec say
-labels: ["triage"]
+description: Something does not work as the documentation says.
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report. A maintainer reads it before any work starts: an issue from outside the
-        team stays in the triage inbox until it is qualified. Do not paste secrets or tokens. For a
-        vulnerability, follow [SECURITY.md](https://github.com/tomorrow-dev/tomorrow-skills/blob/main/SECURITY.md) instead.
+        Thanks for the report. Do not paste secrets or tokens. For a vulnerability, follow [SECURITY.md](https://github.com/tomorrow-dev/tomorrow-skills/blob/main/SECURITY.md) instead. For a question, start a [discussion](https://github.com/orgs/tomorrow-dev/discussions).
   - type: textarea
     id: what
     attributes:
@@ -19,7 +17,7 @@ body:
     id: repro
     attributes:
       label: Steps to reproduce
-      description: The commands and the repository setup, as short as you can make them.
+      description: The commands, the prompt you gave the agent, and the repository setup, as short as you can make them.
       placeholder: |
         1. tomorrow-skills ...
         2. ...
@@ -29,11 +27,23 @@ body:
     id: version
     attributes:
       label: Tomorrow Skills version
-      description: The plugin version (`claude plugin list`), or the commit of your clone.
+      description: The plugin version (`claude plugin list`), `tomorrow-skills version`, or the commit of your clone.
+    validations:
+      required: true
+  - type: dropdown
+    id: harness
+    attributes:
+      label: Harness
+      options:
+        - Claude Code
+        - Tomorrow Code
+        - opencode
+        - Codex CLI
+        - None (the CLI or a git hook on its own)
     validations:
       required: true
   - type: input
     id: env
     attributes:
       label: Environment
-      description: OS, bash, gh and Claude Code versions.
+      description: The harness version, your OS, and the versions of bash, git, jq and gh.

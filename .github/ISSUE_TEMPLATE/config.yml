@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Question or discussion
-    url: https://github.com/tomorrow-dev/tomorrow-skills/discussions
-    about: Ask how to use Tomorrow Skills, or talk about an idea before filing it.
+  - name: Question or idea
+    url: https://github.com/orgs/tomorrow-dev/discussions
+    about: Ask how to use Tomorrow Skills, or talk about an idea before you file it.
   - name: Security report
     url: https://github.com/tomorrow-dev/tomorrow-skills/blob/main/SECURITY.md
     about: Report a vulnerability privately, as SECURITY.md describes. Do not open a public issue.
