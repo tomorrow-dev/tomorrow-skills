@@ -36,7 +36,12 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at [charlie@sycode.fr](mailto:charlie@sycode.fr). All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to the maintainers of the [tomorrow-dev](https://github.com/tomorrow-dev) organization, who are the community leaders responsible for enforcement, through GitHub:
+
+* For a comment, issue, pull request or discussion, use its **...** menu, then **Report content**, and choose to report it to the repository maintainers.
+* For anything else, open a private report from the **Security** tab of the repository: **Report a vulnerability** ([direct link](https://github.com/tomorrow-dev/tomorrow-skills/security/advisories/new)), with "Code of Conduct" in the title. Only the maintainers can read it.
+
+Do not report a Code of Conduct issue in a public issue or discussion. All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
