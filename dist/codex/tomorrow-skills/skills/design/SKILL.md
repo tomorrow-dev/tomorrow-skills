@@ -40,4 +40,4 @@ understand to make them.
    middle layer, introduce a seam), what it costs, and what it makes cheaper.
 3. Order them so each step leaves the code working and is worth it on its own. Big-bang rewrites are
    where projects go to die; a sequence of small moves, each tested, gets there. Hand the sequence to
-   `to-tickets`.
+   `plan`.

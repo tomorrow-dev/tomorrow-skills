@@ -13,8 +13,9 @@ that obviously works. Those are the ones that break the build.
 
 ## What counts as proof
 
-- **The project's checks:** `tomorrow-skills check` runs them (the project's own `.tomorrow-skills/check`, or
-  what it detects: package scripts, Cargo, Go, `make check`). Exit 0 is the bar.
+- **The project's declared verification**, the first that exists: the one the harness declares; the
+  command the project's instruction file (`CLAUDE.md`, `AGENTS.md`) names; `.tomorrow-skills/check`;
+  else `tomorrow-skills check`, which detects package scripts, Cargo, Go, `make check`. Exit 0 is the bar.
 - **The behaviour itself**, when the checks cannot see it: run the command, call the endpoint, open the
   page, and look at the result. A test suite that passes while the feature is broken proves the tests,
   not the feature.
@@ -25,7 +26,7 @@ test you did not see fail first, or a subagent's report you did not read the evi
 
 ## Steps
 
-1. Run `tomorrow-skills check` after your last edit. Done when it exits 0, or when you have its failure in
+1. Run the project's verification after your last edit. Done when it exits 0, or when you have its failure in
    front of you.
 2. If it fails, read the failure before touching anything: the first error, not the last line. Fix the
    cause (no fix without a root cause), then run it again. Done when it exits 0.
@@ -36,6 +37,5 @@ test you did not see fail first, or a subagent's report you did not read the evi
 
 ## When there is no check
 
-`tomorrow-skills check` fails when it finds nothing to run, on purpose. Do not work around it: tell the user
-the project has no way to prove a change, and propose the smallest check that would (a test command, a
-build, a lint) as `.tomorrow-skills/check`.
+Say plainly that nothing proves the change, show what you exercised by hand, and propose the smallest
+check that would (a test command, a build) for the instruction file or `.tomorrow-skills/check`.

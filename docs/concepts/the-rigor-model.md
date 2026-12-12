@@ -31,14 +31,13 @@ flowchart LR
 
 | Step | Skill | What it produces | Why |
 | --- | --- | --- | --- |
-| Frame | `frame`, `triage`, `grill` | A size, and every open decision settled by the person who owns it | A decision left open gets made silently, halfway through the code, where nobody can review it. |
-| Spec and ADRs | `spec`, `adr`, `design` | `docs/specs/<ticket>-<slug>.md` with acceptance criteria; `docs/adr/NNNN-<slug>.md` per hard-to-reverse choice | Code shows what was built, never what was rejected or why. The tests come from the criteria; the review checks against them. |
-| Tickets | `to-tickets`, `ready` | Thin vertical slices on the tracker, in delivery order, each ready for someone who missed the conversation | A slice that cuts through every layer can be shown working and reviewed in one sitting. |
-| Delivery | `tdd`, `debug` | A test per criterion, seen failing, then passing | A test you never saw fail proves nothing. A bug fix starts from its root cause and a test that reproduces it. |
+| Frame | `frame`, `adr`, `design` | A size, the decisions settled by who owns them, assumptions stated, a spec in `docs/specs/` for M and L, an ADR per hard-to-reverse choice | A decision left open gets made silently, halfway through the code, where nobody can review it. |
+| Plan | `plan` | Vertical tasks in delivery order, each ready for someone who missed the conversation, on the tracker when there is one | A slice that cuts through every layer can be shown working and reviewed in one sitting. |
+| Delivery | `execute`, `tdd`, `debug` | A test per criterion, seen failing, then passing | A test you never saw fail proves nothing. A bug fix starts from its root cause and a test that reproduces it. |
 | Commit | `commit` (automatic) | Small Conventional Commits that each build, with a body that says why | History is read in reviews and bisects far more often than it is written. Release notes come from the subjects. |
-| Verify | `verify` (automatic) | `tomorrow-skills check` run after the last edit, and its result stated | A claim of success costs nothing to make and a lot to retract. |
+| Verify | `verify` (automatic) | The project's declared verification run after the last edit, and its result stated | A claim of success costs nothing to make and a lot to retract. |
 | Review | `review`, the `reviewer` agent | Findings with evidence, from a context that never saw the reasoning | The author reads what they meant, not what they wrote. |
-| Ship | `tomorrow-devops` | A pull request for every change, checks the author cannot skip, a release computed from the history | The same rules have to hold on the server, not only on the laptop. |
+| Ship | `finish`, `tomorrow-devops` | A pull request for every change, checks the author cannot skip, a release computed from the history | The same rules have to hold on the server, not only on the laptop. |
 
 After the work, `status` says where the project stands in plain words, `docs` brings the living docs in line with
 what merged, and `retro` turns what went wrong into at most three process changes for you to approve.
@@ -46,7 +45,7 @@ what merged, and `retro` turns what went wrong into at most three process change
 ## Size sets the ceremony
 
 Too little process on a risky change ships a mistake nobody wrote down. Too much on a small one teaches the team to
-route around the process. So `triage` sizes every request by its risk, not its effort, and the size decides what the
+route around the process. So `frame` sizes every request by its risk, not its effort, and the size decides what the
 change earns:
 
 | Size | When | What it earns |

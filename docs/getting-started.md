@@ -46,7 +46,7 @@ hook  .git/hooks/pre-push
 ```
 
 From now on, in any harness and for you too, a commit needs a [Conventional Commits](https://www.conventionalcommits.org/)
-subject, a commit that adds a secret is refused, and a push to the default branch is refused. A hook that was not
+subject, a commit that adds a secret is refused, and a push to the default branch is refused (unless `.tomorrow-skills/policy` says `direct-push=allowed`). A hook that was not
 written by Tomorrow Skills is left alone, and `setup` tells you how to call the guard from it. See
 [Guards](concepts/guards.md).
 
@@ -56,8 +56,9 @@ written by Tomorrow Skills is left alone, and `setup` tells you how to call the 
 
 ## 3. Tell it how to prove a change
 
-The `verify` skill runs `tomorrow-skills check` before the agent says "done" or commits. `check` runs, in order of
-preference:
+The `verify` skill runs the project's verification before the agent says "done" or commits: the one your harness
+declares, else the command your `CLAUDE.md` or `AGENTS.md` names, else `tomorrow-skills check`, which runs, in order
+of preference:
 
 1. `.tomorrow-skills/check`, an executable you write, when it exists. It replaces detection.
 2. Otherwise what it detects: the `lint`, `typecheck` and `test` scripts of `package.json` (with npm, pnpm, yarn
@@ -83,13 +84,13 @@ Pick something of a medium size, a feature you would give a teammate. Call the `
 /tomorrow-skills:frame add a --json flag to the export command
 ```
 
-The agent sizes it S, M or L by its risk, reads the code, then asks you the questions only you can answer, three
-or four at a time, each with a recommended answer. It writes the decisions down: a spec with acceptance criteria
-in `docs/specs/`, an ADR in `docs/adr/` for a choice that is hard to reverse, and tickets in `docs/backlog.md`,
-each a thin slice that can be delivered on its own. A small change gets none of this: the agent says it is an S
-and delivers it.
+The agent sizes it S, M or L by its risk, reads the code, takes the reversible choices itself and says so in a
+line, then asks you only what you alone can decide, in one batch, each with a recommended answer. It writes the
+decisions down: a spec with acceptance criteria in `docs/specs/`, an ADR in `docs/adr/` for a choice that is hard
+to reverse. A small change gets none of this: the agent says it is an S and delivers it.
 
-Your tickets are now on the tracker:
+Then `/tomorrow-skills:plan` slices it into tickets in `docs/backlog.md`, each a thin slice that can be delivered
+on its own:
 
 ```sh
 tomorrow-skills ticket list
@@ -98,10 +99,10 @@ tomorrow-skills ticket list
 ## 5. Deliver it test-first
 
 ```text
-/tomorrow-skills:tdd deliver the first ticket
+/tomorrow-skills:execute deliver the first ticket
 ```
 
-For each acceptance criterion the agent writes a test, runs it and watches it fail, then writes the code that makes
+The agent takes the tickets one at a time, inline or in a fresh subagent each. For each acceptance criterion it writes a test, runs it and watches it fail, then writes the code that makes
 it pass. Two skills load on their own: `verify` before it claims anything works, and `commit` to record the work as
 small Conventional Commits whose body says why. The git hooks check every commit.
 
@@ -114,7 +115,7 @@ small Conventional Commits whose body says why. The git hooks check every commit
 The `reviewer` agent reads the diff against the spec and your standards (`CLAUDE.md`, `AGENTS.md`,
 `CONTRIBUTING.md`, the ADRs) without having seen how it was written, and returns its findings with evidence. The
 agent checks the blocking ones against the code, then briefs you: what the change does, what blocks, and its
-verdict. Push the branch and open a pull request: the guard refuses a push to the default branch.
+verdict. `/tomorrow-skills:finish` then verifies, pushes the branch and opens a pull request, and cleans up.
 
 ## Next
 

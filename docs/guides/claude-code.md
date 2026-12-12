@@ -48,9 +48,8 @@ name after the plugin's, with what it is about.
 The [skills reference](../reference/skills.md) lists every skill with what it does.
 
 > [!NOTE]
-> An explicit skill cannot be started by the model, only by you. When `frame` asks the agent to size the change
-> or write the spec, it follows the steps written in `frame`; to get the full guidance of `triage` or `spec`, call
-> them yourself.
+> An explicit skill cannot be started by the model, only by you. Each step of the cycle (`frame`, `plan`,
+> `execute`, `review`, `finish`) names the next one; call it yourself.
 
 ## The terminal outside Claude Code
 
