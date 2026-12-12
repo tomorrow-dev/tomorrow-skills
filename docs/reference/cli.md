@@ -156,6 +156,10 @@ Commands: `setup`, `hook`, `guard`.
 The non-negotiable guards: no secret committed, no direct push to the default
 branch, the commit format. Git hooks hold them in every harness and for a human; `guard bash` lets a
 harness with hooks refuse the command before it runs. Nothing else blocks.
+
+`.tomorrow-skills/policy`, one `key=value` per line (`#` comments), relaxes what a project chooses to:
+  direct-push=allowed   lets a push to the default branch through (the hook and `guard bash`).
+`--no-verify` stays refused whatever the policy says.
 ```
 
 ### migrate.sh
