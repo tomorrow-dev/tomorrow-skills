@@ -32,7 +32,7 @@ The core plugin declares, in the manifest of its Claude Code package:
 {
   "tomorrow": {
     "version": 1,
-    "method": { "frame": "frame", "deliver": "tdd", "verify": "verify", "review": "review" },
+    "method": { "frame": "frame", "deliver": "execute", "verify": "verify", "review": "review" },
     "proofs": ["tomorrow-skills check"],
     "boundary": { "sizes": ["L"], "commands": ["tomorrow-skills protected {base}"] }
   }
@@ -45,7 +45,7 @@ into the Claude Code package only. The opencode and Codex packages have no use f
 | Field | What `tmrw` does with it |
 | --- | --- |
 | `version` | `1`. A version `tmrw` does not know makes it ignore the whole block, with a warning, and keep its built-in method. |
-| `method` | Replaces `tmrw`'s built-in method: its autonomous work frames with `frame`, delivers with `tdd`, verifies with `verify` and reviews with `review`. The mechanics stay `tmrw`'s: worktrees, proofs, the reviewer, budgets, the merge rules. |
+| `method` | Replaces `tmrw`'s built-in method: its autonomous work frames with `frame`, delivers with `execute`, verifies with `verify` and reviews with `review`. The mechanics stay `tmrw`'s: worktrees, proofs, the reviewer, budgets, the merge rules. |
 | `proofs` | Run from the root of the worktree before `tmrw`'s daemon counts a change as delivered. A failing proof sends the work back to an agent with the command that failed. |
 | `boundary.sizes` | A pull request of size `L` is merged only after a person approves it. |
 | `boundary.commands` | A command that exits non-zero leaves the merge to a person. `tomorrow-skills protected {base}` does, when the change touches a [protected zone](../concepts/guards.md#protected-zones). |

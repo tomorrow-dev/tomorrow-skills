@@ -68,9 +68,9 @@ framed change takes a few minutes: [Getting started](docs/getting-started.md).
 
 ## What you get
 
-- **The core**, `tomorrow-skills`: skills to frame (`frame`, `triage`, `grill`, `spec`, `adr`, `to-tickets`,
-  `ready`), deliver (`tdd`, `commit`, `verify`, `debug`, `design`, `review`) and follow up (`status`, `docs`,
-  `retro`); a reviewer agent; the guards; `tomorrow-skills check` to prove a change, and `tomorrow-skills ticket`
+- **The core**, `tomorrow-skills`: skills for each step of the cycle (`frame`, `plan`, `execute`, `tdd`,
+  `debug`, `verify`, `review`, `finish`), for lasting decisions (`adr`, `design`), for every commit (`commit`) and
+  to follow up (`status`, `docs`, `retro`); a reviewer agent; the guards; `tomorrow-skills check` to prove a change, and `tomorrow-skills ticket`
   over `docs/backlog.md` or a GitHub Project.
 - **Five modules**, each a plugin you add when a project needs it:
 

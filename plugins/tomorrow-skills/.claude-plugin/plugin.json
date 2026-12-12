@@ -14,7 +14,7 @@
     "version": 1,
     "method": {
       "frame": "frame",
-      "deliver": "tdd",
+      "deliver": "execute",
       "verify": "verify",
       "review": "review"
     },
