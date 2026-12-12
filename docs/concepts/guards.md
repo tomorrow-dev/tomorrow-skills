@@ -13,7 +13,9 @@ cover.
 | Default branch | A push to the default branch | `pre-push` git hook, and the harness guard before the command runs |
 | Hooks stay on | `--no-verify` on `git commit`, `push`, `merge` or `rebase`, and `-n` on `git commit` | The harness guard |
 
-No flag or setting lifts them. Everything else, framing, specs, tests, review, is judgment the skills explain and
+No flag lifts them. One setting does, for a project that chose it: a line `direct-push=allowed` in
+`.tomorrow-skills/policy` (one `key=value` per line, `#` for comments) lets a push to the default branch through,
+in the `pre-push` hook and in the harness guard alike. `--no-verify` stays refused. Everything else, framing, specs, tests, review, is judgment the skills explain and
 leave to the model: nothing else blocks.
 
 The commit types are `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `perf`, `style` and
