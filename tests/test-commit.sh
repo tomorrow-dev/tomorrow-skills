@@ -33,6 +33,13 @@ fi
 mkdir .tomorrow-skills && printf '#!/bin/sh\ntest -f b\n' >.tomorrow-skills/check && chmod +x .tomorrow-skills/check
 git add -A && git commit -q -m "chore: add check"
 expect "the project check is the default" 0 "$B" "$head"
+# shellcheck disable=SC2016 # expanded by the rebase's shell, not here
+expect "the command sees no GIT_DIR from the rebase" 0 "$B" "$base" 'git -C "$(mktemp -d)" init -q'
+expect "so it cannot turn the repository bare" 1 test "$(git config core.bare)" = true
+git checkout -q -b side "$base" && echo s >s && git add -A && git commit -q -m "feat: side"
+side=$(git rev-parse HEAD)
+git checkout -q -
+expect "a base that is not an ancestor of HEAD is a usage error" 64 "$B" "$side" true
 cd / && expect "outside git is a usage error" 64 "$B" HEAD
 
 done_testing

@@ -36,8 +36,8 @@ commit makes them read the whole diff and guess.
    left out.
 3. Stage one commit at a time (`git add -p`, `git diff --staged`), structure first, and commit it with a
    subject and a body. Done when the hooks accepted it.
-4. Before pushing several commits, prove each one builds: `scripts/bisect-check.sh <base>` runs the
-   project's check command on every commit of `<base>..HEAD` in a throwaway worktree. Done when it exits 0.
+4. Before pushing several commits, prove each one builds: `scripts/bisect-check.sh <base>` runs
+   `.tomorrow-skills/check`, or the command you pass after `<base>`, on every commit of `<base>..HEAD` in a throwaway worktree. Done when it exits 0.
 
 `execute` calls this step after each task, `finish` delivers the branch afterwards; neither replaces it.
 
