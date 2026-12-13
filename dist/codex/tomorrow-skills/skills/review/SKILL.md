@@ -17,7 +17,8 @@ standards. A review in the same context as the code is a re-read, and should not
    links. No spec: the spec axis checks the ticket's expected behaviour, or says there was none.
 3. **Find the standards**: `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, a coding standards file, the
    accepted ADRs whose `paths` the diff touches.
-4. **Hand it to the reviewer** in a fresh context: the `reviewer` subagent where the harness has subagents,
+4. **Hand it to the reviewer** in a fresh context: the harness's own cold review when it declares one,
+   else the `reviewer` subagent where the harness has subagents,
    otherwise `tomorrow-skills review <base>`, which runs the same reviewer in a new headless session. Give it
    the base, the spec and the standards you found, not your opinion of the change.
 5. **Read the evidence, then brief.** Check each blocking finding against the code before passing it on:
@@ -28,6 +29,12 @@ standards. A review in the same context as the code is a re-read, and should not
 ## What blocks
 
 A defect (wrong behaviour, a broken criterion, a security hole, data loss, a test that cannot fail), a
-spec or ADR the change contradicts, or a missing test for behaviour it adds. Style the tools do not
+spec or ADR the change contradicts, or a missing test for behaviour it adds. On a screen, a raw native control, a missing state, or no
+screenshots at 1440 and 360 px in light and dark (the `design` skill). Style the tools do not
 enforce and design smells are worth saying, not worth blocking on, unless the project's standards say
 otherwise.
+
+## Receiving a review
+
+Check each finding against the code before acting: fix what is real, and answer what is wrong with the
+evidence, not with agreement. Then verify again.

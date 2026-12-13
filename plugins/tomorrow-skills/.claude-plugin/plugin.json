@@ -1,6 +1,6 @@
 {
   "name": "tomorrow-skills",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "description": "The rigor of a seasoned engineering team: framing, tickets, specs and ADRs, TDD, commits, verification and review.",
   "author": {
     "name": "tomorrow-dev"
@@ -14,7 +14,7 @@
     "version": 1,
     "method": {
       "frame": "frame",
-      "deliver": "tdd",
+      "deliver": "execute",
       "verify": "verify",
       "review": "review"
     },

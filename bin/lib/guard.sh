@@ -2,6 +2,10 @@
 # The non-negotiable guards (ADR 0035 point 12): no secret committed, no direct push to the default
 # branch, the commit format. Git hooks hold them in every harness and for a human; `guard bash` lets a
 # harness with hooks refuse the command before it runs. Nothing else blocks.
+#
+# `.tomorrow-skills/policy`, one `key=value` per line (`#` comments), relaxes what a project chooses to:
+#   direct-push=allowed   lets a push to the default branch through (the hook and `guard bash`).
+# `--no-verify` stays refused whatever the policy says.
 
 COMMIT_TYPES='feat|fix|docs|refactor|test|chore|ci|build|perf|style|revert'
 
@@ -17,6 +21,18 @@ default_branch() {
     return
   }
   echo main
+}
+
+# policy_get <key>: the value of <key> in the project's .tomorrow-skills/policy, empty when unset.
+policy_get() {
+  local root
+  root=$(git rev-parse --show-toplevel 2>/dev/null) || return 0
+  [ -f "$root/.tomorrow-skills/policy" ] || return 0
+  sed -nE "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*([^[:space:]#]*).*/\\1/p" "$root/.tomorrow-skills/policy" | tail -n 1
+}
+
+direct_push_allowed() {
+  [ "$(policy_get direct-push)" = allowed ]
 }
 
 # commit_subject_ok <subject>
@@ -41,6 +57,7 @@ EOF
 hook_pre_push() {
   local remote=${1:-origin} default _lref lsha rref _rsha
   default=$(default_branch "$remote")
+  direct_push_allowed && { cat >/dev/null; return 0; }
   while read -r _lref lsha rref _rsha; do
     [ "$rref" = "refs/heads/$default" ] || continue
     [[ $lsha =~ ^0+$ ]] && continue
@@ -134,6 +151,7 @@ guard_command() {
         ;;
     esac
     [ "${words[$((i + 1))]:-}" = push ] || continue
+    direct_push_allowed && continue
     local refs=()
     for arg in "${words[@]:$((i + 2))}"; do
       case "$arg" in -*) ;; *) refs+=("$arg") ;; esac

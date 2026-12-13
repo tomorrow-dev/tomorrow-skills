@@ -15,10 +15,10 @@ chmod +x fake/npx
 export PATH=$PWD/fake:$PATH NPX_LOG=$PWD/npx.log
 
 expect "shots" 0 "$SM" shots http://localhost:3000
-contains "names each file" "shot  shots/390-dark.png"
+contains "names each file" "shot  shots/360-dark.png"
 expect "six images" 0 test "$(find shots -name '*.png' | wc -l)" -eq 6
 OUT=$(cat npx.log)
-contains "a phone viewport" "--viewport-size 390,844"
+contains "a phone viewport" "--viewport-size 360,800"
 contains "the dark theme" "--color-scheme dark"
 expect "--out and --full-page" 0 "$SM" shots http://localhost:3000 --out review --full-page
 expect "into the directory" 0 test -f review/1440-light.png

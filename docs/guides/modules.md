@@ -97,7 +97,7 @@ the way users meet it.
 
 - **`/tomorrow-ui:ui`** writes or updates one end-to-end test per journey the change touches, takes screenshots,
   runs a keyboard and accessibility pass, then asks the `browser` agent for a fresh look.
-- **`tomorrow-skills shots <url> [--out <dir>] [--full-page]`** captures the page at 390, 768 and 1440 pixels wide,
+- **`tomorrow-skills shots <url> [--out <dir>] [--full-page]`** captures the page at 360, 768 and 1440 pixels wide,
   light and dark, into `shots/` by default. It uses the Playwright CLI through `npx`, so it needs Node.js; run
   `npx playwright install chromium` once if the browser is missing.
 - **The `browser` agent** runs the journeys in a real browser, with the harness's browser tools when it has them

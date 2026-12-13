@@ -67,6 +67,20 @@ context where the harness has one. Otherwise it runs the same agent in a new hea
 (`tomorrow-skills review` does that). It never reviews its own diff in the same context and calls it
 independent.
 
+## The harness first, then the portable path
+
+A process skill (`frame`, `plan`, `execute`, `review`, `finish`, `verify`) opens with one short "Under a
+harness that ..." paragraph: when the harness declares the capability (a planner, a cold review, workflows,
+tickets and a backlog, workspaces, a declared verification), the skill hands the step to it; otherwise the
+steps below run. Under a ticket harness, a question goes to the ticket and never blocks the session, and the
+ticket's sheet and the project's rules win over the skill. A rule the harness already enforces (the commit
+format, its own trailers) is not restated beyond a pointer.
+
+## Proportionate gates
+
+A human gate only for what is costly to undo: size L, a product, production, data or security decision, a
+protected zone. Everything else goes on a recommendation, with the assumptions stated in a line.
+
 ## Before merging a skill
 
 - It reads well to someone who has never seen v1.

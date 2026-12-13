@@ -47,6 +47,15 @@ expect "the Claude payload is read from stdin" 2 bash -c "echo '{\"tool_input\":
 contains "with the reason" "no direct push to main"
 expect "an empty payload passes" 0 bash -c "echo '{}' | '$SM' guard bash"
 
+# .tomorrow-skills/policy: a project can allow the direct push, never --no-verify
+mkdir -p .tomorrow-skills && printf '# team choice\ndirect-push = allowed\n' >.tomorrow-skills/policy
+expect "policy: a push to main passes" 0 "$SM" guard bash --command "git push origin main"
+expect "policy: the pre-push hook lets it through" 0 bash -c "echo 'refs/heads/x abc refs/heads/main $z' | '$SM' hook pre-push origin"
+expect "policy: --no-verify is still refused" 2 "$SM" guard bash --command "git push --no-verify origin main"
+echo "direct-push=refused" >.tomorrow-skills/policy
+expect "policy: another value keeps the guard" 2 "$SM" guard bash --command "git push origin main"
+rm -r .tomorrow-skills
+
 # setup, then real git
 expect "setup writes the hooks" 0 "$SM" setup
 expect "a bad subject is refused by git" 1 git commit -q --allow-empty -m "stuff"

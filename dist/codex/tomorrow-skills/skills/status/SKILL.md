@@ -16,7 +16,7 @@ the repository.
    with `gh pr list --state merged` when the forge is GitHub). The tracker says what was planned; the
    history says what shipped. When they disagree, say so.
 3. What is open: pull requests waiting for review or a decision, failing checks on the default branch
-   (`tomorrow-skills check` when in doubt), tickets marked doing with no commit for days.
+   (the project's verification when in doubt), tickets marked doing with no commit for days.
 
 Done when every item you report is backed by a ticket, a commit or a pull request you looked at.
 
