@@ -51,8 +51,10 @@ standards. A security review reads the change the way an attacker would.
 a direct push to the default branch, and an agent's `--no-verify`. Your team's standards, applied by every agent, in
 every session.
 
-**Light by default.** Only two short skills load on their own, `commit` and `verify`. Everything else waits for
-you to call it, so a one-line fix stays a one-line fix.
+**Loads what the task needs.** Domain hubs (`work`, `testing`, `debug`, `code-quality`, `architecture`, `security`,
+`frontend-ui`, `a11y-ux`, `backend-data`, `commit`, `verify`) load on their own when the task calls for them: a short
+core, with references read only on demand. A hub ships auto only if its trigger evals prove it loads on the right
+requests and stays out of the near-misses; heavy workflows (`frame`, `plan`, `finish`) wait for you to call them.
 
 ## Install
 
@@ -80,7 +82,7 @@ framed change takes a few minutes: [Getting started](docs/getting-started.md).
 | `tomorrow-data` | The `backend-data` hub (auto): zero-downtime Postgres migrations linted by squawk, Row Level Security checked in the database, webhooks and payments, idempotency keys, the outbox, jobs and caches |
 | `tomorrow-devops` | A CI that runs the checks, CODEOWNERS, release-please, a ruleset requiring a pull request |
 | `tomorrow-legacy` | Taking over a codebase: hotspots, characterization tests, debt as tickets, metrics that only improve |
-| `tomorrow-ui` | The `frontend-ui` hub (auto): a visual direction and tokens before code, generated-design tells caught by `slop-lint`, every state designed, screenshots at three widths in light and dark scored and judged in a fresh context; a browser agent |
+| `tomorrow-ui` | The `frontend-ui` hub (auto): a visual direction and tokens before code, generated-design tells caught by `slop-lint`, every state designed, screenshots at three widths in light and dark scored and judged in a fresh context; the `a11y-ux` hub (auto): WCAG 2.2 AA, keyboard patterns, forms and UX writing, a pinned axe and pa11y audit; a browser agent |
 | `tomorrow-org` | One product across several repositories: shared tickets and checks, contracts, release order |
 
 Every skill, agent and command is in the [generated catalog](docs/reference/skills.md), built from the sources so it

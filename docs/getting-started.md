@@ -109,7 +109,7 @@ small Conventional Commits whose body says why. The git hooks check every commit
 ## 6. Review it in a fresh context
 
 ```text
-/tomorrow-skills:review
+/tomorrow-skills:code-quality review this branch
 ```
 
 The `reviewer` agent reads the diff against the spec and your standards (`CLAUDE.md`, `AGENTS.md`,
