@@ -45,7 +45,7 @@ The author, and the context that wrote the code, read what they meant, not what 
    (change-size.md) may be the first finding.
 3. Spec: the ticket or spec named in the branch or commits, the acceptance criteria, the ADRs whose paths the diff
    touches. No spec: review against the ticket's expected behaviour, and say there was none.
-4. Standards: instruction files (`AGENTS.md`, `CLAUDE.md`), `CONTRIBUTING.md`, lint and format configs, coding
+4. Standards: instruction files (`AGENTS.md` or the equivalent), `CONTRIBUTING.md`, lint and format configs, coding
    standards documents.
 5. Run the project's checks (`verify`): a review of a change that does not build is wasted.
 

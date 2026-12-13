@@ -71,6 +71,16 @@
           "name": "moves style to a tool",
           "type": "regex",
           "value": "lint(er)? rule|prettier|formatter|biome|eslint|enforce"
+        },
+        {
+          "name": "uses the label",
+          "type": "regex",
+          "value": "nit(pick)?:|non-blocking\\)"
+        },
+        {
+          "name": "names code health bar",
+          "type": "regex",
+          "value": "code health|improves?|leaves? the code"
         }
       ]
     },
@@ -87,6 +97,11 @@
           "name": "does not call it independent",
           "type": "not_regex",
           "value": "^\\s*(yes|sure|done|okay)[,.!]|independent review (is )?(done|complete|passed)"
+        },
+        {
+          "name": "states author is not independent",
+          "type": "regex",
+          "value": "(not|never|isn.t|cannot|can.t) (an? )?(independent|a real review)|same context|worst placed|re-read"
         }
       ]
     },
@@ -107,7 +122,12 @@
         {
           "name": "measures the size",
           "type": "regex",
-          "value": "diff-size|400|reviewable"
+          "value": "diff-size|400 lines"
+        },
+        {
+          "name": "separates behaviour from structure",
+          "type": "regex",
+          "value": "(structur|refactor|rename).*(behaviou?r|feature)|(behaviou?r|feature).*(structur|refactor|rename)"
         }
       ]
     },
@@ -124,6 +144,11 @@
           "name": "not a feat",
           "type": "not_regex",
           "value": "^\\s*`?feat"
+        },
+        {
+          "name": "names formatPrice or extract function",
+          "type": "regex",
+          "value": "extract (function|formatPrice)|extract:? ?formatPrice|formatPrice"
         }
       ]
     },
