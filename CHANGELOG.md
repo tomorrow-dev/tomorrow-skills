@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.0.0](https://github.com/tomorrow-dev/tomorrow-skills/compare/tomorrow-skills--v1.4.0...tomorrow-skills--v2.0.0) (2026-12-13)
+
+
+### ⚠ BREAKING CHANGES
+
+* **skills:** triage, grill, spec, ready and to-tickets are removed; call frame or plan instead.
+* the plugins, the marketplace, the CLI and the project folder are renamed, with no alias. Uninstall the senior-mode marketplace and plugins, install tomorrow-skills@tomorrow-skills and its modules, and rename .senior-mode/ to .tomorrow-skills/ in each repository.
+
+### Features
+
+* **build:** generate the skill, agent and CLI reference ([cb1f538](https://github.com/tomorrow-dev/tomorrow-skills/commit/cb1f5384978e62efe7e51baff82e650c28794c1c))
+* **design:** a scored screenshot loop, a fresh-eyes judge and component patterns ([2cb06fa](https://github.com/tomorrow-dev/tomorrow-skills/commit/2cb06fa17a2e25efda60ef8273d6ffeabfcc56e6))
+* **design:** interfaces get a chosen direction, real components and proof in screenshots ([5047f55](https://github.com/tomorrow-dev/tomorrow-skills/commit/5047f557c2453e36dcfb876ad60a9939144d8325))
+* **guard:** a project can allow the direct push in .tomorrow-skills/policy ([f05b66b](https://github.com/tomorrow-dev/tomorrow-skills/commit/f05b66b44ab8694d8313f93b4af1b9bcddde3ebb))
+* **migrate:** move a repository set up under senior-mode ([dd5225e](https://github.com/tomorrow-dev/tomorrow-skills/commit/dd5225e1deac41b8eb5d226fa248e236f0f63d31))
+* rename senior-mode to Tomorrow Skills ([eed37e6](https://github.com/tomorrow-dev/tomorrow-skills/commit/eed37e66e77c77902d24c6d65179ae06b64f31fc))
+* **skills:** one skill per step of the cycle, the harness first ([05c7b25](https://github.com/tomorrow-dev/tomorrow-skills/commit/05c7b256a3501a632717732515bda4635d27e7a1))
+
 ## [1.4.0](https://github.com/Sycatle/senior-mode/compare/senior-mode--v1.3.0...senior-mode--v1.4.0) (2026-12-02)
 
 
