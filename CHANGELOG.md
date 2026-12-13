@@ -1,5 +1,30 @@
 # Changelog
 
+## [3.0.0](https://github.com/tomorrow-dev/tomorrow-skills/compare/tomorrow-skills--v2.0.0...tomorrow-skills--v3.0.0) (2026-12-13)
+
+
+### Features
+
+* **cli:** batched trigger evals, one run by default, explicit hubs skip triggers ([90aeaf7](https://github.com/tomorrow-dev/tomorrow-skills/commit/90aeaf7c26078e100d2e08ee0adc4699e2011806))
+* **cli:** not_regex eval assertions; commit and verify leave the legacy list ([9a5d512](https://github.com/tomorrow-dev/tomorrow-skills/commit/9a5d51286cc62ca2a280cdf926a176f0d513cabd))
+* **cli:** validate and eval skills, shared stacks and harness overlays ([2d6ce91](https://github.com/tomorrow-dev/tomorrow-skills/commit/2d6ce915d7851b10c3267a198923f1c023bf655b))
+* **skills:** backend-data, frontend-ui, a11y-ux and architecture hubs (wave 3) ([671dd4e](https://github.com/tomorrow-dev/tomorrow-skills/commit/671dd4e98f70d346cc582e3be072e4dbe5fa6672))
+* **skills:** skill-authoring hub ([2df565b](https://github.com/tomorrow-dev/tomorrow-skills/commit/2df565b4f9c2a7118a3b0d82080b2f64673367ee))
+* **skills:** testing, debug, code-quality and security hubs (wave 2) ([c8c13fb](https://github.com/tomorrow-dev/tomorrow-skills/commit/c8c13fb68c2a8f2952149f6a4376b248fc1407f3))
+* **skills:** verify and commit hubs with checklists, references, scripts and evals ([f8f3759](https://github.com/tomorrow-dev/tomorrow-skills/commit/f8f37593bd8f46b15cc38c47c8d02751d9c757d3))
+* **skills:** work hub, how to work on any code task ([35051ac](https://github.com/tomorrow-dev/tomorrow-skills/commit/35051acc1b8b4c5e1f02e2f9cd516f1f2910c440))
+* **work:** retro and status become references of work (ADR 0038) ([429c6cc](https://github.com/tomorrow-dev/tomorrow-skills/commit/429c6cce941a9bf6e3e59809ff5a2aefa198d210))
+
+
+### Bug Fixes
+
+* **commit:** bisect-check refuses a non-ancestor base and hides the rebase's GIT_DIR ([b150ca1](https://github.com/tomorrow-dev/tomorrow-skills/commit/b150ca131d171fcf9d62ba1b045da3ac1a04519a))
+
+
+### Documentation
+
+* the README and getting started describe the domain hubs ([ef8c08b](https://github.com/tomorrow-dev/tomorrow-skills/commit/ef8c08b212566a3c506c74854f749bcc2774ee34))
+
 ## [2.0.0](https://github.com/tomorrow-dev/tomorrow-skills/compare/tomorrow-skills--v1.4.0...tomorrow-skills--v2.0.0) (2026-12-13)
 
 

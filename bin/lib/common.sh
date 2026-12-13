@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # Shared helpers. Definitions only: the entry point runs the commands.
 
-VERSION=2.0.0 # x-release-please-version
+VERSION=3.0.0 # x-release-please-version
 
 die() {
   echo "tomorrow-skills: $*" >&2
