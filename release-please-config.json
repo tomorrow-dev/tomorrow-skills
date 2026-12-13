@@ -70,6 +70,16 @@
           "type": "json",
           "path": "dist/codex/tomorrow-org/.codex-plugin/plugin.json",
           "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "plugins/tomorrow-data/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "dist/codex/tomorrow-data/.codex-plugin/plugin.json",
+          "jsonpath": "$.version"
         }
       ]
     }
