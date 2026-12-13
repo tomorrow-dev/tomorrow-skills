@@ -1,9 +1,3 @@
----
-name: retro
-description: Look back at how the work went over a period - the facts first, then at most three process changes for the user to approve. Use on "rétro", "bilan de la semaine", "what went wrong", "how do we stop repeating this".
-disable-model-invocation: true
----
-
 # Retro
 
 A team that does not look back repeats its mistakes at the same cost every time. The retro turns what

@@ -10,6 +10,7 @@ case "${1:-}" in -h | --help) usage; exit 0 ;; save | check) ;; *) usage >&2; ex
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "not a git repository" >&2; exit 64; }
 top=$(git rev-parse --show-toplevel)
 record=${2:-$(git rev-parse --absolute-git-dir)/work-dirty-baseline}
+case "$record" in /*) ;; *) record=$PWD/$record ;; esac
 cd "$top" || exit 64
 
 hash_of() { if [ -e "$1" ]; then git hash-object -- "$1"; else echo deleted; fi; }

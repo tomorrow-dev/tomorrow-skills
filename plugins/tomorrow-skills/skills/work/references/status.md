@@ -1,9 +1,3 @@
----
-name: status
-description: Say where the project stands in plain words - done, in progress, blocked, waiting for someone, next. Use on "état", "où on en est", "point d'avancement", "status", "what's the state", or for a digest to someone non-technical.
-disable-model-invocation: true
----
-
 # Status
 
 A status is for someone deciding what to do next, not a dump of the tracker. Lead with what needs them,
