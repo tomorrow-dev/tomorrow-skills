@@ -1,6 +1,6 @@
 {
   "name": "tomorrow-security",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Security for Tomorrow Skills: the security hub (a diff review that keeps only proved findings, secret and static-analysis scans, the dependency audit, authentication and authorization, supply chain, STRIDE threat models, the OWASP LLM Top 10) and the fresh-context security agent.",
   "author": {
     "name": "tomorrow-dev"
