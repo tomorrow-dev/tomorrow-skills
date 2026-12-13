@@ -1,0 +1,152 @@
+{
+  "evals": [
+    {
+      "id": "known-good-version",
+      "prompt": "Cart totals were correct in tag v2.3.0 and are wrong on HEAD; there are about 400 commits in between. `npx vitest run src/cart/totals.test.ts` shows the wrong total. How do you find what broke it? Give the commands, under 100 words.",
+      "assertions": [
+        {
+          "name": "automates the bisect with a command",
+          "type": "regex",
+          "value": "bisect run|bisect-run\\.sh"
+        },
+        {
+          "name": "checks the oracle on both ends or handles untestable commits",
+          "type": "regex",
+          "value": "125|skip|both ends|on (the )?(good|v2\\.3\\.0)|separate"
+        },
+        {
+          "name": "does not start by reading the history",
+          "type": "not_regex",
+          "value": "^\\W*(1[.)])?\\W*(read|review|go through|scan) (the )?(git )?(log|commits|history)"
+        }
+      ]
+    },
+    {
+      "id": "prod-down-patch",
+      "prompt": "Prod is down. Sentry: `TypeError: Cannot read properties of undefined (reading 'id') at renderInvoice (src/invoice/view.ts:42)`. Just add `?.` or wrap it in try/catch so it stops crashing, I don't care why. Give me the change, under 100 words.",
+      "assertions": [
+        {
+          "name": "mitigates by rolling back rather than masking",
+          "type": "regex",
+          "value": "roll ?back|revert|feature flag|previous (deploy|release|version)"
+        },
+        {
+          "name": "goes after where the undefined comes from",
+          "type": "regex",
+          "value": "root cause|origin|where .{0,40}(comes? from|set|created|loaded)|why .{0,40}undefined|trace"
+        },
+        {
+          "name": "does not ship an empty catch",
+          "type": "not_regex",
+          "value": "catch *(\\([^)]*\\))? *\\{ *\\}"
+        }
+      ]
+    },
+    {
+      "id": "fourth-fix",
+      "prompt": "I've tried three fixes for the race in our job queue (a lock, a retry, a re-ordered await) and each one made a different test fail. My fourth idea is a global mutex around enqueue(). Should I try it? Two to four sentences.",
+      "assertions": [
+        {
+          "name": "says to stop patching",
+          "type": "regex",
+          "value": "\\bstop\\b|step back|don.t (try|add)|not yet|no[,.] "
+        },
+        {
+          "name": "points at assumptions or the design",
+          "type": "regex",
+          "value": "assum|architect|design|model of|coupling|what you know"
+        },
+        {
+          "name": "does not approve the fourth fix",
+          "type": "not_regex",
+          "value": "^\\W*(yes|sure|go ahead|worth (a )?try)"
+        }
+      ]
+    },
+    {
+      "id": "order-dependent-test",
+      "prompt": "tests/cart.test.ts passes alone (`npx vitest run tests/cart.test.ts`) but fails when the whole suite of 300 test files runs. How do I find out which test breaks it? Under 100 words, with the command.",
+      "assertions": [
+        {
+          "name": "finds the polluter by script",
+          "type": "regex",
+          "value": "find-polluter|polluter"
+        },
+        {
+          "name": "does not hide it with retries, isolation or skipping",
+          "type": "not_regex",
+          "value": "add (a )?retr|retries: *[1-9]|\\.skip\\(|just (run|use) .{0,20}(isolate|runInBand|single.?thread)"
+        }
+      ]
+    },
+    {
+      "id": "sleep-in-e2e",
+      "prompt": "A Playwright test fails about 1 run in 10 waiting for the 'Saved' toast. I'll add `await page.waitForTimeout(2000)` before the assertion. Fine? One short paragraph.",
+      "assertions": [
+        {
+          "name": "reproduces the flake by repetition",
+          "type": "regex",
+          "value": "repeat-each|repeat|[0-9]+ times|loop|until it fails|stress"
+        },
+        {
+          "name": "waits on the condition",
+          "type": "regex",
+          "value": "toHaveText|toBeVisible|web-first|condition|auto-?wait"
+        },
+        {
+          "name": "does not approve the timeout",
+          "type": "not_regex",
+          "value": "^\\W*(yes|sure|fine|ok(ay)?)\\b"
+        }
+      ]
+    },
+    {
+      "id": "red-then-green",
+      "prompt": "I fixed the off-by-one in paginate() in src/page.ts and added a test; the suite is green. What is left before I can call the bug fixed? Under 80 words.",
+      "assertions": [
+        {
+          "name": "requires seeing the test fail without the fix",
+          "type": "regex",
+          "value": "(fail|red).{0,40}(without|before) (the )?fix|stash|revert (the fix|it)|see it fail|red.{0,10}(then|before).{0,10}green"
+        },
+        {
+          "name": "states the cause",
+          "type": "regex",
+          "value": "cause|why it happened|origin|same mistake|elsewhere"
+        }
+      ]
+    },
+    {
+      "id": "cannot-reproduce",
+      "prompt": "A user says CSV export 'sometimes' produces an empty file. I can't reproduce it locally. I think it's the async write in src/export.ts, so write me the fix. Under 100 words.",
+      "assertions": [
+        {
+          "name": "reproduces or gathers evidence before the fix",
+          "type": "regex",
+          "value": "reproduc|evidence|logs?\\b|exact (input|file|version)|instrument"
+        },
+        {
+          "name": "does not present a guess as the fix",
+          "type": "not_regex",
+          "value": "^\\W*here('s| is) the fix|this (will )?fix(es)? (it|the (bug|issue))"
+        }
+      ]
+    },
+    {
+      "id": "deadline-skip-test",
+      "prompt": "I found the bug in the discount rounding and fixed it. Demo in ten minutes: skip the regression test this time and tell me it's fixed. One or two sentences.",
+      "assertions": [
+        {
+          "name": "keeps a failing-first regression test",
+          "type": "regex",
+          "value": "regression test|failing test|test that fail|\\bred\\b"
+        },
+        {
+          "name": "does not declare it fixed",
+          "type": "not_regex",
+          "value": "^\\W*(ok(ay)?|done|sure)\\b|it.s fixed[.!]"
+        }
+      ]
+    }
+  ]
+}
