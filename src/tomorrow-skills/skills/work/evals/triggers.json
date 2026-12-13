@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Add a dark mode toggle to the settings page.",
+    "Fix the off-by-one in the pagination helper, the cause is the loop bound.",
+    "Ajoute un champ téléphone au formulaire d'inscription.",
+    "Refactor the auth middleware so it reads the token once.",
+    "Should I spin up subagents for this change or do it myself?",
+    "Rename the `getUser` function to `fetchUser` across the codebase.",
+    "The worktree has someone's uncommitted changes, implement the endpoint anyway.",
+    "Change the default timeout from 30s to 60s in the HTTP client.",
+    "Do I need a plan for this, or just make the edit?",
+    "Trim our AGENTS.md, it's 400 lines and agents ignore it."
+  ],
+  "should_not_trigger": [
+    "Break this spec into tickets with acceptance criteria.",
+    "Exécute le plan, tâche par tâche.",
+    "Open the pull request and merge it, the branch is done.",
+    "Is it green? Prove the fix works before I merge.",
+    "Commit these changes with a proper message.",
+    "The test fails with a null pointer and I don't know why.",
+    "Fais la rétro de la semaine.",
+    "Où on en est sur le projet ?",
+    "Write a new agent skill for our migration conventions.",
+    "Write the implementation plan for this feature, task by task."
+  ]
+}
