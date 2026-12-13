@@ -76,7 +76,7 @@ framed change takes a few minutes: [Getting started](docs/getting-started.md).
 
 | Module | For |
 | --- | --- |
-| `tomorrow-security` | A security review from an attacker's point of view, the dependency audit, zones that need a person |
+| `tomorrow-security` | The `security` hub (auto): a diff review that keeps only proved findings, secret and static-analysis scans, the dependency audit, threat models, zones that need a person; the fresh-context security agent |
 | `tomorrow-devops` | A CI that runs the checks, CODEOWNERS, release-please, a ruleset requiring a pull request |
 | `tomorrow-legacy` | Taking over a codebase: hotspots, characterization tests, debt as tickets, metrics that only improve |
 | `tomorrow-ui` | Journeys as end-to-end tests, screenshots at three widths in light and dark, accessibility, a browser agent |

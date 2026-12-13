@@ -155,17 +155,17 @@ Plugin `tomorrow-org`, explicit. Source: [`src/tomorrow-org/skills/org/SKILL.md`
 
 ## tomorrow-security
 
-Security for Tomorrow Skills: a security review in a fresh context, the dependency audit and protected zones that need a human.
+Security for Tomorrow Skills: the security hub (a diff review that keeps only proved findings, secret and static-analysis scans, the dependency audit, authentication and authorization, supply chain, STRIDE threat models, the OWASP LLM Top 10) and the fresh-context security agent.
 
 | Skill | Invocation | What it does |
 | --- | --- | --- |
-| [`security`](#security) | explicit | Check a change for security problems - a fresh-context security review, the dependency audit, secrets, and protected zones that need a human. |
+| [`security`](#security) | auto | Find the security problems a change introduces and say what blocks the merge - a diff review that keeps only exploitable findings (confidence 0.8 or more, a source-to-sink path, a CWE or ASVS id), secrets, dependencies and supply chain, authentication and authorization, a STRIDE threat model for a new subsystem, and LLM risks (prompt injection, excessive agency). |
 
 ### security
 
-A security bug is the one kind of defect where being mostly right is not good enough: an attacker only needs the one path you missed. So this check does not rely on the author's sense that the code is safe. It looks from outside, with a reviewer who never saw the reasoning.
+An attacker needs one path you missed; a reviewer drowning in maybes misses the real one. So this check looks from outside, with eyes that did not write the code, and reports few findings, each one proved.
 
-Plugin `tomorrow-security`, explicit. Source: [`src/tomorrow-security/skills/security/SKILL.md`](../../src/tomorrow-security/skills/security/SKILL.md).
+Plugin `tomorrow-security`, auto. Source: [`src/tomorrow-security/skills/security/SKILL.md`](../../src/tomorrow-security/skills/security/SKILL.md).
 
 ## tomorrow-ui
 

@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Find the root cause of a bug before changing code, then fix it at its origin with a regression test seen red then green. Use on an error message or stack trace, a crash, a wrong result, a failing test, a test that fails only with the others or only sometimes, a regression ("it used to work", "broke after the upgrade"), a fix that did not hold, and on "ça marche pas", "pourquoi ça plante", "this test fails". Not for writing tests for new behaviour (testing), slowness or memory growth (perf), reviewing a diff (review), production alerting or a postmortem (observe), or setting up CI.
+description: Find the root cause of a bug before changing code, then fix it at its origin with a regression test seen red then green. Use on an error message or stack trace, a crash, a wrong result, a failing test, a test that fails only with the others or only sometimes, a regression ("it used to work", "broke after the upgrade"), a fix that did not hold, and on "ça marche pas", "pourquoi ça plante", "this test fails". Not for writing tests for new behaviour (testing), slowness or memory growth (perf), reviewing a diff (code-quality), production alerting or a postmortem (observe), or setting up CI.
 invocation: auto
 ---
 
