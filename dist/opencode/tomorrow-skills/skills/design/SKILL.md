@@ -35,15 +35,26 @@ counter-example to keep in mind, and the detail of every rule below, are in
 5. **Lay it out.** A grid, a clear first read, spacing from a token scale, text kept under about 75
    characters, from 360 px to desktop, light and dark. Done when the screen reads in the order that
    matters at both ends.
-6. **Prove it.** Screenshots at 1440 and 360 px, light and dark, attached to the ticket
-   (`tomorrow-skills shots <url>` takes them). Look at each one and run the ten-point critique of
-   `interfaces.md`; fix what fails, take them again. Done when the four shots pass all ten points and
-   are on the ticket.
+6. **Loop until it holds.** Render it (preview or dev server), then take a screenshot of the URL at
+   1440 px and at 360 px, each in light and dark, with whatever browser tool the harness offers (the
+   host's own, a browser MCP server, a CLI: one line each in `interfaces.md`). No capture tool at all:
+   the work is not done; say so on the ticket and stop there. Score the four shots on the ten criteria of `interfaces.md`,
+   out of 5 each; fix every criterion under 4 and go round again. Stop when all are at 4 or more, or after
+   three rounds, saying what stays under 4. Done when the last round's scores and shots are on the ticket.
+7. **Fresh eyes judge.** Hand a subagent in a fresh context only the dossier: the four shots, the ticket,
+   the direction sentence and the validated mockup or reference screens, and the scoring grid. It scores
+   without seeing the code or your scores; a criterion it puts under 4 sends you back to step 6. Done
+   when its scores are on the ticket next to yours.
+
+References beside this file: [`patterns.md`](patterns.md), accessible component patterns to adapt to the
+project's tokens (field, select, date, tabs, buttons, card, list row, empty, loading, error);
+[`examples.md`](examples.md), before and after, the counter-example first. The project's own direction
+and validated mockup outrank both.
 
 **With the other skills.** In `frame` and `plan`, a ticket that touches a screen carries visual criteria next to the
 functional ones: the direction sentence, "no raw native control", the states to show, the four shots.
 Contrast at AA is a floor, not a design criterion. `verify` counts the shots as proof like any other
-check: no shots, not done. `review` looks at the shots against the direction and the critique, in a fresh
+check: no scores and shots, not done. `review` looks at the shots against the direction and the critique, in a fresh
 context, and a raw native control or a missing state blocks like a broken criterion. For journeys and
 accessibility in depth, the `ui` skill.
 

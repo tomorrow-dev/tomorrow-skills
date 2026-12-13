@@ -56,19 +56,43 @@ execute with care, not permission to leave the defaults.
   text on pure black, every element checked (borders, shadows, focus rings, images).
 - Quality floor without saying so: visible keyboard focus, reduced motion respected, contrast AA.
 
-## The ten-point critique
+## The scoring grid
 
-Run it on the four shots (1440 and 360, light and dark) before handing over. Each answer is yes or a fix.
+Score each criterion out of 5 on the four shots (1440 and 360, light and dark): 5 a designer would sign
+it, 4 good with a nit, 3 visibly off, 2 or less broken. Under 4 is a fix. Write the scores as a short
+list with one line of reason per criterion; the fresh-eyes judge uses the same grid.
 
-1. **Hierarchy.** Does one thing read first, and the rest in the order that matters?
-2. **Alignment.** Does everything sit on the grid's lines, edges shared between blocks?
-3. **Spacing.** Is every gap from the scale, and are related things closer than unrelated ones?
-4. **Contrast.** Text at AA, and enough difference between levels to see the structure?
-5. **Consistency.** Same component, same look everywhere: heights, radii, colours, type?
-6. **States.** Empty, loading, error, hover, focus, disabled: designed and reachable?
-7. **Raw native.** No browser-default control visible anywhere, in either theme?
-8. **Density.** Right for the use: no wall of controls, no lone field floating in white space?
-9. **Mobile.** At 360 px: no overflow, targets large enough, the main action reachable?
-10. **Dark.** Designed, every element themed, nothing left light or invisible?
+1. **Hierarchy.** One thing reads first, the rest in the order that matters.
+2. **Alignment.** Everything sits on the grid's lines, edges shared between blocks.
+3. **Spacing.** Every gap from the scale; related things closer than unrelated ones.
+4. **Contrast.** Text at AA, and enough difference between levels to see the structure.
+5. **Consistency.** Same component, same look everywhere: heights, radii, colours, type.
+6. **States.** Empty, loading, error, hover, focus, disabled: designed and reachable.
+7. **Raw native.** No browser-default control visible anywhere, in either theme (any one caps it at 2).
+8. **Density.** Right for the use: no wall of controls, no lone field floating in white space.
+9. **Mobile.** At 360 px: no overflow, targets of 44 px, the main action reachable.
+10. **Dark.** Designed, every element themed, nothing left light or invisible.
 
 Then remove one thing that does not serve the brief.
+
+## Taking the shots
+
+The need is one: a screenshot of a URL at a width and a colour scheme. Any tool that does it will do.
+
+- **The host's own browser tool**, when the harness declares one (tmrw will): use it first.
+- **Playwright MCP**: `browser_resize` to 1440x900 or 360x800, `browser_emulate_media` with
+  `colorScheme: dark|light`, `browser_navigate` to the URL, `browser_take_screenshot` (full page).
+- **Chrome DevTools MCP**: `emulate` (or `resize_page`) to the size and the `prefers-color-scheme`
+  feature, `navigate_page`, `take_screenshot` with full page.
+- **Playwright CLI**: `npx playwright screenshot --viewport-size 1440,900 --color-scheme dark --full-page <url> 1440-dark.png`.
+- **tomorrow-skills**: `tomorrow-skills shots <url> --full-page` takes 360, 768 and 1440 in both themes.
+
+No tool available: do not declare the work done, and say on the ticket that the visual proof is missing
+and why.
+
+## The judge's dossier
+
+One folder or ticket comment with: the four shots named `<width>-<theme>.png`, the ticket's criteria, the
+direction sentence, the validated mockup or two reference screens of the project, and this grid. Nothing
+else: no diff, no self-scores, no explanation of intent beyond the direction. The judge returns ten
+scores with a reason each and the fixes it would make first.
