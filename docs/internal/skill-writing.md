@@ -34,14 +34,29 @@ The git hooks hold the third mechanically; the first two are judgment, so the sk
 - **Frontmatter:** `name`, `description`, `invocation`.
   - `description` is the pointer the model reads every turn. Lead with the action, list each distinct
     case that should trigger it once, and cut what the body already says.
-  - `invocation: explicit` for anything heavy (framing, specs, ADRs, review, debugging, design): the user
-    or a command calls it. `invocation: auto` only for the short guards that protect every change
-    (`commit`, `verify`).
+  - `invocation: auto` is earned by measurement (ADR 0038): the description names concrete signals
+    (file globs, imports, intents) and "Not for …" near-misses, and the trigger eval scores at least 0.8 on
+    positives and at most 0.2 on near-misses. Otherwise the skill ships `invocation: explicit`. Rare or meta
+    workflows (go-to-market, skill authoring, multi-repo) stay explicit.
+  - `stacks: [nextjs, supabase, …]` pulls the matching sections of `src/_stacks/` into the hub at build time.
 - **Steps end on a completion criterion** the model can check: "every acceptance criterion has a test
   that was seen failing", not "understand the code". The more exhaustive the criterion, the more
   thorough the work.
-- **Under about 100 lines.** Push reference material (examples, catalogues, edge cases) into sibling
-  files the body points to, with the condition for reading them.
+- **Under about 100 lines, under 2k tokens.** `SKILL.md` is the core a harness router may inject
+  as-is. It holds the rules, their why, and a symptom-to-reference table. Reference material goes into
+  `references/*.md`, one level deep, each linked with the condition for reading it.
+- **Hub layout:** `SKILL.md`, `references/`, `scripts/` (with `--help`, explicit exit codes and a shell test
+  each; a missing tool is skipped cleanly), `checklist.md` (each done criterion paired with a command or a
+  grep; untested items are marked manual), and `evals/evals.json` plus `evals/triggers.json`.
+- **Complete:** the hub covers its whole domain. `references/coverage.md` maps every practice of its
+  research section, every stack and every common failure to the reference holding it, or says why it was
+  left out. Thin references are the usual gap: a reference holds the full method, worked examples, the
+  rationalisations and red flags, and the edge cases.
+- **Sources:** a reference names the sources it distils and dates the tool and API versions it relies on.
+  Rewrite, never copy.
+- **Provider-agnostic.** No model, provider or vendor tool name in the core: the skill reads the same to
+  any agent of any provider. What only one harness offers (Tomorrow Code's Ticket, Verify and Review tools,
+  for instance) goes into `harness/<harness>.md`, which the build appends to that harness's package only.
 - **Harness-neutral words.** "A subagent in a fresh context", not a tool name; "the tracker", not GitHub
   Projects; `tomorrow-skills <command>` for the CLI. The build adapts the package to each harness.
 
@@ -69,6 +84,8 @@ protected zone. Everything else goes on a recommendation, with the assumptions s
 ## Before merging a skill
 
 - It reads well to someone who has never seen v1.
-- Its description triggers on the cases it handles and on nothing else.
+- Its description triggers on the cases it handles and on nothing else: `tomorrow-skills eval <hub>`
+  shows the trigger scores, and the behaviour evals beat the run without the hub.
+- `validate-skill.sh` is green.
 - Every step has a completion criterion.
 - `bin/tomorrow-skills build` ran, and the generated packages are committed with it.
