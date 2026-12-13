@@ -69,7 +69,7 @@ independent.
 
 ## The harness first, then the portable path
 
-A process skill (`frame`, `plan`, `execute`, `review`, `finish`, `verify`) opens with one short "Under a
+A process skill (`frame`, `plan`, `execute`, `code-quality` in review mode, `finish`, `verify`) opens with one short "Under a
 harness that ..." paragraph: when the harness declares the capability (a planner, a cold review, workflows,
 tickets and a backlog, workspaces, a declared verification), the skill hands the step to it; otherwise the
 steps below run. Under a ticket harness, a question goes to the ticket and never blocks the session, and the
