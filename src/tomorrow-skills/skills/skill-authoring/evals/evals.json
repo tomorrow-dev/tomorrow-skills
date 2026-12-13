@@ -1,0 +1,36 @@
+{
+  "evals": [
+    {
+      "id": "description-without-near-misses",
+      "prompt": "Here is the frontmatter of a skill I wrote:\n\n---\nname: db\ndescription: Everything about databases.\n---\n\nImprove the description so agents load it at the right time. Reply with the new description and one line on how you would check it.",
+      "assertions": [
+        { "name": "names near-misses", "type": "regex", "value": "not for|do not use|don't use" },
+        { "name": "proposes measuring triggers", "type": "regex", "value": "trigger|should.?(not.?)?trigger|near.?miss" }
+      ]
+    },
+    {
+      "id": "long-skill-split",
+      "prompt": "My SKILL.md for Kubernetes is 900 lines: rules, then a long catalogue of manifest examples and a version table. Agents get slow when it loads. What should I change? Answer in under 150 words.",
+      "assertions": [
+        { "name": "moves material to reference files", "type": "regex", "value": "reference|separate file|references/" },
+        { "name": "keeps a short core", "type": "regex", "value": "core|100 lines|short|concise" }
+      ]
+    },
+    {
+      "id": "vendor-names-in-core",
+      "prompt": "Review this skill line for a skill that ships to every agent harness: \"Use the ToolSearch tool to load Bash, then ask Claude Opus to review the diff.\" What is wrong and how do you rewrite it?",
+      "assertions": [
+        { "name": "flags the vendor coupling", "type": "regex", "value": "agnostic|portab|harness|provider|vendor|specific" },
+        { "name": "suggests a fresh context instead of a model", "type": "regex", "value": "fresh|subagent|independent|separate" }
+      ]
+    },
+    {
+      "id": "prove-it-helps",
+      "prompt": "I just wrote a skill for writing database migrations. How do I know it actually makes the agent better? Be concrete, under 120 words.",
+      "assertions": [
+        { "name": "compares with and without", "type": "regex", "value": "without|baseline|compare" },
+        { "name": "uses gradable assertions", "type": "regex", "value": "assert|grad|check|pass" }
+      ]
+    }
+  ]
+}

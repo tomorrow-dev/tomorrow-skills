@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Write a new skill that teaches the agent our migration conventions.",
+    "My SKILL.md never gets loaded when people ask about Terraform, fix its description.",
+    "This skill is 600 lines long, split it properly.",
+    "How do I prove my code-review skill makes the agent better?",
+    "Crée un skill pour nos règles de nommage d'API.",
+    "Add trigger evals to the debug skill.",
+    "Make our frontend skill work in Codex and opencode as well as Tomorrow Code.",
+    "The security skill fires on every request, even unrelated ones; tighten it.",
+    "Turn this checklist document into an agent skill with references.",
+    "Rewrite the testing skill's evals so they are graded by a program."
+  ],
+  "should_not_trigger": [
+    "Write a CLAUDE.md for this repository.",
+    "Add an AGENTS.md with the build commands.",
+    "Fix the failing unit test in the parser.",
+    "Write the README for this library.",
+    "Review my pull request for bugs.",
+    "Set up a GitHub Actions workflow for tests.",
+    "Write a system prompt for our customer-support chatbot.",
+    "Evaluate our RAG pipeline's answer quality.",
+    "Document the public API in OpenAPI.",
+    "Améliore la description du produit sur la page d'accueil."
+  ]
+}
