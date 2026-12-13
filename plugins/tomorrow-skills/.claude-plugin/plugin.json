@@ -16,7 +16,7 @@
       "frame": "frame",
       "deliver": "execute",
       "verify": "verify",
-      "review": "review"
+      "review": "code-quality"
     },
     "proofs": [
       "tomorrow-skills check"

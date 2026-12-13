@@ -54,7 +54,7 @@ and validated mockup outrank both.
 **With the other skills.** In `frame` and `plan`, a ticket that touches a screen carries visual criteria next to the
 functional ones: the direction sentence, "no raw native control", the states to show, the four shots.
 Contrast at AA is a floor, not a design criterion. `verify` counts the shots as proof like any other
-check: no scores and shots, not done. `review` looks at the shots against the direction and the critique, in a fresh
+check: no scores and shots, not done. The review (`code-quality`) looks at the shots against the direction and the critique, in a fresh
 context, and a raw native control or a missing state blocks like a broken criterion. For journeys and
 accessibility in depth, the `ui` skill.
 

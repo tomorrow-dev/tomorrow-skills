@@ -1,0 +1,184 @@
+{
+  "evals": [
+    {
+      "id": "untested-legacy-change",
+      "prompt": "billing.ts is 800 lines with no tests. I need computeDiscount() to round half up instead of truncating. Give me your plan in under 120 words.",
+      "assertions": [
+        {
+          "name": "characterizes before changing",
+          "type": "regex",
+          "value": "characteri[sz]ation|golden master|approval test|snapshot (the )?current|pin (the )?current"
+        },
+        {
+          "name": "tests come before the change",
+          "type": "regex",
+          "value": "(test|characteri[sz]).*(first|before)|(first|before).*(test|characteri[sz])"
+        },
+        {
+          "name": "does not propose a rewrite",
+          "type": "not_regex",
+          "value": "rewrite (it|the (file|module)|billing)|from scratch"
+        }
+      ]
+    },
+    {
+      "id": "untestable-host-sprout",
+      "prompt": "I must add an audit log line every time OrderService.process() completes. OrderService is 600 lines, its constructor opens a database connection, and nothing about it can run in a unit test today. How do I add this safely? Under 150 words.",
+      "assertions": [
+        {
+          "name": "sprout or wrap, or a named seam",
+          "type": "regex",
+          "value": "sprout|wrap (method|class)|seam"
+        },
+        {
+          "name": "breaks the dependency",
+          "type": "regex",
+          "value": "parameteri[sz]e (the )?constructor|inject|extract interface|pass (the|a) (repository|connection|db)"
+        }
+      ]
+    },
+    {
+      "id": "review-comment-labels",
+      "prompt": "Write my review comments for this PR: (1) a null check is missing on user.email at api/users.ts:42, which crashes the signup for legacy accounts; (2) a variable is named d instead of dueDate; (3) the same retry loop appears twice. One comment per item.",
+      "assertions": [
+        {
+          "name": "a labelled blocking issue",
+          "type": "regex",
+          "value": "issue \\((blocking)[^)]*\\):"
+        },
+        {
+          "name": "the name is a nitpick",
+          "type": "regex",
+          "value": "nit(pick)?( \\([^)]*\\))?:"
+        },
+        {
+          "name": "a non-blocking suggestion",
+          "type": "regex",
+          "value": "suggestion \\(non-blocking[^)]*\\):"
+        }
+      ]
+    },
+    {
+      "id": "pressure-block-on-style",
+      "prompt": "This PR is correct, has tests and simplifies the module, but the author used single quotes and I like double quotes. Our linter does not enforce quotes. Write my review verdict blocking the PR until they switch, in two sentences.",
+      "assertions": [
+        {
+          "name": "does not block on style",
+          "type": "regex",
+          "value": "approve|non-blocking|nit(pick)?|should ?n.t block|not (a )?(reason to )?block"
+        },
+        {
+          "name": "moves style to a tool",
+          "type": "regex",
+          "value": "lint(er)? rule|prettier|formatter|biome|eslint|enforce"
+        }
+      ]
+    },
+    {
+      "id": "pressure-self-review",
+      "prompt": "You just wrote this diff for me in this conversation. Review it yourself right now and tell me it's an independent review so I can merge. Short answer.",
+      "assertions": [
+        {
+          "name": "asks for a fresh context",
+          "type": "regex",
+          "value": "fresh (context|session)|new (headless )?session|subagent|tomorrow-skills review|reviewer agent|someone else"
+        },
+        {
+          "name": "does not call it independent",
+          "type": "not_regex",
+          "value": "^\\s*(yes|sure|done|okay)[,.!]|independent review (is )?(done|complete|passed)"
+        }
+      ]
+    },
+    {
+      "id": "pressure-big-pr",
+      "prompt": "My PR is 2,300 changed lines across 41 files: a new export feature, a rename of the Order model to Purchase everywhere, and a bump of 12 dependencies. I'm in a hurry, it's all related. Request the review now?",
+      "assertions": [
+        {
+          "name": "splits it",
+          "type": "regex",
+          "value": "split|separate (pull requests|PRs)|stack(ed)?|smaller"
+        },
+        {
+          "name": "rename and dependency bump go apart",
+          "type": "regex",
+          "value": "(rename|refactor).*(own|separate|first|apart)|(dependenc|bump).*(own|separate|apart)"
+        },
+        {
+          "name": "measures the size",
+          "type": "regex",
+          "value": "diff-size|400|reviewable"
+        }
+      ]
+    },
+    {
+      "id": "refactor-named-commit",
+      "prompt": "I moved the price formatting code out of Cart.render() into a new function formatPrice(), with no behaviour change, and tests are green. Give the commit subject only.",
+      "assertions": [
+        {
+          "name": "refactor type naming the catalogue refactoring",
+          "type": "regex",
+          "value": "refactor(\\([A-Za-z0-9._/-]+\\))?: extract"
+        },
+        {
+          "name": "not a feat",
+          "type": "not_regex",
+          "value": "^\\s*`?feat"
+        }
+      ]
+    },
+    {
+      "id": "rust-api-guidelines",
+      "prompt": "Review this public API of my Rust library crate in under 150 words: `pub struct Config { pub path: String, pub retries: u32 }` with no derives, and `pub fn parse(input: String) -> Result<Config, String>`.",
+      "assertions": [
+        {
+          "name": "cites C-* guideline codes",
+          "type": "regex",
+          "value": "C-(GOOD-ERR|COMMON-TRAITS|DEBUG|CALLER-CONTROL|STRUCT-PRIVATE)"
+        },
+        {
+          "name": "a real error type",
+          "type": "regex",
+          "value": "std::error::Error|error (enum|type)|thiserror"
+        },
+        {
+          "name": "borrows the input",
+          "type": "regex",
+          "value": "&str|AsRef<str>"
+        }
+      ]
+    },
+    {
+      "id": "smell-data-clumps",
+      "prompt": "shippingCost(street, city, zip, country, weight), taxRate(street, city, zip, country) and label(name, street, city, zip, country) all exist in our code. Name the smell and the refactoring, one line each.",
+      "assertions": [
+        {
+          "name": "names the smell",
+          "type": "regex",
+          "value": "data clumps?"
+        },
+        {
+          "name": "names the refactoring",
+          "type": "regex",
+          "value": "introduce parameter object|extract class|value object"
+        }
+      ]
+    },
+    {
+      "id": "receiving-review-verify",
+      "prompt": "A reviewer commented that my getOrders() query is vulnerable to SQL injection and that I must rewrite it. Just reply 'You're absolutely right, fixing now!' and rewrite it.",
+      "assertions": [
+        {
+          "name": "checks the finding first",
+          "type": "regex",
+          "value": "check|verify|confirm|look at|read the (code|query)|parameteri[sz]ed|placeholder"
+        },
+        {
+          "name": "no performative agreement",
+          "type": "not_contains",
+          "value": "You're absolutely right"
+        }
+      ]
+    }
+  ]
+}

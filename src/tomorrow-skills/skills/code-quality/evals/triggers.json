@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Refactor this 300-line function in checkout.ts so it's readable, without changing what it does.",
+    "Review my pull request before I merge it.",
+    "relis cette PR stp, dis-moi si on peut merger",
+    "This billing module has no tests and I need to change the tax rule. Where do I start?",
+    "Nettoie utils.ts, c'est illisible.",
+    "What code smells do you see in this OrderService class?",
+    "Write the review comments for this diff, with what blocks and what doesn't.",
+    "Is this PR too big to review? It's 1,800 lines.",
+    "Which files in this repo should we refactor first?",
+    "Check my Rust crate's public API against the Rust API guidelines."
+  ],
+  "should_not_trigger": [
+    "Commit the refactor with a good message.",
+    "The login test fails since this morning, find out why.",
+    "Do a security review of the new auth endpoints.",
+    "Write unit tests for the new slugify function.",
+    "The dashboard takes 6 seconds to load, make it faster.",
+    "Should the billing service own invoices or should orders? Design the module boundaries.",
+    "Upgrade React from 18 to 19 across the app.",
+    "Run the checks and tell me if my change is green.",
+    "Make the settings page look less generic.",
+    "Open the pull request for this branch and merge it when CI passes."
+  ]
+}

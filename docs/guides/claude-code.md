@@ -49,7 +49,7 @@ The [skills reference](../reference/skills.md) lists every skill with what it do
 
 > [!NOTE]
 > An explicit skill cannot be started by the model, only by you. Each step of the cycle (`frame`, `plan`,
-> `execute`, `review`, `finish`) names the next one; call it yourself.
+> `execute`, `finish`) names the next one; call it yourself.
 
 ## The terminal outside Claude Code
 

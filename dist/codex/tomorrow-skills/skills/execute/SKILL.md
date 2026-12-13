@@ -28,4 +28,4 @@ owns isolation, scheduling and merging. Its ticket sheet and the project's rules
 5. Something the plan did not foresee (a migration, a new interface, twice the size): stop, say what you
    found, and re-plan rather than stretch the task.
 
-Done when every task is committed and verified. Next: `review`, then `finish`.
+Done when every task is committed and verified. Next: `code-quality` (review), then `finish`.

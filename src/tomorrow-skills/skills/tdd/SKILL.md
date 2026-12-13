@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Build or fix code test-first, red then green, with tests at the public seams that survive refactors. Use on "implémente", "corrige ce bug", "TDD", "red-green", when delivering a ticket's acceptance criteria, and for a refactor that must not change behaviour.
+description: Build or fix code test-first, red then green, with tests at the public seams that survive refactors. Use on "implémente", "corrige ce bug", "TDD", "red-green" and when delivering a ticket's acceptance criteria. Not for a refactor or cleanup (code-quality).
 invocation: explicit
 ---
 
@@ -39,7 +39,7 @@ than the behaviour you build.
 - **A bug:** no fix without a root cause. Reproduce it with a failing test first; the test that catches
   this bug is the one that stops it coming back. The `debug` skill helps when the cause is not obvious.
 - **A refactor with no behaviour change:** pin the current behaviour first with characterization tests
-  through the seams, see them pass, then change the structure under them.
+  through the seams, see them pass, then change the structure under them (`code-quality`).
 - **UI and glue** (pages, wiring, configuration): one end-to-end or integration scenario per criterion;
   unit tests only where logic hides.
 - **A spike:** explore freely, then throw it away or cover it as above before it is merged.

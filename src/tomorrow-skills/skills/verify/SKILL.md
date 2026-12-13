@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Prove a change works before saying it does - run the project's checks after the last edit, read their output, map each acceptance criterion to evidence, and check the diff behind a subagent's success report. Use before claiming a task is done, fixed or passing, before committing, pushing or opening a pull request, after a subagent reports back, and on "ça passe ?", "c'est bon ?", "does it work?", "is it green?". Not for writing tests (tdd), diagnosing a failure (debug), reviewing someone else's change (review), or verifying a user, email, signature or certificate inside the product.
+description: Prove a change works before saying it does - run the project's checks after the last edit, read their output, map each acceptance criterion to evidence, and check the diff behind a subagent's success report. Use before claiming a task is done, fixed or passing, before committing, pushing or opening a pull request, after a subagent reports back, and on "ça passe ?", "c'est bon ?", "does it work?", "is it green?". Not for writing tests (tdd), diagnosing a failure (debug), reviewing a change (code-quality), or verifying a user, email, signature or certificate inside the product.
 invocation: auto
 ---
 
