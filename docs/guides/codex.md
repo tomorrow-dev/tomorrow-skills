@@ -34,7 +34,7 @@ the [issues](https://github.com/tomorrow-dev/tomorrow-skills/issues).
    tomorrow-skills setup
    ```
 
-The install links the skills of every package, the core and all five modules.
+The install links the skills of every package, the core and all six modules.
 
 ## What Codex gets, and what it does not
 

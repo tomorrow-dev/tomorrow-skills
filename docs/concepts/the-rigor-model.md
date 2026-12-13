@@ -31,7 +31,7 @@ flowchart LR
 
 | Step | Skill | What it produces | Why |
 | --- | --- | --- | --- |
-| Frame | `frame`, `adr`, `design` | A size, the decisions settled by who owns them, assumptions stated, a spec in `docs/specs/` for M and L, an ADR per hard-to-reverse choice | A decision left open gets made silently, halfway through the code, where nobody can review it. |
+| Frame | `frame`, `architecture` | A size, the decisions settled by who owns them, assumptions stated, a spec in `docs/specs/` for M and L, an ADR per hard-to-reverse choice | A decision left open gets made silently, halfway through the code, where nobody can review it. |
 | Plan | `plan` | Vertical tasks in delivery order, each ready for someone who missed the conversation, on the tracker when there is one | A slice that cuts through every layer can be shown working and reviewed in one sitting. |
 | Delivery | `execute`, `testing`, `debug` | A test per criterion, seen failing, then passing | A test you never saw fail proves nothing. A bug fix starts from its root cause and a test that reproduces it. |
 | Commit | `commit` (automatic) | Small Conventional Commits that each build, with a body that says why | History is read in reviews and bisects far more often than it is written. Release notes come from the subjects. |

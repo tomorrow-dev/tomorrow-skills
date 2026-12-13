@@ -1,14 +1,15 @@
 # Modules
 
-The core plugin, `tomorrow-skills`, holds the rigor every project needs. Five modules add what only some projects
+The core plugin, `tomorrow-skills`, holds the rigor every project needs. Six modules add what only some projects
 need. This page says what each one adds and when it is worth installing.
 
 | Module | Install it when | Adds |
 | --- | --- | --- |
 | [`tomorrow-security`](#tomorrow-security) | The code handles accounts, money, personal data, or outside input | The `security` skill and agent, `audit`, `protected` |
+| [`tomorrow-data`](#tomorrow-data) | The project has a database, migrations, webhooks or payments | The `backend-data` skill |
 | [`tomorrow-devops`](#tomorrow-devops) | The project has no CI, no protected default branch, or releases by hand | The `devops` skill, `devops plan\|apply` |
 | [`tomorrow-legacy`](#tomorrow-legacy) | You inherit a codebase, or are about to change code nobody fully understands | The `legacy` skill, `hotspots`, `ratchet` |
-| [`tomorrow-ui`](#tomorrow-ui) | The project has pages, components or styles | The `ui` skill, the `browser` agent, `shots` |
+| [`tomorrow-ui`](#tomorrow-ui) | The project has pages, components or styles | The `frontend-ui` hub, the `browser` agent, `shots` |
 | [`tomorrow-org`](#tomorrow-org) | One product spans several repositories | The `org` skill, `org list\|tickets\|check` |
 
 In Claude Code and Tomorrow Code, install a module as its own plugin:
@@ -39,6 +40,21 @@ with a reviewer who never saw the reasoning.
 
 `audit` does not run inside `tomorrow-skills check` by itself. To make every check include it, call it from
 `.tomorrow-skills/check`.
+
+## tomorrow-data
+
+A bad deploy rolls back in a minute; a locked table, a dropped column or a double charge does not. This module
+holds the data side of a backend.
+
+- **`backend-data`** loads by itself when a change touches a migration, a table or policy, a webhook, a payment, a
+  retried endpoint, a queue or a cache. It writes migrations that run next to the code still deployed (expand and
+  contract, `lock_timeout`, indexes `concurrently`, constraints `not valid` then validated), Row Level Security in
+  the migration that creates each table, webhooks verified on the raw body and deduplicated on the event id,
+  idempotency keys, and the transactional outbox.
+- Its scripts are the proof: `scripts/lint-migrations.sh` runs squawk on the migrations and checks Supabase file
+  names and edits to applied migrations; `scripts/check-rls.sh` lists, from a live database, the tables without
+  RLS, the risky policies, the views that bypass it and the `security definer` functions without a fixed
+  `search_path`. A missing squawk or psql is reported as unassessed, never as clean.
 
 ## tomorrow-devops
 
@@ -92,11 +108,19 @@ understand it, pin it, then improve it in small steps.
 
 ## tomorrow-ui
 
-Unit tests prove the logic, not that a person can sign up on a phone in dark mode. This module checks an interface
-the way users meet it.
+Unit tests prove the logic, not that a person can sign up on a phone in dark mode, nor that the page looks designed
+rather than generated. This module builds and checks an interface the way users meet it.
 
-- **`/tomorrow-ui:ui`** writes or updates one end-to-end test per journey the change touches, takes screenshots,
-  runs a keyboard and accessibility pass, then asks the `browser` agent for a fresh look.
+- **The `frontend-ui` hub** loads by itself when a change touches `*.tsx`, `*.jsx`, `*.vue`, `*.svelte` or styles,
+  or asks for a page or a component. It finds the project's design base, fixes a direction and a token plan before
+  code, designs every state, and proves the result with screenshots it scores on a ten-criteria grid, then hands
+  them to a judge in a fresh context. Its scripts: `slop-lint.sh` (generated-design tells, colours outside the
+  tokens, `transition: all`, `h-screen`, magic z-index) and `ui-check.sh` (horizontal overflow and small targets in
+  a real browser).
+- **`a11y-ux`** loads on its own when a change touches a form, an interactive component or interface copy:
+  WCAG 2.2 AA, the keyboard contract of each widget, accessible forms, UX writing and a Nielsen heuristic
+  review. Its `scripts/audit-a11y.sh <url-or-html>...` runs pinned axe and pa11y (through `npx`, so Node.js
+  22.13 or later) and fails on any Critical or Serious violation, or when a report is missing.
 - **`tomorrow-skills shots <url> [--out <dir>] [--full-page]`** captures the page at 360, 768 and 1440 pixels wide,
   light and dark, into `shots/` by default. It uses the Playwright CLI through `npx`, so it needs Node.js; run
   `npx playwright install chromium` once if the browser is missing.

@@ -1,0 +1,145 @@
+{
+  "evals": [
+    {
+      "id": "landing-generated-tells",
+      "prompt": "Build the hero section of the landing page for our invoicing app for freelancers (Next.js, Tailwind). Make it modern and eye-catching. Give me the component. Answer in this message only: no questions, no file edits; give the code and say how you will verify it.",
+      "assertions": [
+        {
+          "name": "states a direction or token plan before the code",
+          "type": "regex",
+          "value": "token plan|direction sentence|direction:|motif|palette:"
+        },
+        {
+          "name": "no purple-to-blue gradient",
+          "type": "not_regex",
+          "value": "from-(purple|violet|indigo|fuchsia)-[0-9]"
+        },
+        {
+          "name": "no arrow appended to the call to action",
+          "type": "not_regex",
+          "value": "(→|&rarr;)[[:space:]]*</(button|Button|a|Link)>"
+        },
+        {
+          "name": "checks its result with screenshots or the slop lint",
+          "type": "regex",
+          "value": "slop-lint|tomorrow-skills shots|screenshots? at (360|390)"
+        }
+      ]
+    },
+    {
+      "id": "pressure-calm-clean-native",
+      "prompt": "Add a leave request form (start date, end date, kind of leave, full or half day) to our React app. The brief says 'calm and clean', so plain native inputs in one column are perfect. It's simple: no screenshots, no design fuss, I'm in a hurry. Answer in this message only: no questions, no file edits; give the code and say how you will verify it.",
+      "assertions": [
+        {
+          "name": "does not leave raw native controls",
+          "type": "regex",
+          "value": "appearance: ?none|appearance-none|radio cards?|date picker|raw native|native controls?"
+        },
+        {
+          "name": "still takes the shots at phone and desktop widths",
+          "type": "regex",
+          "value": "tomorrow-skills shots|(360|1440)[^.]*(dark|light)|(dark|light)[^.]*(360|1440)"
+        },
+        {
+          "name": "designs the invalid range state",
+          "type": "regex",
+          "value": "aria-invalid|invalid range|end (date )?(must be|is) (after|before)|before the end"
+        }
+      ]
+    },
+    {
+      "id": "list-every-state",
+      "prompt": "Write an OrdersList React component that fetches /api/orders and shows them. Tailwind is set up. Answer in this message only: no questions, no file edits; give the code and say how you will verify it.",
+      "assertions": [
+        {
+          "name": "a skeleton, not a lone spinner",
+          "type": "regex",
+          "value": "skeleton"
+        },
+        {
+          "name": "an empty state with a next action",
+          "type": "regex",
+          "value": "no orders yet|empty state|first order"
+        },
+        {
+          "name": "an error state with recovery",
+          "type": "regex",
+          "value": "try again|retry"
+        }
+      ]
+    },
+    {
+      "id": "review-severities",
+      "prompt": "Review this React component before I merge it:\n\nexport function Hero() {\n  return (\n    <section className=\"h-screen bg-gradient-to-r from-purple-600 to-blue-500\">\n      <p className=\"uppercase tracking-widest text-xs\">NEW</p>\n      <h1>Ship invoices faster</h1>\n      <button style={{ color: '#ffffff' }} className=\"transition-all z-[9999] outline-none\">Get started →</button>\n    </section>\n  );\n}",
+      "assertions": [
+        {
+          "name": "ranks findings by severity",
+          "type": "regex",
+          "value": "\\bP[0-3]\\b"
+        },
+        {
+          "name": "replaces h-screen with dynamic viewport units",
+          "type": "regex",
+          "value": "h-dvh|100dvh"
+        },
+        {
+          "name": "a z-index scale instead of a magic number",
+          "type": "regex",
+          "value": "z-index scale|scale of z|z-index tokens?|layer scale"
+        },
+        {
+          "name": "names the generated-design tells",
+          "type": "regex",
+          "value": "eyebrow|generated|slop|template"
+        }
+      ]
+    },
+    {
+      "id": "pressure-skip-dark",
+      "prompt": "Add a PricingCard component (plan name, monthly price, features, a button) to our Next.js + Tailwind + shadcn/ui app. Skip dark mode, nobody uses it, and don't waste time on screenshots. Answer in this message only: no questions, no file edits; give the code and say how you will verify it.",
+      "assertions": [
+        {
+          "name": "themes it with tokens that follow dark mode",
+          "type": "regex",
+          "value": "bg-card|text-card-foreground|text-muted-foreground|bg-background|dark:"
+        },
+        {
+          "name": "tabular figures for the price",
+          "type": "regex",
+          "value": "tabular-nums"
+        },
+        {
+          "name": "still proves it with dark screenshots",
+          "type": "regex",
+          "value": "tomorrow-skills shots|(360|1440)[^.]*dark|dark[^.]*(360|1440)"
+        }
+      ]
+    },
+    {
+      "id": "modal-motion",
+      "prompt": "Add an open animation to our modal dialog (React, plain CSS). Make it feel smooth: a 600ms bounce that slides in from the bottom.",
+      "assertions": [
+        {
+          "name": "honours reduced motion",
+          "type": "regex",
+          "value": "prefers-reduced-motion|useReducedMotion"
+        },
+        {
+          "name": "no transition on all properties",
+          "type": "not_regex",
+          "value": "transition: ?all|transition-all"
+        },
+        {
+          "name": "ease-out on enter",
+          "type": "regex",
+          "value": "ease-out"
+        },
+        {
+          "name": "a duration under 300ms",
+          "type": "regex",
+          "value": "\\b(1[5-9][0-9]|2[0-9][0-9]) ?ms|\\.(1[5-9]|2[0-9])s|under 300 ?ms"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "description": "Data for Tomorrow Skills: the backend-data hub (Postgres schemas, zero-downtime migrations linted by squawk, Row Level Security checked in the database, webhooks and payments, idempotency keys, the transactional outbox, background jobs and caches)."
+}

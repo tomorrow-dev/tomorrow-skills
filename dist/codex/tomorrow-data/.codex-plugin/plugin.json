@@ -1,0 +1,11 @@
+{
+  "name": "tomorrow-data",
+  "version": "2.0.0",
+  "description": "Data for Tomorrow Skills: the backend-data hub (Postgres schemas, zero-downtime migrations linted by squawk, Row Level Security checked in the database, webhooks and payments, idempotency keys, the transactional outbox, background jobs and caches).",
+  "author": {
+    "name": "tomorrow-dev"
+  },
+  "repository": "https://github.com/tomorrow-dev/tomorrow-skills",
+  "license": "MIT",
+  "skills": "./skills/"
+}

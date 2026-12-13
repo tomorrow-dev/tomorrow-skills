@@ -1,0 +1,79 @@
+# The architecture hub's Spectral ruleset (Spectral 6.x, checked 2026-12-13): spectral:oas plus the house rules
+# of references/api-design.md and references/problem-json.md. A project's own .spectral.yaml wins over it;
+# it can extend this file.
+extends: [[spectral:oas, recommended]]
+rules:
+  paths-no-verbs:
+    description: Paths name resources, not actions (Zalando #141, #138).
+    message: "Path segment '{{property}}' is a verb: model a resource and use the HTTP method."
+    severity: error
+    given: $.paths[*]~
+    then:
+      function: pattern
+      functionOptions:
+        notMatch: "/(^|/)(get|create|update|delete|remove|add|fetch|list|set|retrieve|make|do)([A-Z_-][^/]*)?(/|$)/"
+  paths-kebab-case:
+    description: Path segments are lowercase kebab-case (Zalando #129); parameters stay in braces.
+    message: "Path '{{property}}' is not kebab-case."
+    severity: error
+    given: $.paths[*]~
+    then:
+      function: pattern
+      functionOptions:
+        match: "^(/([a-z0-9]+(-[a-z0-9]+)*|\\{[^}/]+\\}))+$|^/$"
+  operation-4xx-response:
+    description: Every operation documents at least one client error (Zalando #151).
+    message: "No 4xx response documented."
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      field: responses
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          anyOf:
+            - { required: ["400"] }
+            - { required: ["401"] }
+            - { required: ["403"] }
+            - { required: ["404"] }
+            - { required: ["409"] }
+            - { required: ["410"] }
+            - { required: ["412"] }
+            - { required: ["415"] }
+            - { required: ["422"] }
+            - { required: ["429"] }
+            - { required: ["4XX"] }
+            - { required: ["default"] }
+  error-response-problem-json:
+    description: Error responses use RFC 9457 Problem Details (Zalando #176).
+    message: "Error response has no application/problem+json content."
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch].responses[?(@property.match(/^[45]/))]
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [content]
+          properties:
+            content:
+              type: object
+              required: [application/problem+json]
+  no-stack-trace-field:
+    description: No stack trace or exception field in any schema (Zalando #177, RFC 9457 section 5).
+    message: "Property '{{property}}' leaks implementation details."
+    severity: error
+    given: $..properties[*]~
+    then:
+      function: pattern
+      functionOptions:
+        notMatch: "/^(stack|stack_?trace|stacktrace|exception|exception_?class)$/i"
+  rate-limit-headers:
+    description: A 429 response declares Retry-After or rate-limit headers (Zalando #153).
+    message: "429 without Retry-After or RateLimit headers."
+    severity: warn
+    given: $.paths[*][*].responses['429']
+    then:
+      field: headers
+      function: truthy
