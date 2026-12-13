@@ -212,7 +212,7 @@ validate, eval: the bar a hub clears before it ships. build runs validate on eve
 so check fails on a broken one. A hub is any skill not in SKILLS_LEGACY.
 
   evals/evals.json     {"evals": [{"id", "prompt", "assertions": [{"name", "type", "value"}]}]}
-                       type: contains, not_contains or regex, on the answer
+                       type: contains, not_contains, regex or not_regex, on the answer
   evals/triggers.json  {"should_trigger": [...], "should_not_trigger": [...]}, near-misses in the second
 
 eval asks a fresh headless session (review.sh's headless_*). Behaviour: each prompt with the hub's
