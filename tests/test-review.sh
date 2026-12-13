@@ -29,6 +29,6 @@ expect "an unknown agent fails" 1 "$SM" review "$base" --agent nobody
 expect "an unknown base fails" 1 "$SM" review nope
 rm fake/claude fake/opencode fake/codex
 expect "no harness fails" 1 "$SM" review "$base"
-contains "and says which it looked for" "claude, opencode or codex"
+contains "and says which it looked for" "tmrw, claude, opencode, codex"
 
 done_testing

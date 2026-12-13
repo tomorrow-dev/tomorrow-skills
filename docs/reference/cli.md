@@ -24,6 +24,8 @@ and `ticket`. Claude Code and Tomorrow Code put it on the agent's `PATH` with th
 - `tomorrow-skills guard bash [--command <cmd>]`: refuse a shell command that breaks a guard (exit 2); for harness hooks.
 - `tomorrow-skills install opencode|codex [--project]`: link the Tomorrow Skills skills, agents and commands into that harness.
 - `tomorrow-skills migrate`: move a repository set up under senior-mode (.senior-mode/, git hooks).
+- `tomorrow-skills validate [<skill>...]`: (tomorrow-skills repository) check skills against ADR 0038: names, size, links, evals.
+- `tomorrow-skills eval <hub> [--harness h] [--runs n] [--behaviour|--triggers]`: (tomorrow-skills repository) a hub's behaviour evals, with and without it, and triggers.
 - `tomorrow-skills build [--check]`: (tomorrow-skills repository) generate the harness packages and docs/reference.
 - `tomorrow-skills version`: print the version.
 
@@ -185,7 +187,11 @@ build: generate each harness's package from the one source.
 Source, in src/<plugin>/:
   plugin.json                 {"description": ..., "tomorrow": {...}}: tomorrow (version 1, tomorrow-code spec 3)
                               goes to the Claude manifest only, where tmrw reads it
-  skills/<name>/SKILL.md      frontmatter: name, description, invocation (auto or explicit), other keys kept
+  skills/<name>/SKILL.md      frontmatter: name, description, invocation (auto or explicit), stacks (copied from
+                              _stacks/<stack>.md to references/stack-<stack>.md), other keys kept; evals/ stays out
+                              harness/<h>.md (claude, opencode, codex) is appended to that package's SKILL.md;
+                              harness/tmrw.md ships in the Claude package, where Tomorrow Code reads it
+  _stacks/<stack>.md          the one source of each stack reference
   agents/<name>.md            frontmatter: name, description, access (read or write), role (reviewer or
                               security: tomorrow.role, Claude package only)
   hooks/hooks.json            Claude Code hooks (tmrw reads them too), copied as is
@@ -195,4 +201,21 @@ Output, all generated, never edited by hand:
   dist/opencode/<plugin>/{skills,agent,command,plugins}/  opencode
   dist/codex/<plugin>/                                    Codex CLI plugin (.codex-plugin, skills)
   docs/reference/                                         the skill, agent and CLI reference (docs.sh)
+```
+
+### skills.sh
+
+Commands: `validate`, `eval`.
+
+```text
+validate, eval: the bar a hub clears before it ships. build runs validate on every skill,
+so check fails on a broken one. A hub is any skill not in SKILLS_LEGACY.
+
+  evals/evals.json     {"evals": [{"id", "prompt", "assertions": [{"name", "type", "value"}]}]}
+                       type: contains, not_contains or regex, on the answer
+  evals/triggers.json  {"should_trigger": [...], "should_not_trigger": [...]}, near-misses in the second
+
+eval asks a fresh headless session (review.sh's headless_*). Behaviour: each prompt with the hub's
+core and without it; the hub must do at least as well. Triggers: the session gets every skill's
+description and names the one it would load; auto needs >= 0.8 on should_trigger, <= 0.2 on the rest.
 ```

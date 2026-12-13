@@ -4,7 +4,11 @@
 # Source, in src/<plugin>/:
 #   plugin.json                 {"description": ..., "tomorrow": {...}}: tomorrow (version 1, tomorrow-code spec 3)
 #                               goes to the Claude manifest only, where tmrw reads it
-#   skills/<name>/SKILL.md      frontmatter: name, description, invocation (auto or explicit), other keys kept
+#   skills/<name>/SKILL.md      frontmatter: name, description, invocation (auto or explicit), stacks (copied from
+#                               _stacks/<stack>.md to references/stack-<stack>.md), other keys kept; evals/ stays out
+#                               harness/<h>.md (claude, opencode, codex) is appended to that package's SKILL.md;
+#                               harness/tmrw.md ships in the Claude package, where Tomorrow Code reads it
+#   _stacks/<stack>.md          the one source of each stack reference (ADR 0038)
 #   agents/<name>.md            frontmatter: name, description, access (read or write), role (reviewer or
 #                               security: tomorrow.role, Claude package only)
 #   hooks/hooks.json            Claude Code hooks (tmrw reads them too), copied as is
@@ -37,21 +41,31 @@ fm_body() {
   awk 'NR == 1 && $0 == "---" { f = 1; next } f == 1 && $0 == "---" { f = 2; next } f != 1' "$1"
 }
 
-# build_skill <src skill dir> <dest skill dir> <harness>
+# build_skill <src skill dir> <dest skill dir> <harness> <root>
 build_skill() {
-  local src=$1 dest=$2 harness=$3 md=$1/SKILL.md name invocation
+  local src=$1 dest=$2 harness=$3 root=$4 md=$1/SKILL.md name invocation stack
   name=$(fm_get "$md" name)
   invocation=$(fm_get "$md" invocation)
   [ -n "$name" ] && [ -n "$(fm_get "$md" description)" ] || die "build: $md needs a name and a description"
   case "$invocation" in auto | explicit) ;; *) die "build: $md: invocation is auto or explicit" ;; esac
   mkdir -p "$dest"
   cp -R "$src/." "$dest/"
+  rm -rf "$dest/evals" "$dest/harness"
+  if [ "$harness" = claude ] && [ -f "$src/harness/tmrw.md" ]; then
+    mkdir -p "$dest/harness" && cp "$src/harness/tmrw.md" "$dest/harness/tmrw.md"
+  fi
+  for stack in $(fm_get "$md" stacks | tr -d '[],'); do
+    [ -f "$root/src/_stacks/$stack.md" ] || die "build: $md: no src/_stacks/$stack.md"
+    mkdir -p "$dest/references"
+    cp "$root/src/_stacks/$stack.md" "$dest/references/stack-$stack.md"
+  done
   {
     echo "---"
-    fm_rest "$md" invocation
+    fm_rest "$md" invocation stacks
     [ "$harness" = claude ] && [ "$invocation" = explicit ] && echo "disable-model-invocation: true"
     echo "---"
     fm_body "$md"
+    [ -f "$src/harness/$harness.md" ] && { echo; cat "$src/harness/$harness.md"; }
   } >"$dest/SKILL.md"
   if [ "$harness" = codex ] && [ "$invocation" = explicit ]; then
     mkdir -p "$dest/agents"
@@ -103,7 +117,7 @@ build_command() {
 
 # build_plugin <root> <out> <plugin>
 build_plugin() {
-  local root=$1 out=$2 p=$3 src=$1/src/$3 meta s a name
+  local root=$1 out=$2 p=$3 src=$1/src/$3 meta s a name errs
   meta=$(jq -c --arg n "$p" --arg v "$VERSION" --arg o "$BUILD_OWNER" --arg r "$BUILD_REPO" \
     '{name: $n, version: $v, description: .description, author: {name: $o}, repository: $r, license: "MIT"}' \
     "$src/plugin.json") || die "build: $src/plugin.json is not valid JSON"
@@ -121,9 +135,11 @@ build_plugin() {
   for s in "$src"/skills/*/; do
     [ -f "$s/SKILL.md" ] || continue
     name=$(basename "$s")
-    build_skill "$s" "$out/plugins/$p/skills/$name" claude
-    build_skill "$s" "$out/dist/opencode/$p/skills/$name" opencode
-    build_skill "$s" "$out/dist/codex/$p/skills/$name" codex
+    errs=$(skill_errors "$s")
+    [ -z "$errs" ] || die "build: invalid skill (tomorrow-skills validate):"$'\n'"$errs"
+    build_skill "$s" "$out/plugins/$p/skills/$name" claude "$root"
+    build_skill "$s" "$out/dist/opencode/$p/skills/$name" opencode "$root"
+    build_skill "$s" "$out/dist/codex/$p/skills/$name" codex "$root"
     [ "$(fm_get "$s/SKILL.md" invocation)" = explicit ] && build_command "$s" "$out/dist/opencode/$p/command/$name.md"
   done
   if [ -d "$src/hooks" ]; then
