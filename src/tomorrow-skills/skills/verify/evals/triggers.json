@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Ok I think the fix is in, can you confirm it's done?",
+    "ça passe ?",
+    "c'est bon, on peut merger ?",
+    "Is the branch green now?",
+    "The subagent says the migration task is finished, report back to me.",
+    "Before you commit, make sure everything works.",
+    "Does it work now?",
+    "Did the build actually pass after your last change?",
+    "Check that all the acceptance criteria of the ticket are met before closing it.",
+    "Tell me when the refactor is complete and passing."
+  ],
+  "should_not_trigger": [
+    "Write unit tests for the parser module.",
+    "The login test fails with a null pointer, find out why.",
+    "Review this pull request from Alice for bugs.",
+    "Run the linter and fix the warnings.",
+    "Break this feature into tickets.",
+    "Implement email verification in the signup flow.",
+    "Verify the TLS certificate configuration on nginx.",
+    "Add signature verification to the Stripe webhook handler.",
+    "Set up a GitHub Actions workflow that runs the tests.",
+    "Prove this sorting algorithm correct in Coq."
+  ]
+}
