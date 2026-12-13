@@ -26,5 +26,5 @@ Sources: the research above (2026-12) and ADR 0038.
 | Never revert others' changes, load only the files you will edit, instruction files, anti-overengineering | Deferred to the planned `work` hub (ADR 0038); nothing covers it today beyond `execute` |
 | Paste raw errors, re-run after each change (aider, 4.1) | SKILL.md steps 1-2 (read the first error, run again), claims-evidence.md |
 | Every commit bisectable (4.4) | Left out: `commit` hub (`bisect-check.sh`) |
-| Fresh-context review (5.8) | Left out: `review` |
+| Fresh-context review (5.8) | Left out: `code-quality` |
 | Evals with and without the hub, triggers 0.8 / 0.2 (5.6) | evals/evals.json, evals/triggers.json |

@@ -68,15 +68,15 @@ framed change takes a few minutes: [Getting started](docs/getting-started.md).
 
 ## What you get
 
-- **The core**, `tomorrow-skills`: skills for each step of the cycle (`frame`, `plan`, `execute`, `tdd`,
-  `debug`, `verify`, `review`, `finish`), for lasting decisions (`adr`, `design`), for every commit (`commit`) and
+- **The core**, `tomorrow-skills`: skills for each step of the cycle (`frame`, `plan`, `execute`, `testing`,
+  `debug`, `verify`, `finish`), for lasting decisions (`adr`, `design`), for code health and review (`code-quality`), for every commit (`commit`) and
   to follow up (`docs`, and `work` for a status or a retro); a reviewer agent; the guards; `tomorrow-skills check` to prove a change, and `tomorrow-skills ticket`
   over `docs/backlog.md` or a GitHub Project.
 - **Five modules**, each a plugin you add when a project needs it:
 
 | Module | For |
 | --- | --- |
-| `tomorrow-security` | A security review from an attacker's point of view, the dependency audit, zones that need a person |
+| `tomorrow-security` | The `security` hub (auto): a diff review that keeps only proved findings, secret and static-analysis scans, the dependency audit, threat models, zones that need a person; the fresh-context security agent |
 | `tomorrow-devops` | A CI that runs the checks, CODEOWNERS, release-please, a ruleset requiring a pull request |
 | `tomorrow-legacy` | Taking over a codebase: hotspots, characterization tests, debt as tickets, metrics that only improve |
 | `tomorrow-ui` | Journeys as end-to-end tests, screenshots at three widths in light and dark, accessibility, a browser agent |

@@ -28,7 +28,7 @@ Done when you can say, with evidence, the three places where a change is riskies
 Before touching code with weak tests, pin what it does now: characterization tests through the public
 seams (an endpoint, a command, a function), asserting the current output, even when it looks wrong. A
 wrong-looking behaviour is a question for the user, not a fix to slip in. Then change the structure under
-those tests (`tdd`, refactor case). Golden files or snapshots are fine for wide outputs; review them as code.
+those tests (`testing`, refactor case). Golden files or snapshots are fine for wide outputs; review them as code.
 
 ## Register the debt
 

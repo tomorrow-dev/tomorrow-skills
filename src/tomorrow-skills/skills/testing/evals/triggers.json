@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Implement the 'reject disposable email domains' rule in signup, test-first.",
+    "Ajoute des tests pour lib/pricing.ts.",
+    "Our Playwright checkout test is flaky on CI, fix it properly.",
+    "Set up mutation testing with Stryker on the pricing module.",
+    "Write property-based tests for the CSV serializer.",
+    "Fix the bug where the cart accepts a negative quantity, with a regression test first.",
+    "How do I test my Supabase RLS policies so user A can't see user B's rows?",
+    "Write a vitest test for the Stripe webhook route with a signed payload.",
+    "Add proptest tests to the Rust duration parser.",
+    "Should this new endpoint be covered by unit, integration or end-to-end tests?"
+  ],
+  "should_not_trigger": [
+    "The login endpoint returns 500 since this morning, find out why.",
+    "Is it done? Run the checks and tell me if everything passes.",
+    "Set up a GitHub Actions workflow that runs on every pull request.",
+    "Run a k6 load test at 500 requests per second against the API.",
+    "Analyse the results of our A/B test on the pricing page.",
+    "Write a quiz to test new hires on our onboarding docs.",
+    "Commit the test files I just wrote.",
+    "Write RLS policies for the todos table in Supabase.",
+    "Handle the Stripe checkout.session.completed webhook idempotently.",
+    "Benchmark the Rust parser with criterion and make it faster."
+  ]
+}

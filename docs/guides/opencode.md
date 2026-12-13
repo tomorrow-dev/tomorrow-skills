@@ -41,7 +41,7 @@ the clone; an existing entry that is not a symlink is left alone and reported as
 | Part | Where | What it is |
 | --- | --- | --- |
 | Skills | `skills/` | Every skill, for opencode's skill tool. |
-| Commands | `command/` | One per explicit skill, named after it: `/frame`, `/review`, `/security`. It loads the skill and passes your arguments. |
+| Commands | `command/` | One per explicit skill, named after it: `/frame`, `/execute`, `/security`. It loads the skill and passes your arguments. |
 | Agents | `agent/` | `reviewer`, `security` and `browser`, as subagents. `reviewer` and `security` cannot edit. |
 | Plugin | `plugins/tomorrow-skills.ts` | Runs `tomorrow-skills guard bash` before each `bash` call and refuses `--no-verify` and a push to the default branch. |
 
@@ -49,12 +49,12 @@ The folders are under `~/.config/opencode` (or `$XDG_CONFIG_HOME/opencode`), or 
 
 ## Call a skill
 
-`commit` and `verify` are for the agent to use as it works. Start the others with their command:
+`commit`, `verify`, `testing`, `work` and `code-quality` are for the agent to use as it works. Start the others with their command:
 
 ```text
 /frame let users export their data as CSV
-/tdd deliver the first ticket
-/review
+/execute deliver the first ticket
+/security
 ```
 
 The [skills reference](../reference/skills.md) lists every skill.

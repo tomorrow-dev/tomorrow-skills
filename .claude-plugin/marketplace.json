@@ -23,7 +23,7 @@
     {
       "name": "tomorrow-security",
       "source": "./plugins/tomorrow-security",
-      "description": "Security for Tomorrow Skills: a security review in a fresh context, the dependency audit and protected zones that need a human."
+      "description": "Security for Tomorrow Skills: the security hub (a diff review that keeps only proved findings, secret and static-analysis scans, the dependency audit, authentication and authorization, supply chain, STRIDE threat models, the OWASP LLM Top 10) and the fresh-context security agent."
     },
     {
       "name": "tomorrow-skills",

@@ -108,15 +108,15 @@ Organisation (framed 2026-12-13):
 - [x] Batch 0: tooling. Update `skill-writing.md` (done with the ADR), add `validate-skill.sh`,
   `tomorrow-skills eval <hub>` (behaviour with and without the hub, triggers), `src/_stacks/` copied by the
   build, `check` fails on a hub without evals. Hub `skill-authoring` (explicit).
-- [ ] Batch 1: `verify`: claims/evidence reference, `diff-after-agent.sh`, reads the active hub's checklist.
-- [ ] Batch 2: `work`: the cross-cutting method (delegation, context, autonomy, anti-overengineering);
+- [x] Batch 1: `verify`: claims/evidence reference, `diff-after-agent.sh`, reads the active hub's checklist.
+- [x] Batch 2: `work`: the cross-cutting method (delegation, context, autonomy, anti-overengineering);
   `retro` and `status` become references; `plan`, `execute` and `finish` were not dropped (they stay
   explicit since commit 05c7b256).
-- [ ] Batch 3: `commit`: `bisect-check.sh`, evals that split structure from behaviour.
-- [ ] Batch 4: `testing`: absorbs `tdd`; stacks nextjs-vitest, supabase, stripe, rust.
-- [ ] Batch 5: `debug`: auto, `bisect-run.sh`, `find-polluter.sh`.
-- [ ] Batch 6: `code-quality`: absorbs `review` and `legacy`; Rust C-* reference.
-- [ ] Batch 7: `security`: auto; Next.js DAL and server actions, Supabase, Stripe; trapped-diff evals.
+- [x] Batch 3: `commit`: `bisect-check.sh`, evals that split structure from behaviour.
+- [x] Batch 4: `testing`: absorbs `tdd`; stacks nextjs-vitest, supabase, stripe, rust.
+- [x] Batch 5: `debug`: auto, `bisect-run.sh`, `find-polluter.sh`.
+- [x] Batch 6: `code-quality`: absorbs `review` and `legacy`; Rust C-* reference.
+- [x] Batch 7: `security`: auto; Next.js DAL and server actions, Supabase, Stripe; trapped-diff evals.
 - [ ] Batch 8: `backend-data`: squawk, RLS check, Stripe webhook evals (re-read Stripe idempotency, outbox).
 - [ ] Batch 9: `frontend-ui`: absorbs `ui`, frontend-design and glow-up; `slop-lint.sh`.
 - [ ] Batch 10: `a11y-ux`: `audit-a11y.sh`, HTML fixtures.
