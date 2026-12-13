@@ -51,7 +51,7 @@ move it to `Order` (Move Function)."
   Make the invalid state unrepresentable (discriminated union, enum).
 - **Error swallowing**: `catch {}` or `let _ =` on a `Result`. Handle, propagate, or log with context and say why.
 - **Tests that test the implementation**: mocks of internal collaborators, assertions on private calls. They block
-  every refactoring. Test through the public behaviour (`tdd`).
+  every refactoring. Test through the public behaviour (`testing`).
 - **Stringly-typed configuration** read all over the code: parse once at the edge into a typed object.
 
 ## Worked example

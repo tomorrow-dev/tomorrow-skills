@@ -1,8 +1,55 @@
 # Stack: Rust
 
-The shared Rust reference (ADR 0038). Each hub reads the section titled with its name.
+Shared stack reference (ADR 0038): each hub that declares `rust` gets this file as
+`references/stack-rust.md`. One section per hub; read the one for the hub you are in.
 
-## Code quality (`code-quality`)
+## Testing
+
+Read when the project has a `Cargo.toml`.
+
+Sources: The Rust Book ch. 11 "Writing automated tests" (doc.rust-lang.org/book, re-read 2026-12); The
+Cargo Book `cargo test` (Rust 1.9x, 2026-12); cargo-nextest docs (nexte.st, 0.9, read 2026-12); proptest
+book (proptest-rs.github.io, proptest 1.x); cargo-mutants (mutants.rs, 25.x, re-read 2026-12);
+insta docs (insta.rs, 1.x); rstest docs (rstest 0.2x).
+
+### Layout
+
+- Unit tests in the same file: `#[cfg(test)] mod tests { use super::*; #[test] fn … }`. They can reach
+  private items; prefer testing through the module's public functions anyway.
+- Integration tests in `tests/*.rs`: each file is a crate that sees only the public API. Shared helpers
+  in `tests/common/mod.rs`.
+- Doc tests in `///` examples run with `cargo test --doc`; they keep docs honest.
+- Async: `#[tokio::test]` (with `start_paused = true` to control time).
+
+### Commands
+
+- One test: `cargo test rejects_expired` (substring filter), one integration file: `cargo test --test api`.
+- Full: `cargo test --all-targets --all-features` plus `cargo test --doc` (nextest does not run doc tests).
+- `cargo nextest run`: one process per test, faster on large suites, retries reported as flaky
+  (`--retries 2` to detect, not to hide).
+- `#[should_panic(expected = "…")]` names the panic; without `expected` any panic passes.
+- `#[ignore = "reason, #123"]`, never a bare `#[ignore]`; run them with `--ignored` in a separate job.
+
+### Properties, tables, snapshots
+
+- `proptest!` with strategies (`any::<T>()`, ranges, `prop_compose!`), `prop_assert_eq!`; commit
+  `proptest-regressions/`. Round trip for every `Serialize`/`Deserialize` or `FromStr`/`Display` pair.
+- Table cases with `rstest` (`#[rstest] #[case(…)]`).
+- `insta` snapshots for wide outputs, reviewed with `cargo insta review`, never accepted blindly.
+
+### Doubles
+
+Traits at the boundaries you do not own (HTTP, clock, filesystem), a fake implementation in tests;
+`mockall` only for those traits, not for your own logic. Databases: a real Postgres via `sqlx::test`
+(creates and drops a database per test) or Testcontainers.
+
+### Mutation
+
+`cargo mutants --in-diff <(git diff <base>)` on the change; `cargo mutants -f src/pricing.rs` on a
+critical file. Exit 0 means no surviving mutant; skip equivalent ones with `#[mutants::skip]` and a
+comment saying why.
+
+## Code quality
 
 Read when the change is in `*.rs` files or a `Cargo.toml`, and you refactor, clean up, review or design a public
 API.
@@ -79,3 +126,48 @@ The full checklist of the Rust API Guidelines, by area. In a review of a library
 - Rename, extract function, inline, move item: rust-analyzer assists; `cargo check` after each step.
 - Characterization in Rust: `insta` snapshots (`cargo insta test`, then `cargo insta review`) on the current
   output; `proptest` once the behaviour is pinned.
+
+## Security
+
+Versions: Rust 1.9x stable, `cargo-audit` 0.21, `cargo-deny` 0.18, `sqlx` 0.8, checked 2026-12-13.
+Sources: RustSec advisory database <https://rustsec.org/>; cargo-deny book
+<https://embarkstudios.github.io/cargo-deny/>; ANSSI "Secure Rust Guidelines"
+<https://anssi-fr.github.io/rust-guide/>; the Rustonomicon on `unsafe`; research `skills-veille-2026-12.md`
+§3.2.
+
+### Dependencies
+
+- `cargo audit` (RustSec) in `tomorrow-skills audit`; `cargo deny check` for advisories, licences, banned
+  crates and allowed sources (no git dependencies from unknown hosts).
+- `cargo build --locked` in CI; `Cargo.lock` committed for binaries.
+- `build.rs` and proc macros run code at build time: review them in a new dependency like an install
+  script.
+
+### `unsafe`
+
+- `#![forbid(unsafe_code)]` in crates that do not need it. Where it is needed: a `// SAFETY:` comment per
+  block stating the invariant, kept small, wrapped in a safe API; run tests under Miri.
+- Memory-safety findings are in scope only inside `unsafe`, FFI and their callers.
+
+### Injection and input
+
+- SQL: `sqlx::query!`/`query_as!` or `.bind()`; `format!` into a query string is SQL injection (CWE-89).
+- Processes: `std::process::Command::new(prog).arg(x)`, never `sh -c` with interpolated input (CWE-78).
+- Paths: join under a root, then `canonicalize` and check `starts_with(root)` (CWE-22).
+- Deserialization: `serde` with `#[serde(deny_unknown_fields)]` on input types; cap body sizes in the
+  web framework (axum `DefaultBodyLimit`, actix `PayloadConfig`) before parsing.
+
+### Panics and arithmetic
+
+- `unwrap()`, `expect()`, indexing and `as` casts on input are a denial of service waiting: return errors
+  on request paths.
+- Integer overflow wraps silently in release builds: `checked_*`/`saturating_*` for amounts, sizes and
+  lengths from input, or `overflow-checks = true` in the release profile.
+
+### Secrets and crypto
+
+- Wrap secrets in `secrecy::SecretString` (redacted `Debug`, zeroised on drop); never derive `Debug` on a
+  struct holding a key.
+- Constant-time comparison with `subtle::ConstantTimeEq`; randomness from `rand::rngs::OsRng` or
+  `getrandom`; passwords with the `argon2` crate (Argon2id); TLS via `rustls` with verification on
+  (`danger_accept_invalid_certs(true)` is a finding outside tests).

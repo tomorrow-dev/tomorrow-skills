@@ -29,7 +29,8 @@ fix, flip the condition) and watch the test go red, then restore it. Method: [td
 
 - **A bug:** no fix without a root cause. The first commit-worthy artefact is a test that reproduces it
   and fails; it stays as the regression test. If the cause is unknown, `debug` first.
-- **A refactor:** characterization tests through the public seam first, green before and after.
+- **A refactor:** characterization tests through the public seam first, green before and after; the
+  restructuring itself is `code-quality`.
 - **UI and glue:** one integration or end-to-end scenario per criterion; unit tests only where logic hides.
 
 ## Tests worth keeping
