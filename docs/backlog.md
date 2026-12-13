@@ -117,10 +117,10 @@ Organisation (framed 2026-12-13):
 - [x] Batch 5: `debug`: auto, `bisect-run.sh`, `find-polluter.sh`.
 - [x] Batch 6: `code-quality`: absorbs `review` and `legacy`; Rust C-* reference.
 - [x] Batch 7: `security`: auto; Next.js DAL and server actions, Supabase, Stripe; trapped-diff evals.
-- [ ] Batch 8: `backend-data`: squawk, RLS check, Stripe webhook evals (re-read Stripe idempotency, outbox).
-- [ ] Batch 9: `frontend-ui`: absorbs `ui`, frontend-design and glow-up; `slop-lint.sh`.
-- [ ] Batch 10: `a11y-ux`: `audit-a11y.sh`, HTML fixtures.
-- [ ] Batch 11: `architecture`: absorbs `adr` and `design`; Spectral API lint.
+- [x] Batch 8: `backend-data`: squawk, RLS check, Stripe webhook evals (re-read Stripe idempotency, outbox).
+- [x] Batch 9: `frontend-ui`: absorbs `ui`, frontend-design and glow-up; `slop-lint.sh`.
+- [x] Batch 10: `a11y-ux`: `audit-a11y.sh`, HTML fixtures.
+- [x] Batch 11: `architecture`: absorbs `adr` and `design`; Spectral API lint.
 - [ ] Batch 12: `product-framing`: absorbs frame, grill, spec, to-tickets, ready, triage.
 - [ ] Batch 13: `perf`. Batch 14: `docs`. Batch 15: `ci-cd` (absorbs the setup part of `devops`).
 - [ ] Batch 16: `llm-apps`. Batch 17: `observe` (re-read Google SRE canary). Batch 18: `infra` (re-read
@@ -128,6 +128,10 @@ Organisation (framed 2026-12-13):
 - [ ] Batch 19: `product-analytics`. Batch 20: `mobile` (re-read Flutter AI rules; source OWASP MASVS).
   Batch 21: `gtm` (absorbs seo-*).
 - [ ] Batch 22: `maintenance` and batch 23: `privacy`, after their research (Renovate/Dependabot, CNIL).
+- [ ] Deepening pass (after W3, then after each later wave): each reference is measured against the best
+  source of its domain and gains the full method, worked examples, edge cases, rationalisations and stack
+  sections where it falls short (target 150-300 lines). One Opus agent per hub; behaviour evals re-run,
+  triggers untouched. W1-W3 first.
 - [ ] Still to research: caching, queues, i18n.
 - [ ] Before the release: one real session per harness (ADR 0036); 3.0.0 with release-please.
 

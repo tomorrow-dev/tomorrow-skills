@@ -171,3 +171,45 @@ Sources: RustSec advisory database <https://rustsec.org/>; cargo-deny book
 - Constant-time comparison with `subtle::ConstantTimeEq`; randomness from `rand::rngs::OsRng` or
   `getrandom`; passwords with the `argon2` crate (Argon2id); TLS via `rustls` with verification on
   (`danger_accept_invalid_certs(true)` is a finding outside tests).
+
+## Architecture
+
+Read when shaping a Rust workspace, a crate's public API, its error types, or deciding whether a trait is
+warranted.
+
+Versions: Rust stable (1.9x), edition 2024, checked 2026-12-13. Sources: Rust API Guidelines
+<https://rust-lang.github.io/api-guidelines/> (C-* items, read 2026-12); The Cargo Book, "Workspaces" and
+"Features" (read 2026-12); cargo-semver-checks <https://github.com/obi1kenobi/cargo-semver-checks>;
+`thiserror` 2.x and `anyhow` 1.x docs; research `skills-veille-2026-12.md` §4.3 and §4.4.
+
+### Crates and visibility
+
+- Start with one crate and modules; split into a workspace when a part needs its own compile unit,
+  release cadence or dependency set (a CLI and a library, a proc macro, a heavy optional backend). Every
+  crate boundary is a public API to maintain.
+- Default to `pub(crate)`; `pub` only for what the crate promises. Re-export the public surface from
+  `lib.rs` so internal moves are not breaking.
+- Dependencies point inward: the domain crate does not depend on `axum`, `sqlx` or `tokio`; adapters do.
+
+### Traits and generics
+
+- A trait at the second implementation, or at an external boundary a test must fake (clock, HTTP, store).
+  One implementation behind a trait is indirection without a payoff.
+- Generics over `dyn Trait` when the set of types is known at compile time; `dyn` for plugin-like sets or
+  to cut compile times.
+- Newtypes for domain values (`struct OrderId(Uuid)`, `struct Cents(i64)`): illegal states unrepresentable,
+  no mixed-up arguments.
+
+### Errors
+
+- Libraries: one error `enum` per crate (or per module boundary) with `thiserror`, `#[non_exhaustive]`,
+  implementing `std::error::Error + Send + Sync + 'static` (C-GOOD-ERR). Applications: `anyhow` (or
+  `eyre`) at the top, with context.
+- An API error enum maps to Problem JSON in one `IntoResponse` impl, never per handler.
+
+### Compatibility
+
+- Semver: a public type, function, trait method or enum variant removed or changed is a major bump;
+  `#[non_exhaustive]` on public enums and structs that will grow. Check with `cargo semver-checks` in the
+  project check for library crates.
+- Features are additive: enabling one never removes API or changes behaviour of another (Cargo Book).

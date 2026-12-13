@@ -41,7 +41,7 @@ name after the plugin's, with what it is about.
 ```text
 /tomorrow-skills:frame let users export their data as CSV
 /tomorrow-skills:debug the import job fails on files over 2 GB
-/tomorrow-skills:review
+/tomorrow-skills:code-quality review this branch
 /tomorrow-security:security
 ```
 

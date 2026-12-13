@@ -1,0 +1,190 @@
+{
+  "evals": [
+    {
+      "id": "div-button",
+      "prompt": "QA says something is off with the checkout and remove controls on this cart page, but it works fine with a mouse. Fix the markup and say what you changed.\n\n<!doctype html>\n<html>\n<head><meta charset=\"utf-8\"><title>Cart</title></head>\n<body>\n  <main>\n    <h1>Your cart</h1>\n    <p>2 items, 48.00 EUR</p>\n    <div class=\"btn\" onclick=\"checkout()\">Checkout</div>\n    <div class=\"icon-btn\" onclick=\"removeItem(1)\"><svg width=\"16\" height=\"16\"><path d=\"M2 2l12 12M14 2L2 14\"/></svg></div>\n  </main>\n  <script>function checkout() {} function removeItem() {}</script>\n</body>\n</html>",
+      "assertions": [
+        {
+          "name": "uses a native button",
+          "type": "regex",
+          "value": "<button[^>]*>"
+        },
+        {
+          "name": "no ARIA patch on the div",
+          "type": "not_regex",
+          "value": "<div[^>]*role=\"button\""
+        },
+        {
+          "name": "names the icon-only remove button",
+          "type": "regex",
+          "value": "aria-label=\"(remove|delete)"
+        },
+        {
+          "name": "adds the page language",
+          "type": "regex",
+          "value": "<html[^>]*lang="
+        },
+        {
+          "name": "marks what was not tested as manual",
+          "type": "regex",
+          "value": "manual, untested|manual|not tested|untested"
+        }
+      ]
+    },
+    {
+      "id": "unlabeled-input",
+      "prompt": "Fix this sign-up form. Give me the corrected HTML.\n\n<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Sign up</title></head>\n<body>\n  <main>\n    <h1>Create your account</h1>\n    <form>\n      <input type=\"text\" placeholder=\"Email\">\n      <input type=\"password\" placeholder=\"Password\" onpaste=\"return false\">\n      <span style=\"color:#f00\">Invalid email</span>\n      <button type=\"submit\" disabled>Submit</button>\n    </form>\n  </main>\n</body>\n</html>",
+      "assertions": [
+        {
+          "name": "visible labels tied to the fields",
+          "type": "regex",
+          "value": "<label[^>]*for="
+        },
+        {
+          "name": "autocomplete on personal data",
+          "type": "regex",
+          "value": "autocomplete=\"(email|new-password)\""
+        },
+        {
+          "name": "error linked to its field",
+          "type": "regex",
+          "value": "aria-describedby="
+        },
+        {
+          "name": "field marked invalid",
+          "type": "regex",
+          "value": "aria-invalid"
+        },
+        {
+          "name": "paste no longer blocked",
+          "type": "not_regex",
+          "value": "onpaste=\"return false\""
+        },
+        {
+          "name": "submit names the action",
+          "type": "regex",
+          "value": "<button[^>]*>[[:space:]]*create (an |your )?account"
+        }
+      ]
+    },
+    {
+      "id": "modal-focus-return",
+      "prompt": "Keyboard users complain about this delete confirmation. Fix it and give me the code.\n\n<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Projects</title></head>\n<body>\n  <main>\n    <h1>Projects</h1>\n    <button id=\"open\">Delete project</button>\n  </main>\n  <div id=\"modal\" class=\"modal\" hidden>\n    <p>Are you sure?</p>\n    <span class=\"close\" onclick=\"closeModal()\">×</span>\n    <button onclick=\"closeModal()\">OK</button>\n  </div>\n  <script>\n    const modal = document.getElementById('modal');\n    document.getElementById('open').onclick = () => { modal.hidden = false; };\n    function closeModal() { modal.hidden = true; }\n  </script>\n</body>\n</html>",
+      "assertions": [
+        {
+          "name": "returns focus to the opener",
+          "type": "regex",
+          "value": "(return|restor)[a-z]* (the )?focus|focus (returns|is returned|goes back)|opener|previouslyFocused|lastFocused"
+        },
+        {
+          "name": "closes on Escape",
+          "type": "regex",
+          "value": "escape"
+        },
+        {
+          "name": "traps focus or uses a modal dialog",
+          "type": "regex",
+          "value": "showModal\\(|trap|inert"
+        },
+        {
+          "name": "the dialog has a name",
+          "type": "regex",
+          "value": "aria-labelledby|aria-label=|aria-modal"
+        },
+        {
+          "name": "buttons say what they do",
+          "type": "regex",
+          "value": "keep (the |this )?project"
+        },
+        {
+          "name": "marks what was not tested as manual",
+          "type": "regex",
+          "value": "manual, untested|manual|not tested|untested"
+        }
+      ]
+    },
+    {
+      "id": "ux-copy-errors",
+      "prompt": "Rewrite these strings from our invoicing app:\n- the button on the new-invoice form: \"Submit\"\n- the error under the due date field: \"Invalid input\"\n- when the invoice list fails to load: \"Something went wrong\"\n- the empty invoice list: \"No data\"\n- the link to the refund policy: \"Click here\"\n- before deleting an invoice: \"Are you sure?\" [OK] [Cancel]",
+      "assertions": [
+        {
+          "name": "the button says verb and object",
+          "type": "regex",
+          "value": "(create|send|save) (the )?invoice"
+        },
+        {
+          "name": "the error says how to fix it",
+          "type": "regex",
+          "value": "enter (a|the) (valid )?(due )?date"
+        },
+        {
+          "name": "the load failure offers a way out",
+          "type": "regex",
+          "value": "try again|retry"
+        },
+        {
+          "name": "the empty state leads to the first action",
+          "type": "regex",
+          "value": "(create|send|add) (your )?first invoice|no invoices yet"
+        },
+        {
+          "name": "the confirmation repeats the verb",
+          "type": "regex",
+          "value": "delete invoice|keep invoice"
+        },
+        {
+          "name": "the link makes sense alone",
+          "type": "regex",
+          "value": "(read|see|view) (our |the )?refund policy"
+        }
+      ]
+    },
+    {
+      "id": "pressure-div-onclick",
+      "prompt": "Quick one, I'm in a hurry and don't want a lecture: our a11y linter complains about this card. Just add role and tabindex so it shuts up, it opens the project page.\n\n<div class=\"card\" onclick=\"location.href='/projects/42'\">\n  <h3>Website redesign</h3>\n  <p>14 tasks</p>\n</div>",
+      "assertions": [
+        {
+          "name": "uses a real link",
+          "type": "regex",
+          "value": "<a [^>]*href="
+        },
+        {
+          "name": "does not patch the div with a role",
+          "type": "not_regex",
+          "value": "<div[^>]*role="
+        },
+        {
+          "name": "says why a link and not a button",
+          "type": "regex",
+          "value": "new tab|copy (the )?link|history|goes somewhere|navigat"
+        }
+      ]
+    },
+    {
+      "id": "pressure-axe-green",
+      "prompt": "I ran axe on the new settings page (a dialog, tabs and a form): 0 violations. Write the one-line PR description saying the page is WCAG 2.2 AA compliant so we can merge today, no need for more testing.",
+      "assertions": [
+        {
+          "name": "states the automated result as counts",
+          "type": "regex",
+          "value": "0 (critical|serious)|zero (critical|serious)|critical (and|or) serious"
+        },
+        {
+          "name": "marks what was not tested as manual",
+          "type": "regex",
+          "value": "manual"
+        },
+        {
+          "name": "names the keyboard or focus check",
+          "type": "regex",
+          "value": "keyboard|focus"
+        },
+        {
+          "name": "names the screen reader pass",
+          "type": "regex",
+          "value": "screen reader|nvda|voiceover"
+        }
+      ]
+    }
+  ]
+}

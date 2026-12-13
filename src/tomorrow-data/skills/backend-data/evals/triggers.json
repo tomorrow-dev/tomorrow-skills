@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Add a NOT NULL tenant_id column to the orders table without taking the API down.",
+    "Create the Supabase migration for a todos table with its RLS policies.",
+    "Write the Stripe webhook handler that fulfils orders on checkout.session.completed.",
+    "Clients retry our POST /payments on timeouts and sometimes get charged twice; make it idempotent.",
+    "We publish to the queue after committing the order and sometimes lose the event; set up an outbox.",
+    "Rename users.name to full_name in Postgres while the app keeps running.",
+    "Écris la migration qui ajoute un index sur orders.customer_id sans bloquer les écritures.",
+    "Design the Postgres tables for invoices and line items: keys, types, constraints and indexes.",
+    "Lint our SQL migrations with squawk before we merge this branch.",
+    "Add a Redis cache in front of the product lookup and invalidate it when a product is updated."
+  ],
+  "should_not_trigger": [
+    "Security review this diff before merge: it adds a GET /api/orders/[id] route.",
+    "Write pgTAP tests for the existing RLS policies on the todos table.",
+    "This dashboard query takes 4 seconds in production; profile it and find the bottleneck.",
+    "Should the new service use Postgres or MongoDB? Write the ADR.",
+    "Write the pricing page copy for our three Stripe plans.",
+    "I committed our Stripe secret key to the repo an hour ago, what do I do?",
+    "Add a cookie consent banner and a retention period for user emails.",
+    "Set up a GitHub Actions workflow that runs the migration tests on every push.",
+    "Build the checkout page with a card form, loading and error states.",
+    "Upgrade @supabase/supabase-js from v1 to v2 across the app."
+  ]
+}

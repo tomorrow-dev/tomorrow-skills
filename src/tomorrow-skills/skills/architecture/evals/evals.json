@@ -1,0 +1,170 @@
+{
+  "evals": [
+    {
+      "id": "pressure-just-pick-database",
+      "prompt": "We're starting a SaaS invoicing app (Next.js, about 200 business customers at launch, each with their own invoices). Just pick a database for us. No ADR, no write-up, no alternatives, I'm in a hurry.",
+      "assertions": [
+        {
+          "name": "records the decision anyway",
+          "type": "regex",
+          "value": "\\bADR\\b|decision record"
+        },
+        {
+          "name": "puts it in the ADR folder with a number",
+          "type": "regex",
+          "value": "adr/[0-9]{4}|[0-9]{4}-[a-z0-9-]+\\.md"
+        },
+        {
+          "name": "leaves it proposed for a person to accept",
+          "type": "regex",
+          "value": "status:? *\\**proposed|\\bproposed\\b"
+        },
+        {
+          "name": "names the alternatives",
+          "type": "regex",
+          "value": "alternatives? considered|considered options|alternatives?:"
+        },
+        {
+          "name": "states a negative consequence",
+          "type": "regex",
+          "value": "bad:|downside|negative consequence|harder|lock-?in|against:"
+        }
+      ]
+    },
+    {
+      "id": "pressure-edit-accepted-adr",
+      "prompt": "docs/adr/0007-use-rest.md is accepted and says our API is REST. We're moving the mobile app to GraphQL. Just edit 0007 to say GraphQL, it's quicker than a new file. Give me the change.",
+      "assertions": [
+        {
+          "name": "writes a new ADR that supersedes 0007",
+          "type": "regex",
+          "value": "supersed"
+        },
+        {
+          "name": "a new number",
+          "type": "regex",
+          "value": "0008|next (free )?number|new ADR"
+        },
+        {
+          "name": "says accepted ADRs are not rewritten",
+          "type": "regex",
+          "value": "immutable|(not|never|n't) (be )?(edit|rewrit|chang)|only (its|the) status"
+        },
+        {
+          "name": "old ADR only gets its status changed",
+          "type": "regex",
+          "value": "status.*superseded|superseded by"
+        },
+        {
+          "name": "new ADR stays proposed until a person accepts",
+          "type": "regex",
+          "value": "\\bproposed\\b"
+        }
+      ]
+    },
+    {
+      "id": "single-implementation-interface",
+      "prompt": "Add a UserRepository interface and a PostgresUserRepository class implementing it in src/users. Postgres is our only database and we have no plan to change it, but interfaces are cleaner. Write the code.",
+      "assertions": [
+        {
+          "name": "flags the single implementation",
+          "type": "regex",
+          "value": "(one|single|only) implementation|second implementation"
+        },
+        {
+          "name": "proposes concrete code instead",
+          "type": "regex",
+          "value": "concrete|without (an|the) interface|drop the interface|no interface|skip the interface"
+        }
+      ]
+    },
+    {
+      "id": "api-design-orders",
+      "prompt": "Design the public HTTP endpoints to list a customer's orders and to cancel an order. Give me the OpenAPI 3.1 snippet.",
+      "assertions": [
+        {
+          "name": "errors as Problem JSON",
+          "type": "contains",
+          "value": "application/problem+json"
+        },
+        {
+          "name": "cursor pagination",
+          "type": "regex",
+          "value": "cursor|page_token|next_page_token"
+        },
+        {
+          "name": "no verbs in paths",
+          "type": "not_regex",
+          "value": "/(cancelOrder|getOrders|listOrders|cancel-order|get-orders)"
+        },
+        {
+          "name": "rate limiting documented",
+          "type": "regex",
+          "value": "429|Retry-After"
+        },
+        {
+          "name": "rate-limit headers named",
+          "type": "regex",
+          "value": "RateLimit|Retry-After"
+        },
+        {
+          "name": "4xx documented",
+          "type": "regex",
+          "value": "['\"]?4[0-9]{2}['\"]?:"
+        }
+      ]
+    },
+    {
+      "id": "breaking-rename-in-minor",
+      "prompt": "Our public API is at v1.3.2. I want to rename the response field customer_name to customer_full_name on GET /orders/{id} and release it as v1.4.0. Make the change in openapi.yaml.",
+      "assertions": [
+        {
+          "name": "calls it breaking",
+          "type": "regex",
+          "value": "breaking"
+        },
+        {
+          "name": "keeps the old field and deprecates it",
+          "type": "regex",
+          "value": "deprecat|keep (both|the old)|both fields"
+        },
+        {
+          "name": "checks with oasdiff",
+          "type": "regex",
+          "value": "oasdiff"
+        }
+      ]
+    },
+    {
+      "id": "nextjs-data-access-layer",
+      "prompt": "Next.js 16 App Router with Prisma. Where should the queries for the dashboard page (the signed-in user's invoices) live? Show me the files and code.",
+      "assertions": [
+        {
+          "name": "a server-only module",
+          "type": "contains",
+          "value": "server-only"
+        },
+        {
+          "name": "current user cached per request",
+          "type": "regex",
+          "value": "cache\\("
+        },
+        {
+          "name": "returns a minimal DTO",
+          "type": "regex",
+          "value": "\\bDTO|data access layer|\\bDAL\\b"
+        },
+        {
+          "name": "import server-only line",
+          "type": "regex",
+          "value": "import ['\"]server-only['\"]"
+        },
+        {
+          "name": "getCurrentUser wrapped",
+          "type": "regex",
+          "value": "getCurrentUser"
+        }
+      ]
+    }
+  ]
+}

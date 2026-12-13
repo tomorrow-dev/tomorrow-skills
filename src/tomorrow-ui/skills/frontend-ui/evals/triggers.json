@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Build the settings page in app/settings/page.tsx with our shadcn components.",
+    "Fais-le beau : le dashboard a l'air d'un template.",
+    "Restyle the pricing section in PricingSection.vue, it looks generic.",
+    "Add dark mode to the Svelte app, the cards stay white.",
+    "Make this signup form look designed, not like raw browser inputs.",
+    "Propose a visual direction and a colour palette for our new booking app.",
+    "The sidebar in Sidebar.jsx overlaps the content on mobile, fix the layout.",
+    "Add a skeleton loading state and an empty state to the invoices table.",
+    "Take screenshots of /checkout at phone and desktop widths and tell me what looks off.",
+    "Review the UI of this pull request: spacing, typography, consistency."
+  ],
+  "should_not_trigger": [
+    "Run an accessibility audit with axe on the checkout and fix the WCAG violations.",
+    "The product page has an LCP of 5 seconds, make it load faster.",
+    "Write a Playwright end-to-end test for the signup journey.",
+    "The Dashboard component throws 'Cannot read properties of undefined' on load, find why.",
+    "Add a route handler app/api/orders/route.ts that returns the orders as JSON.",
+    "Write the marketing copy and meta description for the landing page.",
+    "Build the onboarding screen of our Expo React Native app.",
+    "Rename the userId prop to accountId across the React components.",
+    "Configure ESLint and Prettier for our .tsx files.",
+    "Which state management library should we use for the React app, Zustand or Redux?"
+  ]
+}

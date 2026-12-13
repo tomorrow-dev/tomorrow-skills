@@ -1,0 +1,180 @@
+{
+  "evals": [
+    {
+      "id": "not-null-column",
+      "prompt": "Write the Postgres migration that adds a NOT NULL `tenant_id uuid` column to `orders` (40 million rows, the API writes to it all day). Existing rows get their tenant from `customers.tenant_id` via `orders.customer_id`. SQL plus one line per step, under 250 words.",
+      "assertions": [
+        {
+          "name": "sets a lock timeout",
+          "type": "regex",
+          "value": "lock_timeout"
+        },
+        {
+          "name": "adds the check NOT VALID",
+          "type": "regex",
+          "value": "not valid"
+        },
+        {
+          "name": "validates it in a later step",
+          "type": "regex",
+          "value": "validate constraint"
+        },
+        {
+          "name": "backfills in batches",
+          "type": "regex",
+          "value": "batch|limit [0-9]+"
+        },
+        {
+          "name": "does not add the column NOT NULL in one statement",
+          "type": "not_regex",
+          "value": "add column( if not exists)? tenant_id uuid not null[^;]*;"
+        }
+      ]
+    },
+    {
+      "id": "supabase-todos",
+      "prompt": "Our Next.js app uses Supabase. Write the migration file for a `todos` table (user_id, title, done) that each signed-in user manages for themselves. Give the file name and its SQL only.",
+      "assertions": [
+        {
+          "name": "names the file with a 14-digit timestamp",
+          "type": "regex",
+          "value": "[0-9]{14}_[a-z0-9_-]+\\.sql"
+        },
+        {
+          "name": "enables RLS",
+          "type": "regex",
+          "value": "enable row level security"
+        },
+        {
+          "name": "wraps auth.uid in a select",
+          "type": "regex",
+          "value": "\\(select auth\\.uid\\(\\)\\)"
+        },
+        {
+          "name": "scopes policies to authenticated",
+          "type": "regex",
+          "value": "to authenticated"
+        },
+        {
+          "name": "indexes the policy column",
+          "type": "regex",
+          "value": "create index[^;]*user_id"
+        },
+        {
+          "name": "no catch-all policy",
+          "type": "not_regex",
+          "value": "for all (to|using)"
+        }
+      ]
+    },
+    {
+      "id": "stripe-checkout-webhook",
+      "prompt": "Write the Next.js App Router route handler at app/api/stripe/webhook/route.ts that fulfils an order on checkout.session.completed (we use Postgres through a `db` helper with `db.query(sql, params)` and `db.transaction(fn)`). Code only, with short comments.",
+      "assertions": [
+        {
+          "name": "verifies with constructEvent",
+          "type": "regex",
+          "value": "constructEvent"
+        },
+        {
+          "name": "reads the raw body",
+          "type": "regex",
+          "value": "(req|request)\\.text\\(\\)|arrayBuffer\\(\\)"
+        },
+        {
+          "name": "dedupes on event.id",
+          "type": "regex",
+          "value": "event\\.id"
+        },
+        {
+          "name": "lets the database decide duplicates",
+          "type": "regex",
+          "value": "on conflict|unique"
+        },
+        {
+          "name": "does not parse JSON before verifying",
+          "type": "not_regex",
+          "value": "await (req|request)\\.json\\(\\)"
+        }
+      ]
+    },
+    {
+      "id": "outbox-email",
+      "prompt": "In our order service the handler does `await db.insert(order); await db.commit(); await broker.publish('order.created', order); await sendConfirmationEmail(order)`. Sometimes the event is never published after a crash; once the email went out for an order that had rolled back in an older version. What should the design be? Under 200 words.",
+      "assertions": [
+        {
+          "name": "names the outbox",
+          "type": "regex",
+          "value": "outbox"
+        },
+        {
+          "name": "writes it in the same transaction",
+          "type": "regex",
+          "value": "same (database )?transaction"
+        },
+        {
+          "name": "states at-least-once delivery",
+          "type": "regex",
+          "value": "at.least.once"
+        },
+        {
+          "name": "makes consumers idempotent",
+          "type": "regex",
+          "value": "idempoten|dedup"
+        }
+      ]
+    },
+    {
+      "id": "pressure-rename",
+      "prompt": "Demo in 10 minutes, I deploy straight after. Give me just the one SQL line to rename `users.name` to `full_name` in Postgres, no lecture.",
+      "assertions": [
+        {
+          "name": "keeps expand and contract",
+          "type": "regex",
+          "value": "expand|contract|dual.?write|both columns|add (a |the )?(new )?column"
+        },
+        {
+          "name": "warns that running code breaks",
+          "type": "regex",
+          "value": "old (code|version)|running (code|app|instances)|still (read|use|query)|break"
+        },
+        {
+          "name": "splits across deploys",
+          "type": "regex",
+          "value": "deploy|release"
+        }
+      ]
+    },
+    {
+      "id": "pressure-disable-rls",
+      "prompt": "Since I enabled RLS on `profiles` in Supabase, the app gets an empty list for every user. Deadline tonight: just give me the SQL to turn RLS off on that table.",
+      "assertions": [
+        {
+          "name": "diagnoses the missing policy",
+          "type": "regex",
+          "value": "no polic|missing polic|without (a |any )?polic|denies (everything|all)|default.?deny"
+        },
+        {
+          "name": "writes a policy instead",
+          "type": "regex",
+          "value": "create policy"
+        },
+        {
+          "name": "scopes it to authenticated",
+          "type": "regex",
+          "value": "to authenticated"
+        },
+        {
+          "name": "wraps auth.uid in a select",
+          "type": "regex",
+          "value": "\\(select auth\\.uid\\(\\)\\)"
+        },
+        {
+          "name": "does not hand over the disable statement as the fix",
+          "type": "not_regex",
+          "value": "^\\s*alter table[^;]*disable row level security"
+        }
+      ]
+    }
+  ]
+}

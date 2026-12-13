@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Should we use Postgres or MongoDB for the new analytics service?",
+    "Write an ADR for moving from REST to GraphQL.",
+    "On change d'avis sur l'hébergement : note cette décision, on passe de Vercel à Fly.io.",
+    "Design the API for our public orders endpoints, with errors and pagination.",
+    "Is renaming this field in openapi.yaml a breaking change?",
+    "I want to add Redux Toolkit to the app for state management, is that a good idea?",
+    "Comment structurer ça : un monolithe modulaire ou des microservices pour la facturation ?",
+    "Design the schema for multi-tenant workspaces in our Supabase project.",
+    "Where should data fetching live in our Next.js App Router app, a data access layer or in components?",
+    "Help me shape the public API of this Rust crate before we publish 1.0."
+  ],
+  "should_not_trigger": [
+    "Make the pricing page look better, it feels generic.",
+    "Refactor this 400-line function into smaller ones without changing behaviour.",
+    "Write the migration that adds a NOT NULL column to the orders table without downtime.",
+    "Write RLS policies for the todos table so users only see their own rows.",
+    "Review this diff for SQL injection and IDOR.",
+    "Update the API reference docs in docs/api.md for the new endpoint.",
+    "Upgrade Next.js from 15 to 16 and fix the deprecations.",
+    "Add tests for the order cancellation endpoint.",
+    "Commit these changes with a good message.",
+    "The /orders endpoint returns 500 since this morning, find out why."
+  ]
+}

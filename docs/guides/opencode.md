@@ -33,7 +33,7 @@ skill, and a plugin that runs the guard before the `bash` tool. This guide takes
    tomorrow-skills setup
    ```
 
-The install links every package of `dist/opencode/`: the core and all five modules. Each entry is a symlink into
+The install links every package of `dist/opencode/`: the core and all six modules. Each entry is a symlink into
 the clone; an existing entry that is not a symlink is left alone and reported as `skip`.
 
 ## What opencode gets

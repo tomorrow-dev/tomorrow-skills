@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Projects</title></head>
+<body>
+  <main>
+    <h1>Projects</h1>
+    <button id="open">Delete project</button>
+  </main>
+  <div id="modal" class="modal" hidden>
+    <p>Are you sure?</p>
+    <span class="close" onclick="closeModal()">×</span>
+    <button onclick="closeModal()">OK</button>
+  </div>
+  <script>
+    const modal = document.getElementById('modal');
+    document.getElementById('open').onclick = () => { modal.hidden = false; };
+    function closeModal() { modal.hidden = true; }
+  </script>
+</body>
+</html>

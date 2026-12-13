@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Add a confirmation modal before deleting a project, and make sure keyboard users can use it.",
+    "Build the sign-up form with email, password and inline validation errors.",
+    "Our custom dropdown can't be used with the keyboard, fix it.",
+    "Rends ce formulaire de paiement accessible.",
+    "Is this page WCAG 2.2 AA? Run an accessibility audit on http://localhost:3000/checkout.",
+    "Rewrite the error messages and button labels on the settings page so they're clearer.",
+    "Do a heuristic UX review of the onboarding flow and rate the problems.",
+    "The toast after saving isn't read by the screen reader.",
+    "Implement accessible tabs in components/Tabs.tsx.",
+    "Le contraste des boutons est trop faible et le focus ne se voit pas, corrige."
+  ],
+  "should_not_trigger": [
+    "Pick a colour palette and typography for the new landing page.",
+    "Take screenshots of the dashboard at mobile and desktop widths in dark mode.",
+    "Write the hero headline and pricing copy for the marketing site.",
+    "Set up Playwright end-to-end tests for the checkout journey.",
+    "The product page takes 5 seconds to load, make it faster.",
+    "Validate the signup request body on the API route with zod.",
+    "Write the README section that explains how to install the CLI.",
+    "Add a NOT NULL column to the users table without downtime.",
+    "Make the cards grid responsive with Tailwind.",
+    "Design the database schema for invoices and their line items."
+  ]
+}
