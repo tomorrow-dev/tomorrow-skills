@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # diff-after-agent.sh <base> [allowed path prefix...]
 # What changed since <base> (commits, worktree, untracked), after a subagent reported success.
+# Changes already in the worktree before the delegation count too: start clean, or baseline them first.
 # Exit: 0 changes in scope; 1 nothing changed; 2 changes outside the allowed paths; 64 usage or not git.
 set -uo pipefail
 
-usage() { sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//'; }
 case "${1:-}" in -h | --help) usage; exit 0 ;; "") usage >&2; exit 64 ;; esac
 base=$1
 shift
