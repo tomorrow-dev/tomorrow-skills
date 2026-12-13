@@ -11,7 +11,7 @@
 # description and names the one it would load; auto needs >= 0.8 on should_trigger, <= 0.2 on the rest.
 
 # The skills written before ADR 0038, exempt until their hub batch converts them (docs/backlog.md 3.0.0).
-SKILLS_LEGACY=" adr debug design docs execute finish frame grill plan ready review spec tdd to-tickets triage
+SKILLS_LEGACY=" adr debug design docs execute finish frame grill plan ready review spec to-tickets triage
   devops legacy org security ui "
 SKILL_MAX_LINES=120
 SKILL_MAX_DESC=1024

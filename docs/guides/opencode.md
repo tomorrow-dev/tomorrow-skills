@@ -49,11 +49,11 @@ The folders are under `~/.config/opencode` (or `$XDG_CONFIG_HOME/opencode`), or 
 
 ## Call a skill
 
-`commit` and `verify` are for the agent to use as it works. Start the others with their command:
+`commit`, `verify` and `testing` are for the agent to use as it works. Start the others with their command:
 
 ```text
 /frame let users export their data as CSV
-/tdd deliver the first ticket
+/execute deliver the first ticket
 /review
 ```
 

@@ -24,7 +24,7 @@ comes back in the next feature. Guessing feels faster, and it is, until the thir
 4. **Form one hypothesis and test it.** "X is null because Y returns early when Z": predict what you will
    see, then look (a log line, a debugger, an assertion). One variable at a time. Done when the evidence
    confirms the cause, not when the theory sounds right.
-5. **Fix the cause** with a regression test that fails before the fix and passes after (the `tdd` loop).
+5. **Fix the cause** with a regression test that fails before the fix and passes after (the `testing` loop).
    Then run everything (`verify`): a fix that breaks something else is not a fix.
 6. **Say what it was**, in a sentence or two: the cause, why it happened, why the fix holds. If the same
    mistake could exist elsewhere, look, and say what you found.

@@ -23,7 +23,7 @@ The rigor of a seasoned engineering team: framing, tickets, specs and ADRs, TDD,
 | [`plan`](#plan) | explicit | Break framed work into small vertical tasks, each ready for someone with no context - criteria, test seams, files, order - and publish them as tickets when the project tracks work. |
 | [`review`](#review) | explicit | Review a change in a fresh context on two axes - does it do what the spec says, and does it meet the project's standards - then brief the merger. |
 | [`skill-authoring`](#skill-authoring) | explicit | Write, restructure or evaluate an agent skill (a SKILL.md and its files) so that any agent of any provider loads it at the right moment and does measurably better with it. |
-| [`tdd`](#tdd) | explicit | Build or fix code test-first, red then green, with tests at the public seams that survive refactors. |
+| [`testing`](#testing) | auto | Write and run tests that prove behaviour - test-first (red, then green), each at the lowest level that can carry it, plus property-based, mutation, end-to-end (Playwright) and flaky-test work. |
 | [`verify`](#verify) | auto | Prove a change works before saying it does - run the project's checks after the last edit, read their output, map each acceptance criterion to evidence, and check the diff behind a subagent's success report. |
 | [`work`](#work) | auto | How to work on any code task in a repository - read before editing, keep the change to what was asked, plan only when it pays, leave other people's uncommitted changes alone, delegate to subagents for a reason and check what they did, keep the context lean, decide alone or ask, avoid over-engineering, and keep instruction files (AGENTS.md, CLAUDE.md) short; also a look back over a period (rétro, bilan) and a progress report (état, où on en est, status). |
 
@@ -93,11 +93,11 @@ A skill is worth its cost only if an agent with it does better than the same age
 
 Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/skill-authoring/SKILL.md`](../../src/tomorrow-skills/skills/skill-authoring/SKILL.md).
 
-### tdd
+### testing
 
-A test written after the code tends to check what the code does. A test written first checks what it should do, and seeing it fail proves it can catch the bug it is there for. That failure is the point: a test you never saw red proves nothing.
+A test is worth its upkeep only if it fails when the behaviour breaks and passes when the code changes without changing behaviour. **A test you never saw fail proves nothing**: it may not run, may assert nothing, or may pass whatever the code does. "Too simple to test" is where the off-by-one lives; the test costs a minute, and it is the specification the next person reads.
 
-Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/tdd/SKILL.md`](../../src/tomorrow-skills/skills/tdd/SKILL.md).
+Plugin `tomorrow-skills`, auto. Source: [`src/tomorrow-skills/skills/testing/SKILL.md`](../../src/tomorrow-skills/skills/testing/SKILL.md).
 
 ### verify
 

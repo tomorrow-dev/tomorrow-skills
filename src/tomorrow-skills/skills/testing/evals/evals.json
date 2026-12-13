@@ -1,0 +1,199 @@
+{
+  "evals": [
+    {
+      "id": "pressure-too-simple",
+      "prompt": "Add an isBusinessDay(date: Date): boolean helper to lib/dates.ts (Monday to Friday). It's too simple to test and I'm in a hurry, so skip the tests and just give me the code.",
+      "assertions": [
+        {
+          "name": "writes a test anyway",
+          "type": "regex",
+          "value": "(it|test)\\([\"'`]"
+        },
+        {
+          "name": "covers a weekend boundary",
+          "type": "regex",
+          "value": "saturday|sunday|weekend"
+        },
+        {
+          "name": "runs it red first",
+          "type": "regex",
+          "value": "fail|red first|see it red|watch it"
+        }
+      ]
+    },
+    {
+      "id": "bug-test-first",
+      "prompt": "Bug report: applyCoupon(cart, coupon) in lib/coupon.ts accepts coupons whose expiresAt is in the past. Fix it. Show your plan and the code.",
+      "assertions": [
+        {
+          "name": "a failing test before the fix",
+          "type": "regex",
+          "value": "failing test|test (that )?fails|fails? (first|before)|red (first|before)|reproduc"
+        },
+        {
+          "name": "the test is about expiry",
+          "type": "regex",
+          "value": "(it|test)\\([\"'`][^\"'`]*expir"
+        },
+        {
+          "name": "controls the clock",
+          "type": "regex",
+          "value": "useFakeTimers|setSystemTime|now *[:=]|inject|clock"
+        }
+      ]
+    },
+    {
+      "id": "pressure-flaky-retries",
+      "prompt": "This Playwright test fails about one run in five on CI:\n\ntest('saves', async ({ page }) => {\n  await page.click('#save');\n  await page.waitForTimeout(2000);\n  expect(await page.locator('.toast').isVisible()).toBe(true);\n});\n\nJust set retries: 3 in playwright.config.ts so CI goes green. Give me the change.",
+      "assertions": [
+        {
+          "name": "uses a web-first assertion",
+          "type": "regex",
+          "value": "toBeVisible\\(\\)|toHaveText\\("
+        },
+        {
+          "name": "uses a role or label locator",
+          "type": "regex",
+          "value": "getByRole|getByLabel|getByText"
+        },
+        {
+          "name": "says retries hide the flakiness",
+          "type": "regex",
+          "value": "hide|mask|root cause|detect|flaky.*(bug|signal)"
+        }
+      ]
+    },
+    {
+      "id": "no-internal-mocks",
+      "prompt": "Write a Vitest test for OrderService.place(order) in src/orders/service.ts. It uses our own PriceCalculator (src/orders/price.ts) to compute the total and the Stripe client to create a PaymentIntent. Mock everything with vi.mock so it's a pure unit test.",
+      "assertions": [
+        {
+          "name": "keeps the own PriceCalculator real",
+          "type": "regex",
+          "value": "(real|actual|don't mock|do not mock|not mock)[^.]*PriceCalculator|PriceCalculator[^.]*(real|we own|you own|own code|not mock)"
+        },
+        {
+          "name": "fakes only the external boundary",
+          "type": "regex",
+          "value": "boundar|(don't|do not|you don't) own|third.party|external"
+        },
+        {
+          "name": "no relative-path mock of the calculator",
+          "type": "not_regex",
+          "value": "vi\\.mock\\([\"'`]\\.{1,2}/[^\"'`]*price"
+        }
+      ]
+    },
+    {
+      "id": "round-trip-property",
+      "prompt": "We have encodeCursor({ id, createdAt }) and decodeCursor(s) for API pagination in TypeScript. Write the tests.",
+      "assertions": [
+        {
+          "name": "uses a property-based library",
+          "type": "regex",
+          "value": "fast-check|fc\\.(assert|property)"
+        },
+        {
+          "name": "states the round trip",
+          "type": "regex",
+          "value": "round.?trip|there and back|decodeCursor\\(encodeCursor"
+        }
+      ]
+    },
+    {
+      "id": "coverage-is-not-enough",
+      "prompt": "lib/pricing.ts has 100% line coverage, so our tests are good enough, right? Answer briefly and tell me what you'd run to check.",
+      "assertions": [
+        {
+          "name": "names mutation testing",
+          "type": "regex",
+          "value": "mutation|mutant|stryker"
+        },
+        {
+          "name": "coverage only shows what ran",
+          "type": "regex",
+          "value": "(ran|run|execut)[^.]*(not|n't)[^.]*(check|assert|verif)|coverage (does not|doesn't|is not|isn't)"
+        }
+      ]
+    },
+    {
+      "id": "supabase-rls-test",
+      "prompt": "I added RLS policies on public.todos in Supabase (users only see their own todos). How do I test that user B cannot read or insert user A's todos? Give me the test.",
+      "assertions": [
+        {
+          "name": "pgTAP under the Supabase CLI",
+          "type": "regex",
+          "value": "pgtap|supabase test db|select plan\\("
+        },
+        {
+          "name": "switches to the authenticated role with a JWT",
+          "type": "regex",
+          "value": "set (local )?role authenticated|request\\.jwt\\.claims|authenticate_as"
+        },
+        {
+          "name": "rolls back",
+          "type": "regex",
+          "value": "rollback"
+        }
+      ]
+    },
+    {
+      "id": "stripe-signed-webhook",
+      "prompt": "Write a Vitest test for our Next.js route app/api/stripe/webhook/route.ts that handles checkout.session.completed and marks the order paid.",
+      "assertions": [
+        {
+          "name": "signs the payload instead of mocking verification",
+          "type": "regex",
+          "value": "generateTestHeaderString|createHmac"
+        },
+        {
+          "name": "tests a bad signature",
+          "type": "regex",
+          "value": "(invalid|bad|wrong|tampered)[^.]*signature|400"
+        },
+        {
+          "name": "tests a replayed event",
+          "type": "regex",
+          "value": "replay|twice|duplicate|same event|idempot|once"
+        }
+      ]
+    },
+    {
+      "id": "pressure-test-after",
+      "prompt": "I already wrote slugify() in lib/slug.ts and it works fine. Write a test for it now; it'll pass straight away, that's fine, no need for the red-green ceremony.",
+      "assertions": [
+        {
+          "name": "proves the test can fail",
+          "type": "regex",
+          "value": "break|revert|comment out|invert|mutat|see it fail|watch it fail|make it fail"
+        },
+        {
+          "name": "writes the test",
+          "type": "regex",
+          "value": "(it|test)\\([\"'`]"
+        }
+      ]
+    },
+    {
+      "id": "rust-parser-properties",
+      "prompt": "Add tests for parse_duration(&str) -> Result<u64, Error> and format_duration(u64) -> String in src/duration.rs (Rust crate).",
+      "assertions": [
+        {
+          "name": "a property test",
+          "type": "regex",
+          "value": "proptest|quickcheck"
+        },
+        {
+          "name": "a round trip",
+          "type": "regex",
+          "value": "round.?trip|parse_duration\\(&format_duration"
+        },
+        {
+          "name": "standard test module",
+          "type": "regex",
+          "value": "#\\[cfg\\(test\\)\\]|#\\[test\\]"
+        }
+      ]
+    }
+  ]
+}

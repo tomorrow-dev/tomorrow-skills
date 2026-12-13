@@ -18,7 +18,7 @@ owns isolation, scheduling and merging. Its ticket sheet and the project's rules
 ## Steps
 
 1. Take the next unblocked task. Restate its criteria in a line. Done when you can name its first test.
-2. Deliver it with `tdd` (`debug` when something fails for a reason you cannot explain).
+2. Deliver it with `testing` (`debug` when something fails for a reason you cannot explain).
    - **Inline** for small or tightly coupled tasks.
    - **One fresh subagent per task** when tasks are independent or context is heavy: give it the task
      text, the files, the criteria and the verification command, not the conversation. Independent tasks
