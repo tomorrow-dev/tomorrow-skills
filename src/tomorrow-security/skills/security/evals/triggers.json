@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Is this diff safe to merge? It adds a /api/users/[id] endpoint.",
+    "Fais un audit de sécurité de la branche avant le merge.",
+    "I accidentally committed our Stripe secret key, what do I do now?",
+    "Review this server action that deletes a project for security issues.",
+    "We're adding SSO and a file upload service, threat model it before we build.",
+    "Is this new npm package safe to add? It has a postinstall script.",
+    "Can a user inject SQL through this search query builder?",
+    "Our agent can read emails and fetch any URL, is that a risk?",
+    "Check our Supabase policies: can a user read other users' rows?",
+    "Run gitleaks and semgrep on this branch and tell me what blocks."
+  ],
+  "should_not_trigger": [
+    "Write unit tests for the password reset flow.",
+    "The login page layout breaks on mobile, fix the CSS.",
+    "Review this pull request for naming and readability.",
+    "Set up a GitHub Actions workflow that runs our tests on every push.",
+    "Add a cookie consent banner and a retention period for user emails.",
+    "The /login endpoint takes two seconds, profile it and make it faster.",
+    "Write the system prompt for our support chatbot.",
+    "Upgrade Next.js from 15 to 16 and fix the breaking changes.",
+    "Write the changelog entry for the new SSO feature.",
+    "The auth integration test fails with a timeout, find out why."
+  ]
+}

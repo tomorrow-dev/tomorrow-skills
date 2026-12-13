@@ -12,7 +12,7 @@
 
 # The skills written before ADR 0038, exempt until their hub batch converts them (docs/backlog.md 3.0.0).
 SKILLS_LEGACY=" adr debug design docs execute finish frame grill plan ready review spec tdd to-tickets triage
-  devops legacy org security ui "
+  devops legacy org ui "
 SKILL_MAX_LINES=120
 SKILL_MAX_DESC=1024
 
