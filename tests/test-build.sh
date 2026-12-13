@@ -27,6 +27,11 @@ allowed-tools: Bash
 
 Commit it.
 MD
+mkdir -p src/tomorrow-skills/skills/commit/evals
+echo "- [ ] done: manual" >src/tomorrow-skills/skills/commit/checklist.md
+printf '{"evals": [{"id": "a", "prompt": "p", "assertions": [{"name": "n", "type": "contains", "value": "v"}]}]}\n' >src/tomorrow-skills/skills/commit/evals/evals.json
+printf '{"should_trigger": [%s], "should_not_trigger": [%s]}\n' "$(printf '"t%s",' 1 2 3 4 5 6 7; echo '"t8"')" \
+  "$(printf '"n%s",' 1 2 3 4 5 6 7; echo '"n8"')" >src/tomorrow-skills/skills/commit/evals/triggers.json
 cat >src/tomorrow-skills/agents/reviewer.md <<'MD'
 ---
 name: reviewer

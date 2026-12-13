@@ -3,7 +3,7 @@
 # so check fails on a broken one. A hub is any skill not in SKILLS_LEGACY.
 #
 #   evals/evals.json     {"evals": [{"id", "prompt", "assertions": [{"name", "type", "value"}]}]}
-#                        type: contains, not_contains or regex, on the answer
+#                        type: contains, not_contains, regex or not_regex, on the answer
 #   evals/triggers.json  {"should_trigger": [...], "should_not_trigger": [...]}, near-misses in the second
 #
 # eval asks a fresh headless session (review.sh's headless_*). Behaviour: each prompt with the hub's
@@ -11,8 +11,8 @@
 # description and names the one it would load; auto needs >= 0.8 on should_trigger, <= 0.2 on the rest.
 
 # The skills written before ADR 0038, exempt until their hub batch converts them (docs/backlog.md 3.0.0).
-SKILLS_LEGACY=" adr commit debug design docs execute finish frame grill plan ready retro review spec status tdd to-tickets triage
-  verify devops legacy org security ui "
+SKILLS_LEGACY=" adr debug design docs execute finish frame grill plan ready retro review spec status tdd to-tickets triage
+  devops legacy org security ui "
 SKILL_MAX_LINES=120
 SKILL_MAX_DESC=1024
 
@@ -59,8 +59,8 @@ skill_eval_errors() {
   elif ! jq -e '(.evals | type == "array" and length > 0) and
       all(.evals[]; (.id | type == "string") and (.prompt | type == "string") and (.assertions | length > 0) and
         all(.assertions[]; (.name | type == "string") and (.value | type == "string") and
-          (.type == "contains" or .type == "not_contains" or .type == "regex")))' "$e" >/dev/null 2>&1; then
-    echo "$e: needs evals, each with an id, a prompt and assertions (name, type contains|not_contains|regex, value)"
+          (.type == "contains" or .type == "not_contains" or .type == "regex" or .type == "not_regex")))' "$e" >/dev/null 2>&1; then
+    echo "$e: needs evals, each with an id, a prompt and assertions (name, type contains|not_contains|regex|not_regex, value)"
   fi
   if [ ! -f "$t" ]; then
     echo "$dir: no evals/triggers.json"
@@ -103,6 +103,7 @@ eval_grade() {
     contains) grep -qiF -- "$value" <<<"$1" ;;
     not_contains) ! grep -qiF -- "$value" <<<"$1" ;;
     regex) grep -qiE -- "$value" <<<"$1" ;;
+    not_regex) ! grep -qiE -- "$value" <<<"$1" ;;
   esac
 }
 
