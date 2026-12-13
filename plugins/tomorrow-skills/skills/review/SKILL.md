@@ -30,7 +30,8 @@ standards. A review in the same context as the code is a re-read, and should not
 ## What blocks
 
 A defect (wrong behaviour, a broken criterion, a security hole, data loss, a test that cannot fail), a
-spec or ADR the change contradicts, or a missing test for behaviour it adds. Style the tools do not
+spec or ADR the change contradicts, or a missing test for behaviour it adds. On a screen, a raw native control, a missing state, or no
+screenshots at 1440 and 360 px in light and dark (the `design` skill). Style the tools do not
 enforce and design smells are worth saying, not worth blocking on, unless the project's standards say
 otherwise.
 

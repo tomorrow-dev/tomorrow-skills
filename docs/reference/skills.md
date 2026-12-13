@@ -15,7 +15,7 @@ The rigor of a seasoned engineering team: framing, tickets, specs and ADRs, TDD,
 | [`adr`](#adr) | explicit | Record a hard-to-reverse decision as an ADR in docs/adr, one decision each, never rewritten once accepted. |
 | [`commit`](#commit) | auto | Commit as small Conventional Commits that each build and explain why. |
 | [`debug`](#debug) | explicit | Find the root cause of a bug, a failing test or unexpected behaviour before changing any code, then fix it with a regression test. |
-| [`design`](#design) | explicit | Shape modules and interfaces - deep modules with small interfaces, seams where tests and change happen - or find where an existing codebase's architecture hurts and propose how to improve it. |
+| [`design`](#design) | explicit | Design what people see and what code depends on - give an interface a chosen visual direction, real components and proof in screenshots, or shape modules with small interfaces and find where an architecture hurts. |
 | [`docs`](#docs) | explicit | Bring the living docs in line with what was merged - README, architecture, user-facing changelog, the project's instruction file - or summarise what changed over a period. |
 | [`execute`](#execute) | explicit | Deliver a plan task by task - inline, or one fresh subagent per task with a check between each - test-first, verified, committed. |
 | [`finish`](#finish) | explicit | Close a branch of work - verify, then open a pull request, merge, or push as the project allows, and clean up the worktree and the ticket. |
@@ -47,7 +47,7 @@ Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/debug/S
 
 ### design
 
-Good design is what keeps the next change cheap. The test of a structure is not how it looks today but how much code the next three likely changes will have to touch, and how much of the system someone must understand to make them.
+Good design keeps the next step cheap: for a person, the next thing they want to do on the screen; for a developer, the next change to the code. Both fail the same way, by shipping the first thing that works.
 
 Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/design/SKILL.md`](../../src/tomorrow-skills/skills/design/SKILL.md).
 

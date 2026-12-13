@@ -34,7 +34,8 @@ ticket and the project's rules win over these steps. Questions go to the ticket,
 5. **Write it down** where the next session finds it. M: a short spec (problem, acceptance criteria as
    Given/When/Then, out of scope, test seams) in `docs/specs/<slug>.md` from `spec-template.md`; L: every
    section, and an ADR (`adr`) for each hard-to-reverse choice. `design` helps when the module shape is
-   the question.
+   the question, and on any work that touches a screen: its visual criteria (direction, no raw native
+   control, states, screenshots) go in the spec next to the functional ones.
 
 ## When a human must say yes
 
