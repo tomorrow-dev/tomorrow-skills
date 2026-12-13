@@ -14,7 +14,7 @@ The rigor of a seasoned engineering team: framing, tickets, specs and ADRs, TDD,
 | --- | --- | --- |
 | [`adr`](#adr) | explicit | Record a hard-to-reverse decision as an ADR in docs/adr, one decision each, never rewritten once accepted. |
 | [`commit`](#commit) | auto | Commit as small Conventional Commits that each build, keep structure apart from behaviour, and explain why. |
-| [`debug`](#debug) | explicit | Find the root cause of a bug, a failing test or unexpected behaviour before changing any code, then fix it with a regression test. |
+| [`debug`](#debug) | auto | Find the root cause of a bug before changing code, then fix it at its origin with a regression test seen red then green. |
 | [`design`](#design) | explicit | Design what people see and what code depends on - give an interface a chosen visual direction, real components and proof in screenshots, or shape modules with small interfaces and find where an architecture hurts. |
 | [`docs`](#docs) | explicit | Bring the living docs in line with what was merged - README, architecture, user-facing changelog, the project's instruction file - or summarise what changed over a period. |
 | [`execute`](#execute) | explicit | Deliver a plan task by task - inline, or one fresh subagent per task with a check between each - test-first, verified, committed. |
@@ -43,7 +43,7 @@ Plugin `tomorrow-skills`, auto. Source: [`src/tomorrow-skills/skills/commit/SKIL
 
 **No fix without a root cause.** Reproduce, explain why it happens, then change the code.
 
-Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/debug/SKILL.md`](../../src/tomorrow-skills/skills/debug/SKILL.md).
+Plugin `tomorrow-skills`, auto. Source: [`src/tomorrow-skills/skills/debug/SKILL.md`](../../src/tomorrow-skills/skills/debug/SKILL.md).
 
 ### design
 

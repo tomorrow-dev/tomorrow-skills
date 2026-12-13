@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "TypeError: Cannot read properties of undefined (reading 'id') in checkout, why?",
+    "ça marche pas depuis ce matin, la page des commandes renvoie une 500",
+    "pourquoi ça plante au démarrage ?",
+    "This test fails: expected 42, received 41. Find out why.",
+    "It worked in v1.4 and it's broken in v1.5, find what broke it.",
+    "The login test passes alone but fails when the whole suite runs.",
+    "My fix didn't hold, the duplicate emails are back.",
+    "The e2e test for checkout fails randomly about one run in ten.",
+    "After upgrading react-query the list no longer refreshes.",
+    "Segmentation fault when parsing files larger than 2 GB, here is the backtrace."
+  ],
+  "should_not_trigger": [
+    "Write unit tests for the date parser module.",
+    "The dashboard takes 6 seconds to load, make it faster.",
+    "Memory grows steadily over a day in the worker, profile it.",
+    "Review this pull request for bugs before I merge it.",
+    "Write the postmortem for yesterday's outage.",
+    "Add a CI job that runs the tests on every pull request.",
+    "Add a debug log level to the logger configuration.",
+    "Implement retry with exponential backoff in the HTTP client.",
+    "Set up Sentry error tracking in the Next.js app.",
+    "Is the branch green? Confirm it's done before I merge."
+  ]
+}
