@@ -1,6 +1,6 @@
 ---
 name: work
-description: How to work on any code task in a repository - read before editing, keep the change to what was asked, plan only when it pays, leave other people's uncommitted changes alone, delegate to subagents for a reason and check what they did, keep the context lean, decide alone or ask, avoid over-engineering, and keep instruction files (AGENTS.md, CLAUDE.md) short. Use at the start of any task that reads or edits code - a feature, a fix, a refactor, a change asked in a sentence - and when deciding whether to plan, delegate or ask. Not for writing the task list itself (plan), running a written plan (execute), closing a branch (finish), proving a change works (verify), committing (commit), diagnosing a failure (debug), a look back (retro), a progress report (status), or writing an agent skill (skill-authoring).
+description: How to work on any code task in a repository - read before editing, keep the change to what was asked, plan only when it pays, leave other people's uncommitted changes alone, delegate to subagents for a reason and check what they did, keep the context lean, decide alone or ask, avoid over-engineering, and keep instruction files (AGENTS.md, CLAUDE.md) short; also a look back over a period (rétro, bilan) and a progress report (état, où on en est, status). Use at the start of any task that reads or edits code - a feature, a fix, a refactor, a change asked in a sentence - and when deciding whether to plan, delegate or ask. Not for writing the task list itself (plan), running a written plan (execute), closing a branch (finish), proving a change works (verify), committing (commit), diagnosing a failure (debug), or writing an agent skill (skill-authoring).
 invocation: auto
 ---
 
@@ -87,7 +87,7 @@ hub. See [instruction files](references/instruction-files.md).
 | Long session, repeated failure, huge output | [context](references/context.md) |
 | Unsure whether to ask; unattended run | [autonomy](references/autonomy.md) |
 | Writing or trimming an instruction file | [instruction files](references/instruction-files.md) |
-| A look back or a progress report | `retro`, `status` |
+| A look back over a period; where the project stands | [retro](references/retro.md), [status](references/status.md) |
 
 Done when every line of [checklist.md](checklist.md) holds. Coverage of the research:
 [coverage](references/coverage.md).

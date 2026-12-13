@@ -32,7 +32,7 @@ of the cycle).
 | Fresh-context review | delegation.md §1 reason 3; the review itself is `review` |
 | Done checklist tied to commands | checklist.md |
 | Rationalisation tables and red flags, pressure evals | anti-overengineering.md, delegation.md, autonomy.md, `evals/evals.json` |
-| `retro`, `status` as references of `work` (research 3.3) | Left out as references: 2.0.0 keeps them as explicit skills; SKILL.md links them |
+| `retro`, `status` as references of `work` (research 3.3, ADR 0038 point 1) | retro.md, status.md; the explicit skills are removed |
 | Evidence before claims, claim/evidence table | Left out: owned by `verify` (research 4.1 lists it under `verify`) |
 | Conventional, bisectable commits | Left out: owned by `commit` |
 | Root cause, bisect | Left out: owned by `debug`; the iron law is restated |

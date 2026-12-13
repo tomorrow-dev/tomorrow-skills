@@ -25,6 +25,11 @@ expect "a removed untracked file fails" 2 "$D" check
 contains "a removed untracked file is named" "removed: u.txt"
 expect "a custom record works" 0 "$D" save "$PWD/.rec"
 expect "and checks clean" 0 "$D" check "$PWD/.rec"
+mkdir -p sub && echo s >sub/s.txt
+(cd sub && "$D" save rel.rec >/dev/null)
+expect "a relative record is taken from the caller's directory" 0 test -f sub/rel.rec
+expect "and does not list itself" 1 grep -q rel.rec sub/rel.rec
+(cd sub && expect "and checks clean" 0 "$D" check rel.rec)
 cd / && expect "outside git is a usage error" 64 "$D" save
 
 done_testing

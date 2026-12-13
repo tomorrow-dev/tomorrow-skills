@@ -99,8 +99,10 @@ Organisation (framed 2026-12-13):
   - W4: `product-framing`, `perf`, `docs`, `ci-cd`.
   - W5: `llm-apps`, `observe`, `infra`, `product-analytics`.
   - W6: `mobile`, `gtm`, then research for `maintenance`, `privacy`, caching, queues, i18n.
-- **Evals**: 1 run on `tmrw` (local) for each hub. Before 3.0.0, 3 runs on `tmrw` and `sam-claude`, never
-  plain `claude`.
+- **Models**: Opus drafts each hub. Sonnet does the fresh-context review and the eval fixes.
+- **Evals**: 1 run on `tmrw` (local) for each hub, triggers batched in one request; trigger evals only for
+  auto hubs. Before 3.0.0, 3 runs only for borderline hubs (under 0.9 on positives or over 0.1 on near-misses)
+  and those changed since their last eval; a 1-run trigger spot check on `sam-claude`. Never plain `claude`.
 - The Tomorrow Code tickets (ADR 0025 there) go through its pilot, not these waves.
 
 - [x] Batch 0: tooling. Update `skill-writing.md` (done with the ADR), add `validate-skill.sh`,
@@ -108,7 +110,8 @@ Organisation (framed 2026-12-13):
   build, `check` fails on a hub without evals. Hub `skill-authoring` (explicit).
 - [ ] Batch 1: `verify`: claims/evidence reference, `diff-after-agent.sh`, reads the active hub's checklist.
 - [ ] Batch 2: `work`: the cross-cutting method (delegation, context, autonomy, anti-overengineering);
-  `retro` and `status` become references; check why `plan`, `execute` and `finish` were dropped.
+  `retro` and `status` become references; `plan`, `execute` and `finish` were not dropped (they stay
+  explicit since commit 05c7b256).
 - [ ] Batch 3: `commit`: `bisect-check.sh`, evals that split structure from behaviour.
 - [ ] Batch 4: `testing`: absorbs `tdd`; stacks nextjs-vitest, supabase, stripe, rust.
 - [ ] Batch 5: `debug`: auto, `bisect-run.sh`, `find-polluter.sh`.
