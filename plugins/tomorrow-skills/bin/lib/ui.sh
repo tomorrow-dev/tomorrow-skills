@@ -3,7 +3,7 @@
 # needs, through the Playwright CLI (the project's own when installed, else npx fetches it). Its skill and its
 # browser agent live in src/tomorrow-ui.
 
-UI_WIDTHS="390x844 768x1024 1440x900"
+UI_WIDTHS="360x800 768x1024 1440x900"
 
 # shots_run <url> [--out <dir>] [--full-page]: one PNG per width and theme, named <width>-<theme>.png.
 shots_run() {

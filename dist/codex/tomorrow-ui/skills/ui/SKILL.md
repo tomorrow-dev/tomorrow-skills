@@ -24,7 +24,7 @@ Keep the set small: the journeys that make money or lose users, not every page.
 
 ## Screenshots
 
-`tomorrow-skills shots <url>` captures the page at 390, 768 and 1440 pixels wide, light and dark, into
+`tomorrow-skills shots <url>` captures the page at 360, 768 and 1440 pixels wide, light and dark, into
 `shots/` (`--full-page` for long pages; `npx playwright install chromium` once if the browser is
 missing). Look at every image: overflow, overlap, truncated text, unreadable contrast, a dark theme that
 forgot an element. Attach the ones that changed to the pull request. Do not commit them unless the project
