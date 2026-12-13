@@ -25,7 +25,7 @@ and `ticket`. Claude Code and Tomorrow Code put it on the agent's `PATH` with th
 - `tomorrow-skills install opencode|codex [--project]`: link the Tomorrow Skills skills, agents and commands into that harness.
 - `tomorrow-skills migrate`: move a repository set up under senior-mode (.senior-mode/, git hooks).
 - `tomorrow-skills validate [<skill>...]`: (tomorrow-skills repository) check skills against ADR 0038: names, size, links, evals.
-- `tomorrow-skills eval <hub> [--harness h] [--runs n] [--behaviour|--triggers]`: (tomorrow-skills repository) a hub's behaviour evals, with and without it, and triggers.
+- `tomorrow-skills eval <hub> [--harness h] [--runs n] [--behaviour|--triggers] [--strict]`: (tomorrow-skills repository) a hub's behaviour evals, with and without it, and triggers.
 - `tomorrow-skills build [--check]`: (tomorrow-skills repository) generate the harness packages and docs/reference.
 - `tomorrow-skills version`: print the version.
 

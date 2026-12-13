@@ -51,6 +51,8 @@ cat >fake/agent <<'SH'
 cat >/dev/null
 case "$*" in
   *"Which one skill"*) case "$*" in *"Request: do the hub thing"*) echo hub ;; *) echo none ;; esac ;;
+  *"For each numbered request"*)
+    printf '%s\n' "$*" | sed -nE 's/^([0-9]+)\. do the hub thing.*/\1: hub/p; s/^([0-9]+)\. unrelated.*/\1: none/p' ;;
   *"<skill>"*) echo "MAGIC" ;;
   *) echo "nothing" ;;
 esac
@@ -61,6 +63,12 @@ expect "eval passes a hub that helps and triggers well" 0 "$cli" eval hub --runs
 contains "every eval runs, even when the agent reads stdin" "with 2/2, without 0/2"
 contains "trigger scores" "8/8 on should_trigger"
 contains "near-misses" "0/8 on should_not_trigger"
+expect "strict asks once per request" 0 "$cli" eval hub --triggers --strict
+contains "with the same scores" "8/8 on should_trigger"
+sed -i 's/^invocation: auto/invocation: explicit/' "$hub/SKILL.md"
+expect "an explicit hub skips triggers" 0 "$cli" eval hub
+contains "and says so" "skipped, hub is explicit"
+sed -i 's/^invocation: explicit/invocation: auto/' "$hub/SKILL.md"
 jq '.evals[1].assertions = [{name: "no failure word", type: "not_regex", value: "FAIL(ED|URE)"}]' "$hub/evals/evals.json" >e.tmp && mv e.tmp "$hub/evals/evals.json"
 expect "not_regex is a valid assertion type" 0 "$cli" validate
 expect "and scores like the other types" 0 "$cli" eval hub --runs 1 --behaviour
@@ -71,7 +79,10 @@ echo "Sources: y." >"$hub/references/other.md"
 sed -i 's/description: Do the hub thing. Not for other things./description: Do the hub thing. Not for other things. Do the hub thing again./' "$hub/SKILL.md"
 cat >fake/agent <<'SH'
 #!/bin/sh
-case "$*" in *"Which one skill"*) echo hub ;; *) echo "nothing" ;; esac
+case "$*" in
+  *"For each numbered request"*) printf '%s\n' "$*" | sed -nE 's/^([0-9]+)\. .*/\1: hub/p' ;;
+  *) echo "nothing" ;;
+esac
 SH
 expect "a hub that triggers on everything fails" 1 "$cli" eval hub --runs 1 --triggers
 contains "and says so" "8/8 on should_not_trigger"
