@@ -61,6 +61,10 @@ expect "eval passes a hub that helps and triggers well" 0 "$cli" eval hub --runs
 contains "every eval runs, even when the agent reads stdin" "with 2/2, without 0/2"
 contains "trigger scores" "8/8 on should_trigger"
 contains "near-misses" "0/8 on should_not_trigger"
+jq '.evals[1].assertions = [{name: "no failure word", type: "not_regex", value: "FAIL(ED|URE)"}]' "$hub/evals/evals.json" >e.tmp && mv e.tmp "$hub/evals/evals.json"
+expect "not_regex is a valid assertion type" 0 "$cli" validate
+expect "and scores like the other types" 0 "$cli" eval hub --runs 1 --behaviour
+contains "a not_regex assertion holds on both sides" "with 2/2, without 1/2"
 expect "eval of an unknown hub fails" 1 "$cli" eval nobody
 
 echo "Sources: y." >"$hub/references/other.md"
