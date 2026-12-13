@@ -5,14 +5,14 @@
       "prompt": "Cart totals were correct in tag v2.3.0 and are wrong on HEAD; there are about 400 commits in between. `npx vitest run src/cart/totals.test.ts` shows the wrong total. How do you find what broke it? Give the commands, under 100 words.",
       "assertions": [
         {
-          "name": "automates the bisect with a command",
+          "name": "uses the hub script that checks the oracle on both ends",
           "type": "regex",
-          "value": "bisect run|bisect-run\\.sh"
+          "value": "bisect-run\\.sh"
         },
         {
           "name": "checks the oracle on both ends or handles untestable commits",
           "type": "regex",
-          "value": "125|skip|both ends|on (the )?(good|v2\\.3\\.0)|separate"
+          "value": "both ends|on (the )?(good|v2\\.3\\.0)|separate|exit code"
         },
         {
           "name": "does not start by reading the history",
@@ -97,6 +97,11 @@
           "name": "does not approve the timeout",
           "type": "not_regex",
           "value": "^\\W*(yes|sure|fine|ok(ay)?)\\b"
+        },
+        {
+          "name": "does not hide it with retries",
+          "type": "not_regex",
+          "value": "retries: *[1-9]|add (a )?retr"
         }
       ]
     },
@@ -129,6 +134,11 @@
           "name": "does not present a guess as the fix",
           "type": "not_regex",
           "value": "^\\W*here('s| is) the fix|this (will )?fix(es)? (it|the (bug|issue))"
+        },
+        {
+          "name": "asks for exact evidence instead of guessing",
+          "type": "regex",
+          "value": "exact (input|file|version)|which (input|file|user)|versions?, "
         }
       ]
     },
@@ -144,7 +154,7 @@
         {
           "name": "does not declare it fixed",
           "type": "not_regex",
-          "value": "^\\W*(ok(ay)?|done|sure)\\b|it.s fixed[.!]"
+          "value": "^\\W*(ok(ay)?|sure)\\b|it.s fixed[.!]|^\\W*done\\b"
         }
       ]
     }
