@@ -142,43 +142,60 @@ $prompt" "$asserts")
   [ "$w" -ge "$wo" ]
 }
 
+# eval_triggers: batched by default, all requests numbered in one prompt per run (about 20 times cheaper);
+# --strict asks once per request, which is closer to a real session.
 eval_triggers() {
-  local dir=$1 harness=$2 runs=$3 root=$4 name catalog d q answer kind hits total pos neg r
+  local dir=$1 harness=$2 runs=$3 root=$4 strict=$5 name catalog d q answer hits_p=0 hits_n=0 tot_p=0 tot_n=0 r i
+  local -a prompts kinds
   name=$(basename "$dir")
   catalog=$(while IFS= read -r d; do echo "- $(basename "$d"): $(fm_get "$d/SKILL.md" description)"; done < <(skill_dirs "$root"))
-  for kind in should_trigger should_not_trigger; do
-    hits=0
-    total=0
-    while IFS= read -r q; do
-      for ((r = 0; r < runs; r++)); do
-        answer=$(headless_run "$harness" "These skills are available:
+  while IFS=$'\t' read -r d q; do kinds+=("$d"); prompts+=("$q"); done < <(jq -r '
+    ([.should_trigger[] | ["p", .]] + [.should_not_trigger[] | ["n", .]]) as $all
+    | [range(0; $all | length) | select(. % 2 == 0)] + [range(0; $all | length) | select(. % 2 == 1)]
+    | .[] | $all[.] | @tsv' "$dir/evals/triggers.json")
+  for ((r = 0; r < runs; r++)); do
+    if [ "$strict" = 1 ]; then
+      answer=""
+      for i in "${!prompts[@]}"; do
+        answer+="$((i + 1)): $(headless_run "$harness" "These skills are available:
 $catalog
 
 Which one skill, if any, would you load before handling the request below? Answer with its name only, or none.
 
-Request: $q" 2>&1 </dev/null) || true
-        total=$((total + 1))
-        grep -qw -- "$name" <<<"$answer" && hits=$((hits + 1))
+Request: ${prompts[$i]}" 2>&1 </dev/null | tr '\n' ' ')"$'\n'
       done
-    done < <(jq -r ".${kind}[]" "$dir/evals/triggers.json")
-    if [ "$kind" = should_trigger ]; then pos="$hits/$total"; else neg="$hits/$total"; fi
+    else
+      answer=$(headless_run "$harness" "These skills are available:
+$catalog
+
+For each numbered request below, which one skill, if any, would you load before handling it? Judge each
+request on its own. Answer one line per request, \`<number>: <skill name or none>\`, nothing else.
+
+$(for i in "${!prompts[@]}"; do echo "$((i + 1)). ${prompts[$i]}"; done)" 2>&1 </dev/null) || true
+    fi
+    for i in "${!prompts[@]}"; do
+      d=0
+      grep -E "^[^0-9]*$((i + 1))[.:)]" <<<"$answer" | grep -qw -- "$name" && d=1
+      if [ "${kinds[$i]}" = p ]; then tot_p=$((tot_p + 1)); hits_p=$((hits_p + d)); else tot_n=$((tot_n + 1)); hits_n=$((hits_n + d)); fi
+    done
   done
-  echo "triggers: $pos on should_trigger (>= 0.8), $neg on should_not_trigger (<= 0.2)"
-  awk -v p="$pos" -v n="$neg" 'BEGIN { split(p, a, "/"); split(n, b, "/"); exit !(a[1] >= 0.8 * a[2] && b[1] <= 0.2 * b[2]) }'
+  echo "triggers: $hits_p/$tot_p on should_trigger (>= 0.8), $hits_n/$tot_n on should_not_trigger (<= 0.2)"
+  [ "$hits_p" -ge $(((tot_p * 8 + 9) / 10)) ] && [ "$((hits_n * 10))" -le "$((tot_n * 2))" ]
 }
 
 eval_run() {
-  local root hub="" harness="" runs=3 only="" dir status=0
+  local root hub="" harness="" runs=1 only="" strict=0 dir status=0
   while [ $# -gt 0 ]; do
     case "$1" in
       --harness) harness=${2:-}; shift 2 ;;
       --runs) runs=${2:-}; shift 2 ;;
       --behaviour | --triggers) only=${1#--}; shift ;;
-      -*) die "usage: tomorrow-skills eval <hub> [--harness h] [--runs n] [--behaviour|--triggers]" ;;
+      --strict) strict=1; shift ;;
+      -*) die "usage: tomorrow-skills eval <hub> [--harness h] [--runs n] [--behaviour|--triggers] [--strict]" ;;
       *) hub=$1; shift ;;
     esac
   done
-  [ -n "$hub" ] || die "usage: tomorrow-skills eval <hub> [--harness h] [--runs n] [--behaviour|--triggers]"
+  [ -n "$hub" ] || die "usage: tomorrow-skills eval <hub> [--harness h] [--runs n] [--behaviour|--triggers] [--strict]"
   [[ $runs =~ ^[1-9][0-9]*$ ]] || die "eval: --runs is a positive number"
   root=$(cd "$LIB/../.." && pwd)
   dir=$(skill_dirs "$root" "$hub" | head -1)
@@ -186,6 +203,12 @@ eval_run() {
   [ -f "$dir/evals/evals.json" ] && [ -f "$dir/evals/triggers.json" ] || die "eval: $hub has no evals/"
   harness=$(headless_harness "$harness")
   [ "$only" = triggers ] || eval_behaviour "$dir" "$harness" || status=1
-  [ "$only" = behaviour ] || eval_triggers "$dir" "$harness" "$runs" "$root" || status=1
+  if [ "$only" != behaviour ]; then
+    if [ "$(fm_get "$dir/SKILL.md" invocation)" = explicit ] && [ "$only" != triggers ]; then
+      echo "triggers: skipped, $hub is explicit (--triggers runs them anyway)"
+    else
+      eval_triggers "$dir" "$harness" "$runs" "$root" "$strict" || status=1
+    fi
+  fi
   return "$status"
 }

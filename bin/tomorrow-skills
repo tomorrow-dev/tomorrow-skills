@@ -61,7 +61,7 @@ tomorrow-skills <command>
                                   link the Tomorrow Skills skills, agents and commands into that harness
   migrate                         move a repository set up under senior-mode (.senior-mode/, git hooks)
   validate [<skill>...]           (tomorrow-skills repository) check skills against ADR 0038: names, size, links, evals
-  eval <hub> [--harness h] [--runs n] [--behaviour|--triggers]
+  eval <hub> [--harness h] [--runs n] [--behaviour|--triggers] [--strict]
                                   (tomorrow-skills repository) a hub's behaviour evals, with and without it, and triggers
   build [--check]                 (tomorrow-skills repository) generate the harness packages and docs/reference
   version                         print the version
