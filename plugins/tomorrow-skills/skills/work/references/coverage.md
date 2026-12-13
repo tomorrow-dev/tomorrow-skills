@@ -29,7 +29,7 @@ of the cycle).
 | Instruction files: only what the code cannot say, no capitals, a check not an exhortation | SKILL.md §8, instruction-files.md |
 | Org-wide definition of done (`studio-workflow`) | checklist.md; org-wide rules stay in `tomorrow-org` |
 | Iron laws | SKILL.md |
-| Fresh-context review | delegation.md §1 reason 3; the review itself is `review` |
+| Fresh-context review | delegation.md §1 reason 3; the review itself is `code-quality` |
 | Done checklist tied to commands | checklist.md |
 | Rationalisation tables and red flags, pressure evals | anti-overengineering.md, delegation.md, autonomy.md, `evals/evals.json` |
 | `retro`, `status` as references of `work` (research 3.3, ADR 0038 point 1) | retro.md, status.md; the explicit skills are removed |
@@ -38,6 +38,6 @@ of the cycle).
 | Root cause, bisect | Left out: owned by `debug`; the iron law is restated |
 | Line-by-line check against the spec | Left out: owned by `verify` (acceptance criteria) |
 | Harness Stop hook enforcing verify | Left out: harness wiring, see `verify` and harness/tmrw.md |
-| Small PRs, size checked by script (research 4.4) | Left out: owned by `commit` and `review`; anti-overengineering.md §2 keeps the diff to the request |
+| Small PRs, size checked by script (research 4.4) | Left out: owned by `commit` and `code-quality` (`diff-size.sh`); anti-overengineering.md §2 keeps the diff to the request |
 | Versions pinned with a date (research §5 item 10) | Not applicable: stack-independent, no tool versions cited |
 | Stacks | None: the method is stack-independent |

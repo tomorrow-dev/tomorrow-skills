@@ -17,7 +17,7 @@ change touches:
 1. Write or update one end-to-end test (Playwright, or the project's own tool) through the real UI: what
    the user clicks and types, what they must see. Select by role and visible text, as a user and a screen
    reader find things, not by CSS class.
-2. Run it red first when the journey is new (`tdd`), then green. Done when it passes against the running
+2. Run it red first when the journey is new (`testing`), then green. Done when it passes against the running
    app, not a mock of it.
 
 Keep the set small: the journeys that make money or lose users, not every page.

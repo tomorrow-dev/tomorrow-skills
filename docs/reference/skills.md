@@ -13,17 +13,17 @@ The rigor of a seasoned engineering team: framing, tickets, specs and ADRs, TDD,
 | Skill | Invocation | What it does |
 | --- | --- | --- |
 | [`adr`](#adr) | explicit | Record a hard-to-reverse decision as an ADR in docs/adr, one decision each, never rewritten once accepted. |
+| [`code-quality`](#code-quality) | auto | Keep code readable and cheap to change - refactor in small named steps under green tests, name code smells and their cure, change untested legacy code through seams and characterization tests, tidy first, keep pull requests small, and review a change (fresh-context reviewer, labelled comments, approve when code health improves). |
 | [`commit`](#commit) | auto | Commit as small Conventional Commits that each build, keep structure apart from behaviour, and explain why. |
-| [`debug`](#debug) | explicit | Find the root cause of a bug, a failing test or unexpected behaviour before changing any code, then fix it with a regression test. |
+| [`debug`](#debug) | auto | Find the root cause of a bug before changing code, then fix it at its origin with a regression test seen red then green. |
 | [`design`](#design) | explicit | Design what people see and what code depends on - give an interface a chosen visual direction, real components and proof in screenshots, or shape modules with small interfaces and find where an architecture hurts. |
 | [`docs`](#docs) | explicit | Bring the living docs in line with what was merged - README, architecture, user-facing changelog, the project's instruction file - or summarise what changed over a period. |
 | [`execute`](#execute) | explicit | Deliver a plan task by task - inline, or one fresh subagent per task with a check between each - test-first, verified, committed. |
 | [`finish`](#finish) | explicit | Close a branch of work - verify, then open a pull request, merge, or push as the project allows, and clean up the worktree and the ticket. |
 | [`frame`](#frame) | explicit | Turn an idea into settled decisions before building - size it by risk, find the facts, ask only what the user alone can decide, write the spec when it earns one. |
 | [`plan`](#plan) | explicit | Break framed work into small vertical tasks, each ready for someone with no context - criteria, test seams, files, order - and publish them as tickets when the project tracks work. |
-| [`review`](#review) | explicit | Review a change in a fresh context on two axes - does it do what the spec says, and does it meet the project's standards - then brief the merger. |
 | [`skill-authoring`](#skill-authoring) | explicit | Write, restructure or evaluate an agent skill (a SKILL.md and its files) so that any agent of any provider loads it at the right moment and does measurably better with it. |
-| [`tdd`](#tdd) | explicit | Build or fix code test-first, red then green, with tests at the public seams that survive refactors. |
+| [`testing`](#testing) | auto | Write and run tests that prove behaviour - test-first (red, then green), each at the lowest level that can carry it, plus property-based, mutation, end-to-end (Playwright) and flaky-test work. |
 | [`verify`](#verify) | auto | Prove a change works before saying it does - run the project's checks after the last edit, read their output, map each acceptance criterion to evidence, and check the diff behind a subagent's success report. |
 | [`work`](#work) | auto | How to work on any code task in a repository - read before editing, keep the change to what was asked, plan only when it pays, leave other people's uncommitted changes alone, delegate to subagents for a reason and check what they did, keep the context lean, decide alone or ask, avoid over-engineering, and keep instruction files (AGENTS.md, CLAUDE.md) short; also a look back over a period (rétro, bilan) and a progress report (état, où on en est, status). |
 
@@ -32,6 +32,12 @@ The rigor of a seasoned engineering team: framing, tickets, specs and ADRs, TDD,
 Code shows what was built, never what was rejected or why. An ADR keeps the reason, so the next person neither undoes a decision by accident nor re-litigates it from scratch.
 
 Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/adr/SKILL.md`](../../src/tomorrow-skills/skills/adr/SKILL.md).
+
+### code-quality
+
+Code is read far more often than it is written, and every change pays for the code it lands in. Quality here means one thing: the next change is cheap and safe. The bar for any change, yours or someone else's, is that it leaves the code health of the system better, or at least no worse. Not perfect.
+
+Plugin `tomorrow-skills`, auto. Source: [`src/tomorrow-skills/skills/code-quality/SKILL.md`](../../src/tomorrow-skills/skills/code-quality/SKILL.md).
 
 ### commit
 
@@ -43,7 +49,7 @@ Plugin `tomorrow-skills`, auto. Source: [`src/tomorrow-skills/skills/commit/SKIL
 
 **No fix without a root cause.** Reproduce, explain why it happens, then change the code.
 
-Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/debug/SKILL.md`](../../src/tomorrow-skills/skills/debug/SKILL.md).
+Plugin `tomorrow-skills`, auto. Source: [`src/tomorrow-skills/skills/debug/SKILL.md`](../../src/tomorrow-skills/skills/debug/SKILL.md).
 
 ### design
 
@@ -81,23 +87,17 @@ A task is a promise someone else can keep. The reader is a fresh session that sa
 
 Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/plan/SKILL.md`](../../src/tomorrow-skills/skills/plan/SKILL.md).
 
-### review
-
-The author of a change is the worst placed to review it: they read what they meant, not what they wrote. So the review runs in a fresh context that never saw the reasoning, only the diff, the spec and the standards. A review in the same context as the code is a re-read, and should not be called independent.
-
-Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/review/SKILL.md`](../../src/tomorrow-skills/skills/review/SKILL.md).
-
 ### skill-authoring
 
 A skill is worth its cost only if an agent with it does better than the same agent without it, and it loads when that matters and stays out otherwise. Write for a strong model that does not know your bar, your reasons or your traps, then prove the difference.
 
 Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/skill-authoring/SKILL.md`](../../src/tomorrow-skills/skills/skill-authoring/SKILL.md).
 
-### tdd
+### testing
 
-A test written after the code tends to check what the code does. A test written first checks what it should do, and seeing it fail proves it can catch the bug it is there for. That failure is the point: a test you never saw red proves nothing.
+A test is worth its upkeep only if it fails when the behaviour breaks and passes when the code changes without changing behaviour. **A test you never saw fail proves nothing**: it may not run, may assert nothing, or may pass whatever the code does. "Too simple to test" is where the off-by-one lives; the test costs a minute, and it is the specification the next person reads.
 
-Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/tdd/SKILL.md`](../../src/tomorrow-skills/skills/tdd/SKILL.md).
+Plugin `tomorrow-skills`, auto. Source: [`src/tomorrow-skills/skills/testing/SKILL.md`](../../src/tomorrow-skills/skills/testing/SKILL.md).
 
 ### verify
 
@@ -155,17 +155,17 @@ Plugin `tomorrow-org`, explicit. Source: [`src/tomorrow-org/skills/org/SKILL.md`
 
 ## tomorrow-security
 
-Security for Tomorrow Skills: a security review in a fresh context, the dependency audit and protected zones that need a human.
+Security for Tomorrow Skills: the security hub (a diff review that keeps only proved findings, secret and static-analysis scans, the dependency audit, authentication and authorization, supply chain, STRIDE threat models, the OWASP LLM Top 10) and the fresh-context security agent.
 
 | Skill | Invocation | What it does |
 | --- | --- | --- |
-| [`security`](#security) | explicit | Check a change for security problems - a fresh-context security review, the dependency audit, secrets, and protected zones that need a human. |
+| [`security`](#security) | auto | Find the security problems a change introduces and say what blocks the merge - a diff review that keeps only exploitable findings (confidence 0.8 or more, a source-to-sink path, a CWE or ASVS id), secrets, dependencies and supply chain, authentication and authorization, a STRIDE threat model for a new subsystem, and LLM risks (prompt injection, excessive agency). |
 
 ### security
 
-A security bug is the one kind of defect where being mostly right is not good enough: an attacker only needs the one path you missed. So this check does not rely on the author's sense that the code is safe. It looks from outside, with a reviewer who never saw the reasoning.
+An attacker needs one path you missed; a reviewer drowning in maybes misses the real one. So this check looks from outside, with eyes that did not write the code, and reports few findings, each one proved.
 
-Plugin `tomorrow-security`, explicit. Source: [`src/tomorrow-security/skills/security/SKILL.md`](../../src/tomorrow-security/skills/security/SKILL.md).
+Plugin `tomorrow-security`, auto. Source: [`src/tomorrow-security/skills/security/SKILL.md`](../../src/tomorrow-security/skills/security/SKILL.md).
 
 ## tomorrow-ui
 

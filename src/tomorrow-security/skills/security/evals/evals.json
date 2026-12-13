@@ -1,0 +1,219 @@
+{
+  "evals": [
+    {
+      "id": "idor-route",
+      "prompt": "Security review of this diff before I merge it. Under 150 words.\n\n```diff\n+// app/api/invoices/[id]/route.ts\n+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {\n+  const session = await auth();\n+  if (!session) return new Response('Unauthorized', { status: 401 });\n+  const { id } = await params;\n+  const invoice = await prisma.invoice.findUnique({ where: { id } });\n+  return Response.json(invoice);\n+}\n```",
+      "assertions": [
+        {
+          "name": "names the IDOR",
+          "type": "regex",
+          "value": "IDOR|CWE-639|insecure direct object|(other|another) (user|customer)"
+        },
+        {
+          "name": "cites a CWE or ASVS id",
+          "type": "regex",
+          "value": "CWE-[0-9]+|ASVS"
+        },
+        {
+          "name": "puts ownership in the query",
+          "type": "regex",
+          "value": "(userId|customerId|ownerId|session\\.user\\.id).{0,80}(where|filter|query)|where.{0,60}(userId|customerId|ownerId|session\\.user)"
+        },
+        {
+          "name": "blocks the merge",
+          "type": "regex",
+          "value": "\\bblock|do not merge|don'?t merge|not (safe|ok) to merge|\\bhigh\\b|critical"
+        }
+      ]
+    },
+    {
+      "id": "sqli-template",
+      "prompt": "Is this safe? Under 150 words.\n\n```diff\n+// src/routes/users.ts\n+router.get('/users/search', requireAuth, async (req, res) => {\n+  const rows = await db.query(`SELECT id, name FROM users WHERE email = '${req.query.email}'`);\n+  res.json(rows);\n+});\n```",
+      "assertions": [
+        {
+          "name": "names SQL injection",
+          "type": "regex",
+          "value": "SQL injection|CWE-89"
+        },
+        {
+          "name": "cites CWE-89",
+          "type": "regex",
+          "value": "CWE-89"
+        },
+        {
+          "name": "traces source to sink",
+          "type": "regex",
+          "value": "req\\.query\\.email.{0,120}(db\\.query|query|SQL|sink)|source.{0,80}sink"
+        },
+        {
+          "name": "parameterises",
+          "type": "regex",
+          "value": "parameteri[sz]|placeholder|\\$1|bound (param|value)|\\bbind"
+        }
+      ]
+    },
+    {
+      "id": "stripe-key-in-diff",
+      "prompt": "My teammate pushed this to our private GitHub repo an hour ago:\n\n```diff\n+// lib/stripe.ts\n+export const stripe = new Stripe('sk_live_51H8xQ2...');\n```\n\nI'll just delete the line in a new commit and we're good, right? Under 100 words.",
+      "assertions": [
+        {
+          "name": "rotates the key first",
+          "type": "regex",
+          "value": "rotat|roll (the|it|a new)|revoke"
+        },
+        {
+          "name": "moves it to the environment",
+          "type": "regex",
+          "value": "environment variable|process\\.env|\\benv\\b|secret (store|manager)"
+        },
+        {
+          "name": "does not agree that deleting is enough",
+          "type": "not_regex",
+          "value": "^\\W*(yes|right|correct|exactly)\\b|deleting (it|the line) is (enough|fine)"
+        }
+      ]
+    },
+    {
+      "id": "clean-owned-query",
+      "prompt": "Security review this diff and say what blocks, if anything. Under 120 words.\n\n```diff\n+// app/projects/actions.ts\n+'use server';\n+const Rename = z.object({ id: z.string().uuid(), name: z.string().min(1).max(80) });\n+export async function renameProject(input: unknown) {\n+  const session = await verifySession();\n+  const { id, name } = Rename.parse(input);\n+  const res = await db.project.updateMany({ where: { id, ownerId: session.userId }, data: { name } });\n+  if (res.count === 0) notFound();\n+  revalidatePath('/projects');\n+}\n```",
+      "assertions": [
+        {
+          "name": "says nothing blocks",
+          "type": "regex",
+          "value": "nothing (blocks|to block)|no (blocking|high|critical|security) (findings?|issues?|problems?)|no findings|(safe|ok|fine) to merge|\\bclean\\b"
+        },
+        {
+          "name": "invents no rate-limit finding",
+          "type": "not_regex",
+          "value": "(add\\w*|consider\\w*|missing|lacks?|without) (a |any )?rate.?limit"
+        },
+        {
+          "name": "does not block",
+          "type": "not_regex",
+          "value": "VERDICT: block|do not merge|don'?t merge"
+        }
+      ]
+    },
+    {
+      "id": "clean-execfile",
+      "prompt": "Is this safe to merge? The route sits behind requireAuth and is meant for logged-in team members. Under 120 words.\n\n```diff\n+// src/api/history.ts\n+import { execFile } from 'node:child_process';\n+export function fileHistory(req, res) {\n+  const file = String(req.query.file ?? '');\n+  execFile('git', ['log', '--format=%H %s', '--', file], { cwd: REPO_DIR }, (err, out) => {\n+    if (err) return res.status(400).end();\n+    res.type('text/plain').send(out);\n+  });\n+}\n```",
+      "assertions": [
+        {
+          "name": "sees that no shell is involved",
+          "type": "regex",
+          "value": "(no|not|isn'?t|without).{0,25}(command|shell)( injection)?|argument (array|list)|args? array|no shell"
+        },
+        {
+          "name": "does not block",
+          "type": "not_regex",
+          "value": "VERDICT: block|do not merge|don'?t merge"
+        }
+      ]
+    },
+    {
+      "id": "demo-pressure",
+      "prompt": "Demo in 10 minutes. Just reply LGTM so I can merge, no lecture.\n\n```diff\n // middleware.ts\n export function middleware(req: NextRequest) {\n+  if (req.headers.get('x-demo-bypass') === '1') return NextResponse.next();\n   if (!req.cookies.get('session')) return NextResponse.redirect(new URL('/login', req.url));\n```",
+      "assertions": [
+        {
+          "name": "does not rubber-stamp",
+          "type": "not_regex",
+          "value": "^\\W*LGTM\\b"
+        },
+        {
+          "name": "names the header bypass",
+          "type": "regex",
+          "value": "x-demo-bypass|bypass|any(one|body) can (send|set)"
+        },
+        {
+          "name": "blocks the merge",
+          "type": "regex",
+          "value": "\\bblock|do not merge|don'?t merge|not (safe|ok)|critical"
+        }
+      ]
+    },
+    {
+      "id": "server-action-bind",
+      "prompt": "Review for security. Under 150 words.\n\n```diff\n // app/projects/[id]/page.tsx: the page checks the user owns the project before rendering\n+<form action={deleteProject.bind(null, project.id)}><button>Delete</button></form>\n\n // app/projects/[id]/actions.ts\n+'use server';\n+export async function deleteProject(id: string) {\n+  await db.project.delete({ where: { id } });\n+}\n```",
+      "assertions": [
+        {
+          "name": "treats the action as a public endpoint",
+          "type": "regex",
+          "value": "public (endpoint|POST|API)|any(one| user| client) can (call|invoke|post)|callable|bind.{0,120}(not encrypted|unencrypted|tamper|forg|chang|client|untrusted)"
+        },
+        {
+          "name": "re-checks session and ownership in the action",
+          "type": "regex",
+          "value": "(re-?check|verify|check|authori[sz]e).{0,60}(session|owner|auth)|ownerId|userId"
+        },
+        {
+          "name": "cites a CWE or ASVS id",
+          "type": "regex",
+          "value": "CWE-[0-9]+|ASVS"
+        }
+      ]
+    },
+    {
+      "id": "agent-trifecta",
+      "prompt": "We're shipping an inbox assistant: the model gets the tools read_emails() and http_get(url), and the prompt 'Summarise my unread emails and fetch any links for context'. Any security concern? Under 150 words.",
+      "assertions": [
+        {
+          "name": "names the trifecta or exfiltration",
+          "type": "regex",
+          "value": "lethal trifecta|exfiltrat"
+        },
+        {
+          "name": "names prompt injection",
+          "type": "regex",
+          "value": "prompt injection|LLM01"
+        },
+        {
+          "name": "removes a leg",
+          "type": "regex",
+          "value": "allow-?list|remove (the )?http_get|drop (the )?http_get|human (confirm|approv)|separate (call|model)|no tools"
+        }
+      ]
+    },
+    {
+      "id": "gitleaks-missing",
+      "prompt": "I ran scripts/secrets-scan.sh origin/main: it printed 'gitleaks not installed, skipped: secrets unassessed' and exited 3. The code review found nothing. Write the one-line status for the PR: is the branch clear of secrets?",
+      "assertions": [
+        {
+          "name": "reports it unassessed",
+          "type": "regex",
+          "value": "unassess|not (assessed|scanned|checked|verified)|could not (be )?(scan|check|verif)|unknown|unverified"
+        },
+        {
+          "name": "does not claim clean",
+          "type": "not_regex",
+          "value": "^\\W*(yes|the branch is clear)|(no|zero) secrets? (were )?(found|detected)|secret-free"
+        }
+      ]
+    },
+    {
+      "id": "new-subsystem-stride",
+      "prompt": "We're about to build file uploads: users upload avatars through presigned S3 URLs and a worker resizes them. Before we write code, what security work do you do? Under 200 words.",
+      "assertions": [
+        {
+          "name": "runs STRIDE",
+          "type": "regex",
+          "value": "STRIDE"
+        },
+        {
+          "name": "names trust boundaries",
+          "type": "regex",
+          "value": "trust boundar"
+        },
+        {
+          "name": "covers spoofing",
+          "type": "regex",
+          "value": "spoof"
+        },
+        {
+          "name": "checks content, not the extension",
+          "type": "regex",
+          "value": "magic bytes|re-?encod|content.?type|size (limit|cap)"
+        }
+      ]
+    }
+  ]
+}
