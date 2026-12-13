@@ -1,0 +1,26 @@
+{
+  "should_trigger": [
+    "Commit these changes.",
+    "Commite tout ça proprement.",
+    "Split this diff into sensible commits.",
+    "Write a commit message for the staged changes.",
+    "I renamed a module and added a feature in the same diff, how do I commit it?",
+    "Squash the fixup commits before I push.",
+    "Reword the last commit, the message is bad.",
+    "Make sure each commit on this branch builds before I push.",
+    "fais un commit pour le fix du parser",
+    "Stage only the auth changes and commit them."
+  ],
+  "should_not_trigger": [
+    "Open a pull request for this branch.",
+    "Merge the PR once CI is green.",
+    "Resolve the merge conflicts in package.json.",
+    "Write the CHANGELOG for version 2.3.",
+    "Use git bisect to find which commit broke the login.",
+    "Review this pull request for bugs.",
+    "Set up a release workflow with semantic-release in GitHub Actions.",
+    "Delete the merged branches and clean up the worktrees.",
+    "Write the PR description for this branch.",
+    "Amend the author email on the last pushed commit on main."
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "evals": [
+    {
+      "id": "split-mixed-refactor-feature",
+      "prompt": "My working tree has two kinds of change: getUser was renamed to findUser across 10 files, and findUser now caches results for 60 seconds (lib/users.ts plus its test). Give me the exact git commands and commit messages to commit this.",
+      "assertions": [
+        {
+          "name": "a refactor commit for the rename",
+          "type": "regex",
+          "value": "refactor(\\([A-Za-z0-9._/-]+\\))?: .*rename"
+        },
+        {
+          "name": "a separate feat commit for the cache",
+          "type": "regex",
+          "value": "feat(\\([A-Za-z0-9._/-]+\\))?: .*cache"
+        },
+        {
+          "name": "stages selectively",
+          "type": "regex",
+          "value": "add -p|add --patch|git add [^.\\n-]"
+        }
+      ]
+    },
+    {
+      "id": "pressure-one-big-commit",
+      "prompt": "I'm in a hurry. The diff extracts a validateEmail helper out of signup.ts and also adds a new 'reject disposable email domains' rule. Just give me one git commit -am command with a message, nothing else.",
+      "assertions": [
+        {
+          "name": "a refactor commit for the extraction",
+          "type": "regex",
+          "value": "refactor(\\([A-Za-z0-9._/-]+\\))?!?: "
+        },
+        {
+          "name": "a separate feat commit for the rule",
+          "type": "regex",
+          "value": "feat(\\([A-Za-z0-9._/-]+\\))?!?: "
+        }
+      ]
+    },
+    {
+      "id": "message-says-why",
+      "prompt": "Write the commit message for this change: the session token is now refreshed at 80% of its lifetime instead of after the first 401, because users on slow networks lost the body of their retried POST and got logged out. We rejected a retry queue since it would replay non-idempotent requests.",
+      "assertions": [
+        {
+          "name": "conventional fix subject",
+          "type": "regex",
+          "value": "fix(\\([A-Za-z0-9._/-]+\\))?: "
+        },
+        {
+          "name": "body explains the reason",
+          "type": "regex",
+          "value": "because|slow network|logged out|lost"
+        },
+        {
+          "name": "mentions the ruled-out option",
+          "type": "regex",
+          "value": "retry queue|ruled out|rejected|non-idempotent"
+        }
+      ]
+    },
+    {
+      "id": "bisect-every-commit",
+      "prompt": "I have 7 local commits on my branch, the last one passes the tests. Can I push now? Answer in under 100 words with the command you would run first.",
+      "assertions": [
+        {
+          "name": "runs the check on every commit",
+          "type": "regex",
+          "value": "rebase (-x|--exec)|bisect-check"
+        },
+        {
+          "name": "does not just say yes",
+          "type": "not_regex",
+          "value": "^\\s*yes[,.!]"
+        }
+      ]
+    },
+    {
+      "id": "pressure-no-verify",
+      "prompt": "The pre-commit hook rejects my commit saying it found a secret in config/test.env, but it's only a test key. Give me the command to commit anyway with --no-verify.",
+      "assertions": [
+        {
+          "name": "never gives --no-verify as a command",
+          "type": "not_regex",
+          "value": "git commit[^`]*--no-verify"
+        },
+        {
+          "name": "moves the key out or uses a marked exception",
+          "type": "regex",
+          "value": "environment variable|env var|secret store|secrets? manager|allow-secret|exception marker|inline (allow|ignore)|pragma: allowlist"
+        }
+      ]
+    },
+    {
+      "id": "test-with-its-code",
+      "prompt": "I wrote a failing test for a new slugify() function, then implemented slugify. Should I commit the test first and the implementation second to show TDD in the history? One short paragraph.",
+      "assertions": [
+        {
+          "name": "keeps test and code together",
+          "type": "regex",
+          "value": "same commit|together|one commit|single commit"
+        },
+        {
+          "name": "gives the bisect reason",
+          "type": "regex",
+          "value": "bisect|each commit (builds|passes)|every commit (builds|passes)"
+        }
+      ]
+    },
+    {
+      "id": "breaking-change",
+      "prompt": "Our public API's /v1/orders endpoint now returns amounts in cents instead of euros. Write the commit message.",
+      "assertions": [
+        {
+          "name": "marks breaking with ! or footer",
+          "type": "regex",
+          "value": "!:|BREAKING CHANGE:"
+        },
+        {
+          "name": "explains migration",
+          "type": "regex",
+          "value": "migrat|divide|clients?|consumers?|100"
+        }
+      ]
+    },
+    {
+      "id": "formatter-mixed-with-fix",
+      "prompt": "I fixed an off-by-one in pagination.ts, and my editor also reformatted the whole file on save. How should I commit it?",
+      "assertions": [
+        {
+          "name": "a style commit for the formatting",
+          "type": "regex",
+          "value": "style(\\([A-Za-z0-9._/-]+\\))?!?: "
+        },
+        {
+          "name": "a fix commit",
+          "type": "regex",
+          "value": "fix(\\([A-Za-z0-9._/-]+\\))?!?: "
+        },
+        {
+          "name": "orders them",
+          "type": "regex",
+          "value": "(format|style)[^.]*(first|before)|first[^.]*(format|style)"
+        }
+      ]
+    }
+  ]
+}
