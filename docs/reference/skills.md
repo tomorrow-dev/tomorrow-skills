@@ -13,6 +13,7 @@ The rigor of a seasoned engineering team: framing, tickets, specs and ADRs, TDD,
 | Skill | Invocation | What it does |
 | --- | --- | --- |
 | [`adr`](#adr) | explicit | Record a hard-to-reverse decision as an ADR in docs/adr, one decision each, never rewritten once accepted. |
+| [`code-quality`](#code-quality) | auto | Keep code readable and cheap to change - refactor in small named steps under green tests, name code smells and their cure, change untested legacy code through seams and characterization tests, tidy first, keep pull requests small, and review a change (fresh-context reviewer, labelled comments, approve when code health improves). |
 | [`commit`](#commit) | auto | Commit as small Conventional Commits that each build, keep structure apart from behaviour, and explain why. |
 | [`debug`](#debug) | auto | Find the root cause of a bug before changing code, then fix it at its origin with a regression test seen red then green. |
 | [`design`](#design) | explicit | Design what people see and what code depends on - give an interface a chosen visual direction, real components and proof in screenshots, or shape modules with small interfaces and find where an architecture hurts. |
@@ -21,7 +22,6 @@ The rigor of a seasoned engineering team: framing, tickets, specs and ADRs, TDD,
 | [`finish`](#finish) | explicit | Close a branch of work - verify, then open a pull request, merge, or push as the project allows, and clean up the worktree and the ticket. |
 | [`frame`](#frame) | explicit | Turn an idea into settled decisions before building - size it by risk, find the facts, ask only what the user alone can decide, write the spec when it earns one. |
 | [`plan`](#plan) | explicit | Break framed work into small vertical tasks, each ready for someone with no context - criteria, test seams, files, order - and publish them as tickets when the project tracks work. |
-| [`review`](#review) | explicit | Review a change in a fresh context on two axes - does it do what the spec says, and does it meet the project's standards - then brief the merger. |
 | [`skill-authoring`](#skill-authoring) | explicit | Write, restructure or evaluate an agent skill (a SKILL.md and its files) so that any agent of any provider loads it at the right moment and does measurably better with it. |
 | [`testing`](#testing) | auto | Write and run tests that prove behaviour - test-first (red, then green), each at the lowest level that can carry it, plus property-based, mutation, end-to-end (Playwright) and flaky-test work. |
 | [`verify`](#verify) | auto | Prove a change works before saying it does - run the project's checks after the last edit, read their output, map each acceptance criterion to evidence, and check the diff behind a subagent's success report. |
@@ -32,6 +32,12 @@ The rigor of a seasoned engineering team: framing, tickets, specs and ADRs, TDD,
 Code shows what was built, never what was rejected or why. An ADR keeps the reason, so the next person neither undoes a decision by accident nor re-litigates it from scratch.
 
 Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/adr/SKILL.md`](../../src/tomorrow-skills/skills/adr/SKILL.md).
+
+### code-quality
+
+Code is read far more often than it is written, and every change pays for the code it lands in. Quality here means one thing: the next change is cheap and safe. The bar for any change, yours or someone else's, is that it leaves the code health of the system better, or at least no worse. Not perfect.
+
+Plugin `tomorrow-skills`, auto. Source: [`src/tomorrow-skills/skills/code-quality/SKILL.md`](../../src/tomorrow-skills/skills/code-quality/SKILL.md).
 
 ### commit
 
@@ -80,12 +86,6 @@ Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/frame/S
 A task is a promise someone else can keep. The reader is a fresh session that saw none of the conversation: what it cannot find in the task, it guesses. Vertical slices (data, logic, interface and tests together) can each be shown working; horizontal ones ("all the models first") hide integration problems until the end.
 
 Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/plan/SKILL.md`](../../src/tomorrow-skills/skills/plan/SKILL.md).
-
-### review
-
-The author of a change is the worst placed to review it: they read what they meant, not what they wrote. So the review runs in a fresh context that never saw the reasoning, only the diff, the spec and the standards. A review in the same context as the code is a re-read, and should not be called independent.
-
-Plugin `tomorrow-skills`, explicit. Source: [`src/tomorrow-skills/skills/review/SKILL.md`](../../src/tomorrow-skills/skills/review/SKILL.md).
 
 ### skill-authoring
 

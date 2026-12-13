@@ -58,7 +58,8 @@ than the behaviour you build.
   another user's id, a missing token, an expired one, an oversized or malformed input, a replay.
 - **A refactor with no behaviour change.** Pin the current behaviour with characterization tests through
   the seams: call the code, record what it returns (golden files or snapshots are fine for wide
-  outputs, reviewed as code), see them pass, then change the structure under them in small green steps.
+  outputs, reviewed as code), see them pass, then change the structure under them in small green steps
+  (`code-quality`).
   Commit as `refactor:`; a changed expectation means the refactor changed behaviour.
 - **UI and glue** (pages, wiring, configuration): one integration or end-to-end scenario per criterion;
   unit tests only where logic hides. A new user journey gets its end-to-end test red first.
