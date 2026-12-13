@@ -87,6 +87,47 @@ Everything below this section is v1 history. One batch = one pull request, merge
 - [ ] Transfer the repository to `tomorrow-dev/tomorrow-skills` (maintainer), upload the new social preview,
   then cut 2.0.0 with release-please (`bootstrap-sha` in its config can go once 2.0.0 is tagged).
 
+### 3.0.0: domain hubs (ADR 0038, research in `docs/research/skills-veille-2026-12.md`)
+
+Organisation (framed 2026-12-13):
+- **Waves**, one workflow and one pull request each. In a wave, each hub runs in its own worktree: an
+  agent drafts it from the research, a reviewer in a fresh context checks `coverage.md`, then the evals
+  run. The pull request merges on a green `check`.
+  - W1, in series: `verify`, `work`, `commit`.
+  - W2: `testing`, `debug`, `code-quality`, `security`.
+  - W3: `backend-data`, `frontend-ui`, `a11y-ux`, `architecture`.
+  - W4: `product-framing`, `perf`, `docs`, `ci-cd`.
+  - W5: `llm-apps`, `observe`, `infra`, `product-analytics`.
+  - W6: `mobile`, `gtm`, then research for `maintenance`, `privacy`, caching, queues, i18n.
+- **Evals**: 1 run on `tmrw` (local) for each hub. Before 3.0.0, 3 runs on `tmrw` and `sam-claude`, never
+  plain `claude`.
+- The Tomorrow Code tickets (ADR 0025 there) go through its pilot, not these waves.
+
+- [x] Batch 0: tooling. Update `skill-writing.md` (done with the ADR), add `validate-skill.sh`,
+  `tomorrow-skills eval <hub>` (behaviour with and without the hub, triggers), `src/_stacks/` copied by the
+  build, `check` fails on a hub without evals. Hub `skill-authoring` (explicit).
+- [ ] Batch 1: `verify`: claims/evidence reference, `diff-after-agent.sh`, reads the active hub's checklist.
+- [ ] Batch 2: `work`: the cross-cutting method (delegation, context, autonomy, anti-overengineering);
+  `retro` and `status` become references; check why `plan`, `execute` and `finish` were dropped.
+- [ ] Batch 3: `commit`: `bisect-check.sh`, evals that split structure from behaviour.
+- [ ] Batch 4: `testing`: absorbs `tdd`; stacks nextjs-vitest, supabase, stripe, rust.
+- [ ] Batch 5: `debug`: auto, `bisect-run.sh`, `find-polluter.sh`.
+- [ ] Batch 6: `code-quality`: absorbs `review` and `legacy`; Rust C-* reference.
+- [ ] Batch 7: `security`: auto; Next.js DAL and server actions, Supabase, Stripe; trapped-diff evals.
+- [ ] Batch 8: `backend-data`: squawk, RLS check, Stripe webhook evals (re-read Stripe idempotency, outbox).
+- [ ] Batch 9: `frontend-ui`: absorbs `ui`, frontend-design and glow-up; `slop-lint.sh`.
+- [ ] Batch 10: `a11y-ux`: `audit-a11y.sh`, HTML fixtures.
+- [ ] Batch 11: `architecture`: absorbs `adr` and `design`; Spectral API lint.
+- [ ] Batch 12: `product-framing`: absorbs frame, grill, spec, to-tickets, ready, triage.
+- [ ] Batch 13: `perf`. Batch 14: `docs`. Batch 15: `ci-cd` (absorbs the setup part of `devops`).
+- [ ] Batch 16: `llm-apps`. Batch 17: `observe` (re-read Google SRE canary). Batch 18: `infra` (re-read
+  Docker, Kubernetes, SLSA).
+- [ ] Batch 19: `product-analytics`. Batch 20: `mobile` (re-read Flutter AI rules; source OWASP MASVS).
+  Batch 21: `gtm` (absorbs seo-*).
+- [ ] Batch 22: `maintenance` and batch 23: `privacy`, after their research (Renovate/Dependabot, CNIL).
+- [ ] Still to research: caching, queues, i18n.
+- [ ] Before the release: one real session per harness (ADR 0036); 3.0.0 with release-please.
+
 ## Principles (re-framing)
 
 - **Lifecycle + roles, few skills.** Every skill is a step of the lifecycle and a role of the team:
