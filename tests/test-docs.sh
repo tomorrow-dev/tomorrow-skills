@@ -41,6 +41,12 @@ that saves rework.
 
 Not in the reference.
 MD
+# A hub (ADR 0038): a checklist and evals, or build refuses it.
+mkdir -p src/tomorrow-extra/skills/extra/evals
+echo "- [ ] done: manual" >src/tomorrow-extra/skills/extra/checklist.md
+echo '{"evals": [{"id": "a", "prompt": "p", "assertions": [{"name": "n", "type": "contains", "value": "v"}]}]}' \
+  >src/tomorrow-extra/skills/extra/evals/evals.json
+jq -n '{should_trigger: [range(8) | "x"], should_not_trigger: [range(8) | "y"]}' >src/tomorrow-extra/skills/extra/evals/triggers.json
 cat >src/tomorrow-extra/skills/extra/SKILL.md <<'MD'
 ---
 name: extra
