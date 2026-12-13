@@ -15,7 +15,8 @@ agent_text() {
   die "no agent named $1 next to $SELF"
 }
 
-# headless_harness [name]: the harness to run, the one named or the first installed.
+# headless_harness [name]: the harness to run, the one named, else TOMORROW_SKILLS_AGENT_CMD (any agent CLI of
+# any provider that takes the prompt as its last argument), else the first installed.
 headless_harness() {
   local h
   if [ -n "${1:-}" ]; then
@@ -23,21 +24,27 @@ headless_harness() {
     echo "$1"
     return
   fi
-  for h in claude opencode codex; do
+  [ -n "${TOMORROW_SKILLS_AGENT_CMD:-}" ] && {
+    echo cmd
+    return
+  }
+  for h in tmrw claude opencode codex; do
     command -v "$h" >/dev/null && {
       echo "$h"
       return
     }
   done
-  die "no harness found to run a fresh session (claude, opencode or codex)"
+  die "no harness found to run a fresh session (tmrw, claude, opencode, codex, or set TOMORROW_SKILLS_AGENT_CMD)"
 }
 
 # headless_run <harness> <prompt>: one read-only session; its answer on stdout.
 headless_run() {
   case "$1" in
-    claude) claude -p "$2" --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*)" ;;
+    claude | sam-claude) "$1" -p "$2" --allowedTools "Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*)" ;;
     opencode) opencode run "$2" ;;
     codex) codex exec --sandbox read-only "$2" ;;
+    tmrw) tmrw -p "$2" ;;
+    cmd) eval "$TOMORROW_SKILLS_AGENT_CMD" '"$2"' ;;
     *) die "unknown harness $1" ;;
   esac
 }
@@ -48,7 +55,7 @@ review_run() {
     case "$1" in
       --harness) harness=${2:-}; shift 2 ;;
       --agent) agent=${2:-}; shift 2 ;;
-      -*) die "usage: tomorrow-skills review [<base>] [--harness claude|opencode|codex] [--agent <name>]" ;;
+      -*) die "usage: tomorrow-skills review [<base>] [--harness tmrw|claude|sam-claude|opencode|codex] [--agent <name>]" ;;
       *) base=$1; shift ;;
     esac
   done
