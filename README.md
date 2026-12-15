@@ -24,6 +24,13 @@
   <a href="https://github.com/orgs/tomorrow-dev/discussions">Discussions</a>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/media/frame-and-tdd-dark.gif">
+    <img alt="In Tomorrow Code, /tomorrow-skills:frame sizes a request, asks the one open decision, writes the spec and slices tickets; then /tomorrow-skills:tdd delivers the first ticket red, then green" src="docs/assets/media/frame-and-tdd-light.gif" width="900">
+  </picture>
+</p>
+
 ---
 
 ## Why Tomorrow Skills
